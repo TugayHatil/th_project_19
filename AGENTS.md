@@ -48,3 +48,17 @@ Her akış değişikliğinde aşağıdaki kurallarla test yap:
 - Silinen kaydın alanını okuma → `MissingError`; unlink öncesi listele.
 - `fields.Datetime.context_timestamp` aware döner; `localize` öncesi
   `tzinfo` soy.
+
+## Odoo.sh Deploy Kurali (zorunlu)
+
+- Odoo.sh staging, yalnizca `version` alani degisen modulleri update eder.
+  Versiyon ayni kalirsa modul update KOşMAZ → yeni field'larin DB kolonu
+  olusmaz → `UndefinedColumn` hatalari, yeni view'lar parse edilmez.
+- Bu yuzden ProjetGPT/luna'ya gonderilen HER addon degisikliginde
+  `__manifest__.py` version bump ZORUNLU (or. 19.0.1.0.0 -> 19.0.1.1.0).
+- Modul ici XML dosya sirasi onemli: bir view baska bir view'in ekledigi
+  elemani xpath ile hedefliyorsa, ekleyen dosya manifest `data` listesinde
+  ONCE gelmeli (Odoo.sh tek adim update, demo19'daki asamali upgrade
+  davranisiyla farklilik gosterir).
+- Bilinen vaka: purchase_tolerance `is_tolerance_excess_move` kolonu
+  versiyon bumpsiz eklendi -> staging'de stock.move sorgulari patladi.
