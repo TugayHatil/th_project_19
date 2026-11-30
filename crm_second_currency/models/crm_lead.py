@@ -61,20 +61,24 @@ class CrmLead(models.Model):
         res = super().write(vals)
         if 'expected_revenue' not in vals and (
                 {'currency_id', 'planned_revenue_second'} & set(vals)):
-            self._sync_expected_revenue_second()
+            self._sync_expected_revenue_second(
+                include_zero='planned_revenue_second' in vals)
         return res
 
-    def _sync_expected_revenue_second(self):
+    def _sync_expected_revenue_second(self, include_zero=False):
         """onchange form disindaki yazmalarda da (RPC, import, kod)
         expected_revenue yansimasini uygular."""
         for lead in self:
-            if not lead.currency_id:
+            if not lead.currency_id or (
+                    not include_zero and not lead.planned_revenue_second):
                 continue
             company = lead.company_id or self.env.company
             rate_date = fields.Date.to_date(lead.create_date) or fields.Date.context_today(self)
-            lead.expected_revenue = lead.currency_id._convert(
+            value = lead.currency_id._convert(
                 lead.planned_revenue_second,
                 company.currency_id,
                 company,
                 rate_date,
             )
+            if lead.expected_revenue != value:
+                lead.expected_revenue = value
