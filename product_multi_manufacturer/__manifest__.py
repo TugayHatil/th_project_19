@@ -25,8 +25,11 @@ menüsü ekler.""",
         'security/security.xml',
         'security/ir.model.access.csv',
         'views/product_manufacturer_views.xml',
-        'views/product_product_views.xml',
+        # product_template_views, product_product_views'tan once yuklenmeli:
+        # product search view'daki replace, template search'e eklenen
+        # product_variant_ids alanini hedefliyor.
         'views/product_template_views.xml',
+        'views/product_product_views.xml',
         'views/res_partner_views.xml',
         'views/purchase_order_views.xml',
     ],
