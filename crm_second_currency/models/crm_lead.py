@@ -46,3 +46,35 @@ class CrmLead(models.Model):
             company,
             rate_date,
         )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        leads = super().create(vals_list)
+        to_sync = self.env['crm.lead']
+        for lead, vals in zip(leads, vals_list):
+            if 'expected_revenue' not in vals:
+                to_sync |= lead
+        to_sync._sync_expected_revenue_second()
+        return leads
+
+    def write(self, vals):
+        res = super().write(vals)
+        if 'expected_revenue' not in vals and (
+                {'currency_id', 'planned_revenue_second'} & set(vals)):
+            self._sync_expected_revenue_second()
+        return res
+
+    def _sync_expected_revenue_second(self):
+        """onchange form disindaki yazmalarda da (RPC, import, kod)
+        expected_revenue yansimasini uygular."""
+        for lead in self:
+            if not lead.currency_id:
+                continue
+            company = lead.company_id or self.env.company
+            rate_date = fields.Date.to_date(lead.create_date) or fields.Date.context_today(self)
+            lead.expected_revenue = lead.currency_id._convert(
+                lead.planned_revenue_second,
+                company.currency_id,
+                company,
+                rate_date,
+            )
