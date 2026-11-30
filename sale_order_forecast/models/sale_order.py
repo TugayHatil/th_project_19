@@ -172,6 +172,10 @@ class SaleOrder(models.Model):
                 raise UserError(_(
                     "Yalnızca onaylanmış (Satış Siparişi) Öngörü "
                     "siparişlerinden aktarım yapılabilir."))
+            if order.locked:
+                raise UserError(_(
+                    "Kilitli Öngörü siparişlerinden aktarım yapılamaz. "
+                    "Lütfen önce kilidi açın."))
             new_orders |= order._transfer_selected_lines()
         action = self.env['ir.actions.act_window']._for_xml_id(
             'sale.action_orders')

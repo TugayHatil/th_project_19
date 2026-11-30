@@ -287,11 +287,11 @@ class TestSaleOrderForecast(TransactionCase):
             order.order_line.to_transfer = True
             order.action_convert_to_confirmed()
 
-    # Kilitli (done) öngörüden aktarım yapılamaz
-    def test_18_done_forecast_cannot_convert(self):
+    # Kilitli öngörüden aktarım yapılamaz
+    def test_18_locked_forecast_cannot_convert(self):
         order = self._create_order("forecast")
         order.action_confirm()
-        order.state = "done"
+        order.locked = True
         order.order_line.to_transfer = True
         with self.assertRaises(UserError):
             order.action_convert_to_confirmed()
