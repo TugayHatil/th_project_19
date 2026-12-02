@@ -7,12 +7,14 @@
         <xpath expr="//td[@id='product']/span[@t-field='line.name']" position="after">
             <t t-set="mpns" t-value="line.mpn_ids or line.product_id.manufacturer_ids"/>
             <t t-if="mpns">
-                <t t-foreach="mpns" t-as="mpn">
-                    <div style="font-size:75%; margin-top:1px;">
-                        <strong>MPN:</strong> <t t-esc="mpn.manufacturer_code"/>
-                        <span t-if="mpn.manufacturer_id" style="color:#6c757d;"> — <t t-esc="mpn.manufacturer_id.name"/></span>
-                    </div>
-                </t>
+                <div style="border-top:1px solid #dee2e6; margin-top:4px; padding-top:2px;">
+                    <t t-foreach="mpns" t-as="mpn">
+                        <div style="font-size:75%; margin-top:1px;">
+                            <strong>MPN:</strong> <t t-esc="mpn.manufacturer_code"/>
+                            <span t-if="mpn.manufacturer_id" style="color:#6c757d;"> — <t t-esc="mpn.manufacturer_id.name"/></span>
+                        </div>
+                    </t>
+                </div>
             </t>
         </xpath>
     </template>
@@ -23,12 +25,14 @@
         <xpath expr="//td[@id='product']/span[@t-field='order_line.name']" position="after">
             <t t-set="mpns" t-value="order_line.mpn_ids or order_line.product_id.manufacturer_ids"/>
             <t t-if="mpns">
-                <t t-foreach="mpns" t-as="mpn">
-                    <div style="font-size:75%; margin-top:1px;">
-                        <strong>MPN:</strong> <t t-esc="mpn.manufacturer_code"/>
-                        <span t-if="mpn.manufacturer_id" style="color:#6c757d;"> — <t t-esc="mpn.manufacturer_id.name"/></span>
-                    </div>
-                </t>
+                <div style="border-top:1px solid #dee2e6; margin-top:4px; padding-top:2px;">
+                    <t t-foreach="mpns" t-as="mpn">
+                        <div style="font-size:75%; margin-top:1px;">
+                            <strong>MPN:</strong> <t t-esc="mpn.manufacturer_code"/>
+                            <span t-if="mpn.manufacturer_id" style="color:#6c757d;"> — <t t-esc="mpn.manufacturer_id.name"/></span>
+                        </div>
+                    </t>
+                </div>
             </t>
         </xpath>
     </template>
