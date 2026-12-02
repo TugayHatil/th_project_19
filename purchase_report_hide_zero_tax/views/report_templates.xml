@@ -12,13 +12,17 @@
         </xpath>
     </template>
 
-    <!-- Alt toplam: tutarı sıfır olan vergi satırlarını gizle.
+    <!-- Alt toplam: tutarı sıfır olan vergi satırlarını gizle; hiç vergi
+         tutarı yoksa 'Vergi Hariç' ara toplam satırı da gereksizdir.
          purchase.document_tax_totals yalnızca purchase çıktılarında kullanılır
          (account/sale kendi kopyalarına sahip). -->
     <template id="document_tax_totals_hide_zero_tax"
               inherit_id="purchase.document_tax_totals">
         <xpath expr="//tr[@class='o_taxes']" position="attributes">
             <attribute name="t-if">tax_group['tax_amount_currency'] != 0</attribute>
+        </xpath>
+        <xpath expr="//tr[@class='o_subtotal']" position="attributes">
+            <attribute name="t-if">subtotal['tax_groups'] and any(tg['tax_amount_currency'] != 0 for tg in subtotal['tax_groups'])</attribute>
         </xpath>
     </template>
 </odoo>

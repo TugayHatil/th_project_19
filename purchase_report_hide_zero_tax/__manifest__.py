@@ -12,7 +12,7 @@ Vergi girilmiş siparişlerde görünüm değişmez.""",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Purchase',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
 
     'depends': [
         'purchase',
