@@ -19,10 +19,23 @@ msgstr ""
 #. module: purchase_expected_loading
 #: model_terms:ir.ui.view,arch_db:purchase_expected_loading.report_purchaseorder_document_inherit_loading
 #: model_terms:ir.ui.view,arch_db:purchase_expected_loading.report_purchasequotation_document_inherit_loading
-msgid "<strong>Expected Loading:</strong>"
-msgstr "<strong>Beklenen Yükleme:</strong>"
+msgid "Expected Loading:"
+msgstr "Beklenen Yükleme:"
 
 #. module: purchase_expected_loading
+#: model_terms:ir.ui.view,arch_db:purchase_expected_loading.report_purchaseorder_document_inherit_loading
 #: model_terms:ir.ui.view,arch_db:purchase_expected_loading.report_purchasequotation_document_inherit_loading
-msgid "<strong>Expected Loading</strong>"
-msgstr "<strong>Beklenen Yükleme</strong>"
+msgid "Expected Arrival:"
+msgstr "Beklenen Geliş:"
+
+#. module: purchase_expected_loading
+#: model_terms:ir.ui.view,arch_db:purchase_expected_loading.report_purchaseorder_document_inherit_loading
+#: model_terms:ir.ui.view,arch_db:purchase_expected_loading.report_purchasequotation_document_inherit_loading
+msgid "Expected Loading"
+msgstr "Beklenen Yükleme"
+
+#. module: purchase_expected_loading
+#: model_terms:ir.ui.view,arch_db:purchase_expected_loading.report_purchaseorder_document_inherit_loading
+#: model_terms:ir.ui.view,arch_db:purchase_expected_loading.report_purchasequotation_document_inherit_loading
+msgid "Expected Arrival"
+msgstr "Beklenen Geliş"

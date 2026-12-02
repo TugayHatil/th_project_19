@@ -22,7 +22,7 @@ planlanan tarih gibi çalışır.""",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Purchase',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.2.1',
 
     'depends': [
         'purchase_stock',
