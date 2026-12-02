@@ -13,7 +13,7 @@ menüsü ekler.""",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Inventory',
-    'version': '19.0.1.4.1',
+    'version': '19.0.1.5.0',
 
     'depends': [
         'product',
@@ -32,6 +32,7 @@ menüsü ekler.""",
         'views/product_product_views.xml',
         'views/res_partner_views.xml',
         'views/purchase_order_views.xml',
+        'reports/purchase_report_templates.xml',
     ],
     'assets': {
         'web.assets_backend': [
