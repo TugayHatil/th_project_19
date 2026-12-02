@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Satınalma Siparişi çıktısı: siparişte vergi sıfırsa
+         satır tablosundaki Vergiler sütununu gizle -->
+    <template id="report_purchaseorder_document_hide_zero_tax"
+              inherit_id="purchase.report_purchaseorder_document">
+        <xpath expr="//th[@name='th_taxes']" position="attributes">
+            <attribute name="t-if">o.amount_tax != 0</attribute>
+        </xpath>
+        <xpath expr="//td[span[contains(@t-out, 'line.tax_ids')]]" position="attributes">
+            <attribute name="t-if">o.amount_tax != 0</attribute>
+        </xpath>
+    </template>
+
+    <!-- Alt toplam: tutarı sıfır olan vergi satırlarını gizle.
+         purchase.document_tax_totals yalnızca purchase çıktılarında kullanılır
+         (account/sale kendi kopyalarına sahip). -->
+    <template id="document_tax_totals_hide_zero_tax"
+              inherit_id="purchase.document_tax_totals">
+        <xpath expr="//tr[@class='o_taxes']" position="attributes">
+            <attribute name="t-if">tax_group['tax_amount_currency'] != 0</attribute>
+        </xpath>
+    </template>
+</odoo>
