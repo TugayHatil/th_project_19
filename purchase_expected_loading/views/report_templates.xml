@@ -17,6 +17,21 @@
             <attribute name="t-if">o.expected_loading_date or o.date_planned</attribute>
             <attribute name="class">col-2 bm-2 text-nowrap</attribute>
         </xpath>
+        <!-- Satır tablosuna 'Expected Loading' sütunu ekle
+             (seçilmemişse geliş tarihi fallback olarak kullanılır) -->
+        <xpath expr="//th[@name='th_quantity']" position="after">
+            <th name="th_expected_loading" class="text-end text-nowrap">
+                <strong>Expected Loading</strong>
+            </th>
+        </xpath>
+        <xpath expr="//td[@id='product']/following-sibling::td[1]" position="after">
+            <td class="text-end text-nowrap">
+                <span t-if="line.expected_loading_date" t-field="line.expected_loading_date"
+                      t-options="{'date_only': 'true'}"/>
+                <span t-else="" t-field="line.date_planned"
+                      t-options="{'date_only': 'true'}"/>
+            </td>
+        </xpath>
     </template>
 
     <!-- Teklif Talebi (RFQ) çıktısı: 'Requested Ship Date' bloğu hem temel
