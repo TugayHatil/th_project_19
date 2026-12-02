@@ -8,25 +8,17 @@ from odoo.modules.module import get_manifest
 _logger = logging.getLogger(__name__)
 
 _GHOST_MODULES = (
-    'helpdesk_8d', 'mrp_component_alternative', 'product_multi_manufacturer',
-    'purchase_cancel_reason', 'purchase_dynamic_approval',
-    'purchase_order_revision', 'purchase_request_line_paste',
-    'purchase_request_view_custom', 'purchase_tolerance',
-    'supplier_document_expiry',
+    'helpdesk_8d', 'mrp_component_alternative',
+    'purchase_request_line_paste',
+    'purchase_request_view_custom',
 )
 _GHOST_TABLES = (
     'luna_hardware_version', 'luna_helpdesk_definition',
-    'luna_noticed_location', 'luna_software_version', 'manufacturer_code',
+    'luna_noticed_location', 'luna_software_version',
     'mrp_alternative_selector', 'mrp_alternative_selector_line',
     'mrp_alternative_selector_move', 'mrp_bom_line_alternative',
-    'product_manufacturer', 'purchase_approval_tier',
-    'purchase_order_approval_history', 'purchase_order_cancel_reason',
-    'purchase_order_cancel_wizard', 'purchase_order_reject_reason',
-    'purchase_order_reject_wizard', 'purchase_request_line_paste_wizard',
-    'purchase_request_line_paste_wizard_line', 'purchase_tolerance_request',
-    'purchase_tolerance_request_wizard',
-    'purchase_tolerance_request_wizard_line',
-    'supplier_document', 'supplier_document_type',
+    'purchase_request_line_paste_wizard',
+    'purchase_request_line_paste_wizard_line',
 )
 
 

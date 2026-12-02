@@ -41,6 +41,7 @@ yeniden onay desteği içerir.""",
         'views/purchase_dynamic_approval_menus.xml',
     ],
     'license': 'LGPL-3',
+    'pre_init_hook': 'pre_init_hook',
     'installable': True,
     'auto_install': False,
 }

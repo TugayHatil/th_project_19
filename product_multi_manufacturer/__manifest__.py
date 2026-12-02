@@ -43,6 +43,7 @@ menüsü ekler.""",
         ],
     },
     'license': 'LGPL-3',
+    'pre_init_hook': 'pre_init_hook',
     'installable': True,
     'auto_install': False,
 }
