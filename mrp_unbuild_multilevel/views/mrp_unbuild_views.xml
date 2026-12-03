@@ -23,7 +23,7 @@
                        invisible="component_type != 'semi'"
                        readonly="state == 'done'"/>
                 <field name="scrap_qty"
-                       readonly="component_type == 'semi' or state == 'done'" force_save="1"
+                       readonly="disassembly_action == 'disassemble' or state == 'done'" force_save="1"
                        invisible="disassembly_action == 'disassemble'"/>
                 <field name="good_qty" invisible="disassembly_action == 'disassemble'"/>
             </list>

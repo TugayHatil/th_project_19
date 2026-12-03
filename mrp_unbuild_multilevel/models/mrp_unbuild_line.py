@@ -42,7 +42,6 @@ class MrpUnbuildLine(models.Model):
     disassembly_action = fields.Selection([
         ('keep', 'Return as a Whole'),
         ('disassemble', 'Disassemble'),
-        ('scrap', 'Scrap'),
     ], string='Disassembly Action', required=True, default='keep')
     scrap_qty = fields.Float('Scrap Quantity', digits='Product Unit', default=0.0)
     good_qty = fields.Float(

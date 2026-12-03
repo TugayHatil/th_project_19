@@ -138,7 +138,7 @@ class MrpUnbuild(models.Model):
                 is_semi = bool(bom) or self._ml_is_manufactured(product)
                 prev = previous.get(key, {})
                 action = prev.get('disassembly_action') or 'keep'
-                if not is_semi:
+                if action not in ('keep', 'disassemble') or not is_semi:
                     action = 'keep'
                 qty = comp['qty']
                 uom = comp['uom']
@@ -152,14 +152,11 @@ class MrpUnbuild(models.Model):
                            "creates a circular (recursive) hierarchy.",
                            product=product.display_name, bom=bom.display_name))
                     action = 'keep'
-                if is_semi:
-                    scrap_qty = qty if action == 'scrap' else 0.0
-                else:
-                    scrap_qty = prev.get('scrap_qty') or 0.0
-                    if uom.compare(scrap_qty, qty) > 0:
-                        scrap_qty = qty
-                    if uom.compare(scrap_qty, 0.0) < 0:
-                        scrap_qty = 0.0
+                scrap_qty = 0.0 if action == 'disassemble' else (prev.get('scrap_qty') or 0.0)
+                if uom.compare(scrap_qty, qty) > 0:
+                    scrap_qty = qty
+                if uom.compare(scrap_qty, 0.0) < 0:
+                    scrap_qty = 0.0
                 result.append({
                     'key': key,
                     'sequence': len(result) + 1,
@@ -343,7 +340,7 @@ class MrpUnbuild(models.Model):
                 moves |= self._ml_apply_line(child, child_move)
             return moves
         uom = line.product_uom_id
-        if line.disassembly_action == 'scrap' or uom.compare(line.scrap_qty, move.product_uom_qty) >= 0:
+        if uom.compare(line.scrap_qty, move.product_uom_qty) >= 0:
             move.location_dest_id = self.scrap_location_id
             return move
         if uom.is_zero(line.scrap_qty):

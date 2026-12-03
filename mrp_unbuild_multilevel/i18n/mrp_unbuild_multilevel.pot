@@ -217,11 +217,6 @@ msgid "Return as a Whole"
 msgstr ""
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields.selection,name:mrp_unbuild_multilevel.selection__mrp_unbuild_line__disassembly_action__scrap
-msgid "Scrap"
-msgstr ""
-
-#. module: mrp_unbuild_multilevel
 #: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild__scrap_location_id
 msgid "Scrap Location"
 msgstr ""

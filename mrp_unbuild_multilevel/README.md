@@ -26,10 +26,13 @@ bileşen hareketleri kullanıcının seçimlerine göre uyarlanır.
 | Bileşen türü | Söküm İşlemi | Stok etkisi |
 |---|---|---|
 | Hammadde | – | Sağlam miktar → hedef konum, hurda miktarı → hurda konumu |
-| Yarı mamul | Bütün Olarak Geri Al (varsayılan) | Yarı mamul hedef konuma girer, alt bileşenler gösterilmez |
-| Yarı mamul | Sök | Yarı mamul stoğa girmez; alt bileşen satırları açılır ve onlar değerlendirilir |
-| Yarı mamul | Hurdaya Ayır | Tamamı hurda konumuna gider, alt bileşenler gösterilmez |
 
+| Yarı mamul | Bütün Olarak Geri Al (varsayılan) | Sağlam miktar hedef konuma, hurda miktarı hurda konumuna gider (kısmi/tam hurda girilebilir); alt bileşenler gösterilmez |
+| Yarı mamul | Sök | Yarı mamul stoğa girmez; alt bileşen satırları açılır ve onlar değerlendirilir |
+
+- Yarı mamullerde hurda miktarı da girilebilir: örn. 10 adetlik bir yarı
+  mamulün 8'i sağlam konuma, 2'si hurda konumuna ayrılabilir; tamamı da
+  doğrudan hurdaya gönderilebilir.
 - Alt satırlar yalnızca üst satırda “Sök” seçildiğinde (ihtiyaç anında)
   oluşturulur; üst satır başka bir seçeneğe alınırsa tüm alt seviyeler ve
   seçimleri silinir.

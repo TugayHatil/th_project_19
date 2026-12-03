@@ -200,10 +200,6 @@ msgid "Return as a Whole"
 msgstr "Bütün Olarak Geri Al"
 
 #. module: mrp_unbuild_multilevel
-msgid "Scrap"
-msgstr "Hurdaya Ayır"
-
-#. module: mrp_unbuild_multilevel
 msgid "Scrap Location"
 msgstr "Hurda Konumu"
 

@@ -6,20 +6,21 @@
 
     'description': """Standart Parçalama Emri (mrp.unbuild) ekranına hiyerarşik bir
 Bileşenler sekmesi ekler. Yarı mamuller için Söküm İşlemi seçilir:
-Bütün Olarak Geri Al, Sök veya Hurdaya Ayır. Sök seçilen yarı mamulün
-alt reçetesindeki bileşenler aynı listede (sınırsız seviye) açılır;
-seçim kaldırıldığında alt satırlar ve alt seçimler temizlenir.
+Bütün Olarak Geri Al veya Sök. Sök seçilen yarı mamulün alt reçetesindeki
+bileşenler aynı listede (sınırsız seviye) açılır; seçim kaldırıldığında
+alt satırlar ve alt seçimler temizlenir.
 
-Hammaddelerde hurda miktarı girilir, sağlam miktar otomatik hesaplanır.
-Doğrulamada standart parçalama stok hareketleri korunur: sağlam miktarlar
-hedef konuma, hurda miktarlar hurda konumuna gider; sökülen yarı mamul
-stoğa girmez, yalnızca alt bileşenleri hareket görür.""",
+Tüm bileşenlerde (hammadde ve yarı mamul) hurda miktarı girilir, sağlam
+miktar otomatik hesaplanır. Doğrulamada standart parçalama stok hareketleri
+korunur: sağlam miktarlar hedef konuma, hurda miktarlar hurda konumuna
+gider; sökülen yarı mamul stoğa girmez, yalnızca alt bileşenleri hareket
+görür.""",
 
     'author': "Projet Solutions",
     'website': "https://projet.solutions",
 
     'category': 'Manufacturing/Manufacturing',
-    'version': '19.0.1.0.4',
+    'version': '19.0.1.0.5',
 
     'depends': [
         'mrp',
