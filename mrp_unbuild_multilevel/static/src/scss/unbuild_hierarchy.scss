@@ -4,4 +4,17 @@
         width: 1.25rem;
         flex: 0 0 1.25rem;
     }
+
+    .o_field_unbuild_disassemble {
+        .o_unbuild_disassemble {
+            padding-left: 0;
+            min-height: 0;
+            margin-bottom: 0;
+        }
+        .form-check-input {
+            float: none;
+            margin: 0;
+            position: static;
+        }
+    }
 }

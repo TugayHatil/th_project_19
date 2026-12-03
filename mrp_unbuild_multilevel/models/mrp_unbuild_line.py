@@ -47,9 +47,9 @@ class MrpUnbuildLine(models.Model):
     is_disassemble = fields.Boolean(
         'Disassemble', compute='_compute_is_disassemble',
         inverse='_inverse_is_disassemble')
-    scrap_qty = fields.Float('Scrap Quantity', digits='Product Unit', default=0.0)
+    scrap_qty = fields.Float('Scrap', digits='Product Unit', default=0.0)
     good_qty = fields.Float(
-        'Good Quantity', digits='Product Unit',
+        'Good', digits='Product Unit',
         compute='_compute_good_qty', store=True)
     move_ids = fields.One2many('stock.move', 'unbuild_line_id', 'Stock Moves', readonly=True)
 

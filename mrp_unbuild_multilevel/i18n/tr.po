@@ -76,8 +76,8 @@ msgstr "Görünen Ad"
 
 #. module: mrp_unbuild_multilevel
 #: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__good_qty
-msgid "Good Quantity"
-msgstr "Sağlam Miktar"
+msgid "Good"
+msgstr "Sağlam"
 
 #. module: mrp_unbuild_multilevel
 #: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__key
@@ -151,8 +151,8 @@ msgstr "Hurda Konumu"
 
 #. module: mrp_unbuild_multilevel
 #: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__scrap_qty
-msgid "Scrap Quantity"
-msgstr "Hurda Miktarı"
+msgid "Scrap"
+msgstr "Hurda"
 
 #. module: mrp_unbuild_multilevel
 #: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild__scrap_ids
