@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mrp_unbuild_multilevel.UnbuildHierarchyProduct">
+        <div class="o_unbuild_ml_product d-flex align-items-center" t-attf-style="padding-left: {{ indent }}rem;">
+            <span class="o_unbuild_ml_toggle">
+                <i t-if="hasChildren"
+                   t-attf-class="fa fa-fw {{ isCollapsed ? 'fa-caret-right' : 'fa-caret-down' }} cursor-pointer"
+                   role="button"
+                   t-on-click.stop="onToggle"/>
+            </span>
+            <span t-esc="productName" t-attf-class="text-truncate {{ data.component_type === 'semi' ? 'fw-bold' : '' }}"/>
+        </div>
+    </t>
+</templates>

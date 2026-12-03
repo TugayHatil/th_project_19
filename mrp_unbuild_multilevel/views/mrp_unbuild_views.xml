@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mrp_unbuild_line_view_list" model="ir.ui.view">
+        <field name="name">mrp.unbuild.line.list</field>
+        <field name="model">mrp.unbuild.line</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" delete="0" default_order="sequence"
+                  class="o_mrp_unbuild_ml_list">
+                <field name="sequence" column_invisible="1" force_save="1"/>
+                <field name="key" column_invisible="1" force_save="1"/>
+                <field name="level" column_invisible="1"/>
+                <field name="state" column_invisible="1"/>
+                <field name="bom_line_id" column_invisible="1" force_save="1"/>
+                <field name="origin_move_id" column_invisible="1" force_save="1"/>
+                <field name="product_id" widget="unbuild_hierarchy_product" readonly="1" force_save="1"/>
+                <field name="component_type" readonly="1" force_save="1"/>
+                <field name="bom_id" optional="hide" readonly="1" force_save="1"/>
+                <field name="product_qty" readonly="1" force_save="1"/>
+                <field name="product_uom_id" groups="uom.group_uom" readonly="1" force_save="1"
+                       options="{'no_open': True}"/>
+                <field name="disassembly_action"
+                       invisible="component_type != 'semi'"
+                       readonly="state == 'done'"/>
+                <field name="scrap_qty"
+                       readonly="component_type == 'semi' or state == 'done'" force_save="1"
+                       invisible="disassembly_action == 'disassemble'"/>
+                <field name="good_qty" invisible="disassembly_action == 'disassemble'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mrp_unbuild_form_view_inherit_multilevel" model="ir.ui.view">
+        <field name="name">mrp.unbuild.form.inherit.multilevel</field>
+        <field name="model">mrp.unbuild</field>
+        <field name="inherit_id" ref="mrp.mrp_unbuild_form_view"/>
+        <field name="arch" type="xml">
+            <field name="location_dest_id" position="after">
+                <field name="scrap_location_id" options="{'no_create': True}"
+                       groups="stock.group_stock_multi_locations" readonly="state == 'done'"/>
+            </field>
+            <xpath expr="//sheet/group" position="after">
+                <notebook>
+                    <page string="Components" name="components">
+                        <field name="component_line_ids" widget="unbuild_hierarchy_one2many"
+                               readonly="state == 'done'" mode="list"
+                               context="{'list_view_ref': 'mrp_unbuild_multilevel.mrp_unbuild_line_view_list'}"/>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_unbuild_form_view_simplified_inherit_multilevel" model="ir.ui.view">
+        <field name="name">mrp.unbuild.form.simplified.inherit.multilevel</field>
+        <field name="model">mrp.unbuild</field>
+        <field name="inherit_id" ref="mrp.mrp_unbuild_form_view_simplified"/>
+        <field name="arch" type="xml">
+            <field name="location_dest_id" position="after">
+                <field name="scrap_location_id" options="{'no_create': True}"
+                       groups="stock.group_stock_multi_locations" readonly="state == 'done'"/>
+            </field>
+            <xpath expr="//sheet/group" position="after">
+                <notebook>
+                    <page string="Components" name="components">
+                        <field name="component_line_ids" widget="unbuild_hierarchy_one2many"
+                               readonly="state == 'done'" mode="list"
+                               context="{'list_view_ref': 'mrp_unbuild_multilevel.mrp_unbuild_line_view_list'}"/>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

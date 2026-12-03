@@ -12,6 +12,22 @@ company currency. Prorated Revenue (Other Currency) shows the
 probability-weighted share of the second-currency amount. Both
 second-currency amounts are also displayed on the CRM kanban card.
 
+## `mrp_unbuild_multilevel`
+
+Extends Manufacturing → Operations → Unbuild Orders for multi-level BoMs.
+A hierarchical **Components** tab lists the level 1 components of the
+unbuild order; for every semi-finished component (one having its own
+normal BoM) the user chooses *Return as a Whole*, *Disassemble* or *Scrap*.
+Disassembling a line loads its sub-components (unlimited depth, BoM and
+UoM factors applied), changing the choice back removes the sub-levels and
+their previous choices. Raw materials get a scrap quantity (good = total −
+scrap). On validation the standard `mrp.unbuild` moves are kept and only
+adapted: disassembled semi-finished products never enter the stock, their
+components are returned instead; scrapped quantities go to the order's
+Scrap Location. Lines are identified by their BoM path (`key`), so the
+same product used in different branches keeps independent choices.
+See `mrp_unbuild_multilevel/README.md`.
+
 ## `mrp_component_alternative`
 
 Defines alternative materials on BOM component lines (priority + active flag),

@@ -1,0 +1,290 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * mrp_unbuild_multilevel
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 09:01+0000\n"
+"PO-Revision-Date: 2026-12-03 09:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild.py
+#, python-format
+msgid ""
+"%(product)s cannot be disassembled: its bill of material %(bom)s creates a "
+"circular (recursive) hierarchy."
+msgstr ""
+"%(product)s sökülemez: %(bom)s ürün ağacı dairesel (özyinelemeli) bir "
+"hiyerarşi oluşturuyor."
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild.py
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild_line.py
+#, python-format
+msgid ""
+"%(product)s cannot be disassembled: no active manufacturing bill of "
+"material was found for this product."
+msgstr "%(product)s sökülemez: bu ürün için aktif bir üretim ürün ağacı bulunamadı."
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild_line.py
+#, python-format
+msgid "%(product)s is a raw material: only its scrap quantity can be set."
+msgstr "%(product)s bir hammaddedir: yalnızca hurda miktarı girilebilir."
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild_line.py
+#, python-format
+msgid ""
+"%(product)s: the scrap quantity (%(scrap)s) cannot be greater than the "
+"component quantity (%(qty)s)."
+msgstr ""
+"%(product)s: hurda miktarı (%(scrap)s), bileşen miktarından (%(qty)s) büyük"
+" olamaz."
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild_line.py
+#, python-format
+msgid "%(product)s: the scrap quantity cannot be negative."
+msgstr "%(product)s: hurda miktarı negatif olamaz."
+
+#. module: mrp_unbuild_multilevel
+msgid "Bill of Material"
+msgstr "Ürün Ağacı"
+
+#. module: mrp_unbuild_multilevel
+msgid "Bill of material used to disassemble this semi-finished product."
+msgstr "Bu yarı mamulü sökmek için kullanılan ürün ağacı."
+
+#. module: mrp_unbuild_multilevel
+msgid "BoM Line"
+msgstr "Ürün Ağacı Satırı"
+
+#. module: mrp_unbuild_multilevel
+msgid "Child Lines"
+msgstr "Alt Satırlar"
+
+#. module: mrp_unbuild_multilevel
+msgid "Company"
+msgstr "Şirket"
+
+#. module: mrp_unbuild_multilevel
+msgid "Components"
+msgstr "Bileşenler"
+
+#. module: mrp_unbuild_multilevel
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: mrp_unbuild_multilevel
+msgid "Created on"
+msgstr "Oluşturulma"
+
+#. module: mrp_unbuild_multilevel
+msgid "Disassemble"
+msgstr "Sök"
+
+#. module: mrp_unbuild_multilevel
+msgid "Disassembly Action"
+msgstr "Söküm İşlemi"
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild.py
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild_line.py
+msgid "Disassembly not possible"
+msgstr "Söküm yapılamaz"
+
+#. module: mrp_unbuild_multilevel
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild_line.py
+#, python-format
+msgid "Duplicate component lines on %(unbuild)s."
+msgstr "%(unbuild)s üzerinde mükerrer bileşen satırları var."
+
+#. module: mrp_unbuild_multilevel
+msgid "Good Quantity"
+msgstr "Sağlam Miktar"
+
+#. module: mrp_unbuild_multilevel
+msgid "Hierarchy Key"
+msgstr "Hiyerarşi Anahtarı"
+
+#. module: mrp_unbuild_multilevel
+msgid "ID"
+msgstr "ID"
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild_line.py
+msgid "Invalid scrap quantity"
+msgstr "Geçersiz hurda miktarı"
+
+#. module: mrp_unbuild_multilevel
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: mrp_unbuild_multilevel
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: mrp_unbuild_multilevel
+msgid "Level"
+msgstr "Seviye"
+
+#. module: mrp_unbuild_multilevel
+msgid "Location receiving the scrapped components and semi-finished products."
+msgstr "Hurdaya ayrılan bileşen ve yarı mamullerin gönderileceği konum."
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild.py
+#, python-format
+msgid ""
+"Lot/serial tracked components cannot be recovered from a disassembled semi-"
+"finished product: %(products)s"
+msgstr ""
+"Lot/seri takipli bileşenler sökülen bir yarı mamulden geri alınamaz: "
+"%(products)s"
+
+#. module: mrp_unbuild_multilevel
+msgid "Manufacturing Order Move"
+msgstr "Üretim Emri Hareketi"
+
+#. module: mrp_unbuild_multilevel
+msgid "Parent Line"
+msgstr "Üst Satır"
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild.py
+msgid "Please set a scrap location to scrap components."
+msgstr "Bileşenleri hurdaya ayırmak için lütfen bir hurda konumu belirleyin."
+
+#. module: mrp_unbuild_multilevel
+msgid "Product"
+msgstr "Ürün"
+
+#. module: mrp_unbuild_multilevel
+msgid "Product Type"
+msgstr "Ürün Türü"
+
+#. module: mrp_unbuild_multilevel
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: mrp_unbuild_multilevel
+msgid "Raw Material"
+msgstr "Hammadde"
+
+#. module: mrp_unbuild_multilevel
+msgid "Return as a Whole"
+msgstr "Bütün Olarak Geri Al"
+
+#. module: mrp_unbuild_multilevel
+msgid "Scrap"
+msgstr "Hurdaya Ayır"
+
+#. module: mrp_unbuild_multilevel
+msgid "Scrap Location"
+msgstr "Hurda Konumu"
+
+#. module: mrp_unbuild_multilevel
+msgid "Scrap Quantity"
+msgstr "Hurda Miktarı"
+
+#. module: mrp_unbuild_multilevel
+msgid "Semi-Finished"
+msgstr "Yarı Mamul"
+
+#. module: mrp_unbuild_multilevel
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: mrp_unbuild_multilevel
+msgid "Status"
+msgstr "Durum"
+
+#. module: mrp_unbuild_multilevel
+msgid "Stock Move"
+msgstr "Stok Hareketi"
+
+#. module: mrp_unbuild_multilevel
+msgid "Stock Moves"
+msgstr "Stok Hareketleri"
+
+#. module: mrp_unbuild_multilevel
+msgid ""
+"Technical path of BoM lines/MO moves leading to this component. Identifies "
+"the line by its branch, not only by its product."
+msgstr ""
+"Bu bileşene ulaşan ürün ağacı satırı/üretim hareketi teknik yolu. Satırı "
+"yalnızca ürününe göre değil, bulunduğu dala göre tanımlar."
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild.py
+#, python-format
+msgid ""
+"The component lines of %(name)s are outdated, please reload the unbuild "
+"order."
+msgstr ""
+"%(name)s bileşen satırları güncel değil, lütfen parçalama emrini yeniden "
+"yükleyin."
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild.py
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild_line.py
+msgid "The components of a done unbuild order cannot be modified."
+msgstr "Tamamlanmış bir parçalama emrinin bileşenleri değiştirilemez."
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild_line.py
+msgid "The scrap quantity cannot be greater than the component quantity."
+msgstr "Hurda miktarı bileşen miktarından büyük olamaz."
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild_line.py
+msgid "The scrap quantity cannot be negative."
+msgstr "Hurda miktarı negatif olamaz."
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild.py
+#, python-format
+msgid "The unbuild order %(name)s is already done."
+msgstr "%(name)s parçalama emri zaten tamamlandı."
+
+#. module: mrp_unbuild_multilevel
+msgid "Unbuild Component Line"
+msgstr "Parçalama Bileşen Satırı"
+
+#. module: mrp_unbuild_multilevel
+msgid "Unbuild Order"
+msgstr "Parçalama Emri"
+
+#. module: mrp_unbuild_multilevel
+msgid "Unit"
+msgstr "Birim"
+
