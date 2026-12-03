@@ -19,7 +19,7 @@ stoğa girmez, yalnızca alt bileşenleri hareket görür.""",
     'website': "https://projet.solutions",
 
     'category': 'Manufacturing/Manufacturing',
-    'version': '19.0.1.0.2',
+    'version': '19.0.1.0.3',
 
     'depends': [
         'mrp',

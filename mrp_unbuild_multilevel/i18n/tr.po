@@ -288,3 +288,19 @@ msgstr "Parçalama Emri"
 msgid "Unit"
 msgstr "Birim"
 
+
+#. module: mrp_unbuild_multilevel
+#. odoo-xml
+#: code:addons/mrp_unbuild_multilevel/views/mrp_unbuild_views.xml
+msgid "Scrapped"
+msgstr "Hurdaya Ayrılan"
+
+#. module: mrp_unbuild_multilevel
+msgid "Scrapped Components"
+msgstr "Hurdaya Ayrılan Bileşenler"
+
+#. module: mrp_unbuild_multilevel
+#. odoo-python
+#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild.py
+msgid "Scrapped Products"
+msgstr "Hurdaya Ayrılan Ürünler"

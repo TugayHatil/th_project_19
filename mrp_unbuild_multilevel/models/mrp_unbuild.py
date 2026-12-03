@@ -25,6 +25,14 @@ class MrpUnbuild(models.Model):
         domain="[('usage', '=', 'inventory')]", check_company=True,
         compute='_compute_scrap_location_id', store=True, readonly=False, precompute=True,
         help="Location receiving the scrapped components and semi-finished products.")
+    scrap_line_count = fields.Integer(
+        'Scrapped Components', compute='_compute_scrap_line_count')
+
+    @api.depends('component_line_ids.scrap_qty')
+    def _compute_scrap_line_count(self):
+        for unbuild in self:
+            unbuild.scrap_line_count = len(unbuild.component_line_ids.filtered(
+                lambda l: not l.product_uom_id.is_zero(l.scrap_qty)))
 
     @api.depends('company_id')
     def _compute_scrap_location_id(self):
@@ -253,6 +261,19 @@ class MrpUnbuild(models.Model):
     # ------------------------------------------------------------------
     # Validation / stock moves
     # ------------------------------------------------------------------
+
+    def action_view_scrap_lines(self):
+        self.ensure_one()
+        return {
+            'name': _('Scrapped Products'),
+            'type': 'ir.actions.act_window',
+            'res_model': 'mrp.unbuild.line',
+            'view_mode': 'list',
+            'views': [(self.env.ref(
+                'mrp_unbuild_multilevel.mrp_unbuild_line_view_list_scrap').id, 'list')],
+            'domain': [('unbuild_id', '=', self.id), ('scrap_qty', '>', 0)],
+            'context': {'create': False},
+        }
 
     def action_unbuild(self):
         self.ensure_one()
