@@ -5,6 +5,16 @@
         flex: 0 0 1.25rem;
     }
 
+    .o_list_table {
+        .o_field_cell {
+            width: 1%;
+        }
+        td:has(.o_unbuild_ml_product) {
+            width: 100%;
+            min-width: 22rem;
+        }
+    }
+
     .o_field_unbuild_disassemble {
         .o_unbuild_disassemble {
             padding-left: 0;
