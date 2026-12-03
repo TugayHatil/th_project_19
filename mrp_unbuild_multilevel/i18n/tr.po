@@ -17,7 +17,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__bom_id
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__bom_id
 msgid "Bill of Material"
 msgstr "Ürün Ağacı"
 
@@ -27,80 +27,80 @@ msgid "Bill of material used to disassemble this semi-finished product."
 msgstr "Bu yarı mamulü sökmek için kullanılan ürün ağacı."
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__bom_line_id
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__bom_line_id
 msgid "BoM Line"
 msgstr "Ürün Ağacı Satırı"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__child_line_ids
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__child_line_ids
 msgid "Child Lines"
 msgstr "Alt Satırlar"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__company_id
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__company_id
 msgid "Company"
 msgstr "Şirket"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild__component_line_ids
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild__component_line_ids
 #: model_terms:ir.ui.view,arch_db:mrp_unbuild_multilevel.mrp_unbuild_form_view_inherit_multilevel
 #: model_terms:ir.ui.view,arch_db:mrp_unbuild_multilevel.mrp_unbuild_form_view_simplified_inherit_multilevel
 msgid "Components"
 msgstr "Bileşenler"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__create_uid
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__create_uid
 msgid "Created by"
 msgstr "Oluşturan"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__create_date
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__create_date
 msgid "Created on"
 msgstr "Oluşturulma"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__is_disassemble
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__is_disassemble
 #: model:ir.model.fields.selection,name:mrp_unbuild_multilevel.selection__mrp_unbuild_line__disassembly_action__disassemble
 msgid "Disassemble"
 msgstr "Sök"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__disassembly_action
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__disassembly_action
 msgid "Disassembly Action"
 msgstr "Söküm İşlemi"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__display_name
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__display_name
 msgid "Display Name"
 msgstr "Görünen Ad"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__good_qty
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__good_qty
 msgid "Good Quantity"
 msgstr "Sağlam Miktar"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__key
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__key
 msgid "Hierarchy Key"
 msgstr "Hiyerarşi Anahtarı"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__id
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__id
 msgid "ID"
 msgstr "ID"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__write_uid
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__write_uid
 msgid "Last Updated by"
 msgstr "Son Güncelleyen"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__write_date
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__write_date
 msgid "Last Updated on"
 msgstr "Son Güncelleme"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__level
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__level
 msgid "Level"
 msgstr "Seviye"
 
@@ -110,22 +110,22 @@ msgid "Location receiving the scrapped components and semi-finished products."
 msgstr "Hurdaya ayrılan bileşen ve yarı mamullerin gönderileceği konum."
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__origin_move_id
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__origin_move_id
 msgid "Manufacturing Order Move"
 msgstr "Üretim Emri Hareketi"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__parent_line_id
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__parent_line_id
 msgid "Parent Line"
 msgstr "Üst Satır"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__product_id
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__product_id
 msgid "Product"
 msgstr "Ürün"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__component_type
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__component_type
 msgid "Type"
 msgstr "Tür"
 
@@ -135,7 +135,7 @@ msgid "H: raw material, Y: semi-finished product."
 msgstr "H: hammadde, Y: yarı mamul."
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__product_qty
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__product_qty
 msgid "Quantity"
 msgstr "Miktar"
 
@@ -145,35 +145,35 @@ msgid "Return as a Whole"
 msgstr "Bütün Olarak Geri Al"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild__scrap_location_id
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild__scrap_location_id
 msgid "Scrap Location"
 msgstr "Hurda Konumu"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__scrap_qty
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__scrap_qty
 msgid "Scrap Quantity"
 msgstr "Hurda Miktarı"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild__scrap_ids
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild__scrap_count
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild__scrap_ids
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild__scrap_count
 #: model_terms:ir.ui.view,arch_db:mrp_unbuild_multilevel.mrp_unbuild_form_view_inherit_multilevel
 #: model_terms:ir.ui.view,arch_db:mrp_unbuild_multilevel.mrp_unbuild_form_view_simplified_inherit_multilevel
 msgid "Scraps"
 msgstr "Hurdalar"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__sequence
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__sequence
 msgid "Sequence"
 msgstr "Sıra"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__state
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__state
 msgid "Status"
 msgstr "Durum"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__move_ids
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__move_ids
 msgid "Stock Moves"
 msgstr "Stok Hareketleri"
 
@@ -188,19 +188,19 @@ msgstr ""
 
 #. module: mrp_unbuild_multilevel
 #: model:ir.model,name:mrp_unbuild_multilevel.model_mrp_unbuild_line
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_stock_move__unbuild_line_id
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_stock_move__unbuild_line_id
 msgid "Unbuild Component Line"
 msgstr "Parçalama Bileşen Satırı"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__unbuild_id
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_stock_scrap__unbuild_id
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__unbuild_id
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_stock_scrap__unbuild_id
 #: model_terms:ir.ui.view,arch_db:mrp_unbuild_multilevel.stock_scrap_search_view_inherit_unbuild
 msgid "Unbuild Order"
 msgstr "Parçalama Emri"
 
 #. module: mrp_unbuild_multilevel
-#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__product_uom_id
+#: model:ir.model.fields,field_description:mrp_unbuild_multilevel.field_mrp_unbuild_line__product_uom_id
 msgid "Unit"
 msgstr "Birim"
 
