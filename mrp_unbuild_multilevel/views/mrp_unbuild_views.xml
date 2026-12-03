@@ -23,7 +23,8 @@
                        options="{'no_open': True}"/>
                 <field name="disassembly_action"
                        invisible="component_type != 'semi'"
-                       readonly="state == 'done'"/>
+                       readonly="state == 'done'"
+                       widget="radio" options="{'horizontal': True}"/>
                 <field name="scrap_qty"
                        readonly="disassembly_action == 'disassemble' or state == 'done'" force_save="1"
                        invisible="disassembly_action == 'disassemble'"/>
