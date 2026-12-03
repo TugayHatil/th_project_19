@@ -316,7 +316,7 @@ msgstr ""
 #. module: mrp_unbuild_multilevel
 #. odoo-xml
 #: code:addons/mrp_unbuild_multilevel/views/mrp_unbuild_views.xml:0
-msgid "Scrapped"
+msgid "Scraps"
 msgstr ""
 
 #. module: mrp_unbuild_multilevel

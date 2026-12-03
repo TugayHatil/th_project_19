@@ -292,8 +292,8 @@ msgstr "Birim"
 #. module: mrp_unbuild_multilevel
 #. odoo-xml
 #: code:addons/mrp_unbuild_multilevel/views/mrp_unbuild_views.xml
-msgid "Scrapped"
-msgstr "Hurdaya Ayrılan"
+msgid "Scraps"
+msgstr "Hurdalar"
 
 #. module: mrp_unbuild_multilevel
 msgid "Scrapped Components"
