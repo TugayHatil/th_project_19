@@ -9,6 +9,7 @@ class MrpUnbuildLine(models.Model):
     _name = 'mrp.unbuild.line'
     _description = "Unbuild Component Line"
     _order = 'unbuild_id, sequence, id'
+    _check_company_auto = True
 
     unbuild_id = fields.Many2one(
         'mrp.unbuild', 'Unbuild Order', required=True, index=True, ondelete='cascade')
@@ -26,10 +27,11 @@ class MrpUnbuildLine(models.Model):
     level = fields.Integer('Level', compute='_compute_level', store=True)
     product_id = fields.Many2one(
         'product.product', 'Product', required=True, readonly=True, check_company=True)
-    bom_line_id = fields.Many2one('mrp.bom.line', 'BoM Line', readonly=True)
-    origin_move_id = fields.Many2one('stock.move', 'Manufacturing Order Move', readonly=True)
+    bom_line_id = fields.Many2one('mrp.bom.line', 'BoM Line', readonly=True, check_company=True)
+    origin_move_id = fields.Many2one(
+        'stock.move', 'Manufacturing Order Move', readonly=True, check_company=True)
     bom_id = fields.Many2one(
-        'mrp.bom', 'Bill of Material', readonly=True,
+        'mrp.bom', 'Bill of Material', readonly=True, check_company=True,
         help="Bill of material used to disassemble this semi-finished product.")
     product_qty = fields.Float('Quantity', digits='Product Unit', readonly=True)
     product_uom_id = fields.Many2one('uom.uom', 'Unit', required=True, readonly=True)

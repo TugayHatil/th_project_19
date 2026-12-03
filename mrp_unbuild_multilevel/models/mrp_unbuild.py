@@ -45,7 +45,11 @@ class MrpUnbuild(models.Model):
     # ------------------------------------------------------------------
 
     def _ml_find_boms(self, products):
-        return self.env['mrp.bom']._bom_find(products, company_id=self.company_id.id, bom_type='normal')
+        # same picking type restriction as bom.explode: a BoM pinned to another
+        # operation type must not be used to disassemble this product
+        return self.env['mrp.bom']._bom_find(
+            products, picking_type=self.bom_id.picking_type_id,
+            company_id=self.company_id.id, bom_type='normal')
 
     def _ml_is_manufactured(self, product):
         return bool(product.route_ids.rule_ids.filtered(lambda r: r.action == 'manufacture'))

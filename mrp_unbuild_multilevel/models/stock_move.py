@@ -7,4 +7,4 @@ class StockMove(models.Model):
 
     unbuild_line_id = fields.Many2one(
         'mrp.unbuild.line', 'Unbuild Component Line',
-        index='btree_not_null', copy=False, readonly=True)
+        index='btree_not_null', copy=False, readonly=True, check_company=True)
