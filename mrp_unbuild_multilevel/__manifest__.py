@@ -21,7 +21,7 @@ emirleri parçalama emrine bağlanır ve "Hurdalar" akıllı butonundan açılı
     'website': "https://projet.solutions",
 
     'category': 'Manufacturing/Manufacturing',
-    'version': '19.0.1.1.4',
+    'version': '19.0.1.1.5',
 
     'depends': [
         'mrp',

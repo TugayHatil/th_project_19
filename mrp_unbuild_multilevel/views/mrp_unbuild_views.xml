@@ -17,14 +17,14 @@
                 <field name="component_type" readonly="1" force_save="1" widget="badge"
                        decoration-info="component_type == 'semi'"
                        decoration-muted="component_type == 'raw'"/>
-                <field name="bom_id" optional="hide" readonly="1" force_save="1"/>
-                <field name="product_qty" readonly="1" force_save="1"/>
-                <field name="product_uom_id" groups="uom.group_uom" readonly="1" force_save="1"
-                       options="{'no_open': True}"/>
                 <field name="disassembly_action" column_invisible="1" force_save="1"/>
                 <field name="is_disassemble" widget="unbuild_disassemble"
                        invisible="component_type != 'semi'"
                        readonly="state == 'done'"/>
+                <field name="bom_id" optional="hide" readonly="1" force_save="1"/>
+                <field name="product_qty" readonly="1" force_save="1"/>
+                <field name="product_uom_id" groups="uom.group_uom" readonly="1" force_save="1"
+                       options="{'no_open': True}"/>
                 <field name="scrap_qty"
                        readonly="is_disassemble or state == 'done'" force_save="1"
                        invisible="is_disassemble"/>
