@@ -14,7 +14,9 @@
                 <field name="bom_line_id" column_invisible="1" force_save="1"/>
                 <field name="origin_move_id" column_invisible="1" force_save="1"/>
                 <field name="product_id" widget="unbuild_hierarchy_product" readonly="1" force_save="1"/>
-                <field name="component_type" readonly="1" force_save="1"/>
+                <field name="component_type" readonly="1" force_save="1" widget="badge"
+                       decoration-info="component_type == 'semi'"
+                       decoration-muted="component_type == 'raw'"/>
                 <field name="bom_id" optional="hide" readonly="1" force_save="1"/>
                 <field name="product_qty" readonly="1" force_save="1"/>
                 <field name="product_uom_id" groups="uom.group_uom" readonly="1" force_save="1"
