@@ -196,10 +196,6 @@ msgid "Quantity"
 msgstr "Miktar"
 
 #. module: mrp_unbuild_multilevel
-msgid "Raw Material"
-msgstr "Hammadde"
-
-#. module: mrp_unbuild_multilevel
 msgid "Return as a Whole"
 msgstr "Bütün Olarak Geri Al"
 
@@ -210,10 +206,6 @@ msgstr "Hurda Konumu"
 #. module: mrp_unbuild_multilevel
 msgid "Scrap Quantity"
 msgstr "Hurda Miktarı"
-
-#. module: mrp_unbuild_multilevel
-msgid "Semi-Finished"
-msgstr "Yarı Mamul"
 
 #. module: mrp_unbuild_multilevel
 msgid "Sequence"
@@ -295,12 +287,4 @@ msgstr "Birim"
 msgid "Scraps"
 msgstr "Hurdalar"
 
-#. module: mrp_unbuild_multilevel
-msgid "Scrapped Components"
-msgstr "Hurdaya Ayrılan Bileşenler"
 
-#. module: mrp_unbuild_multilevel
-#. odoo-python
-#: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild.py
-msgid "Scrapped Products"
-msgstr "Hurdaya Ayrılan Ürünler"

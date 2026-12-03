@@ -99,3 +99,34 @@ registry.category("fields").add("unbuild_hierarchy_product", {
         { name: "disassembly_action", type: "selection" },
     ],
 });
+
+export class UnbuildDisassembleField extends Component {
+    static template = "mrp_unbuild_multilevel.UnbuildDisassembleField";
+    static props = { ...standardFieldProps };
+
+    get checked() {
+        return Boolean(this.props.record.data[this.props.name]);
+    }
+
+    get label() {
+        return this.props.record.fields[this.props.name].string || "";
+    }
+
+    onChange(ev) {
+        const checked = ev.target.checked;
+        // write the canonical selection too, so the hierarchy onchange sees
+        // the new action even if the boolean inverse has not run yet
+        this.props.record.update({
+            [this.props.name]: checked,
+            disassembly_action: checked ? "disassemble" : "keep",
+        });
+    }
+}
+
+registry.category("fields").add("unbuild_disassemble", {
+    component: UnbuildDisassembleField,
+    supportedTypes: ["boolean"],
+    fieldDependencies: [
+        { name: "disassembly_action", type: "selection" },
+    ],
+});
