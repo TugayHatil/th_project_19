@@ -408,3 +408,23 @@ class TestUnbuildMultiLevel(TransactionCase):
         action = unbuild.action_view_scraps()
         self.assertEqual(action['res_model'], 'stock.scrap')
         self.assertEqual(action['domain'], [('unbuild_id', '=', unbuild.id)])
+
+    def test_14_disassemble_checkbox(self):
+        """The single-click checkbox drives the keep/disassemble action."""
+        self._stock_watch()
+        unbuild = self._new_unbuild()
+        mech = self._line(unbuild, self.mechanism)
+        self.assertFalse(mech.is_disassemble)
+        self._set(mech, is_disassemble=True)
+        self.assertEqual(mech.disassembly_action, 'disassemble')
+        self.assertTrue(mech.is_disassemble)
+        self.assertEqual(mech.child_line_ids.product_id, self.motor | self.gauge)
+        # a raw material cannot be disassembled through the flag
+        self._set(self._line(unbuild, self.case), is_disassemble=True)
+        self.assertEqual(self._line(unbuild, self.case).disassembly_action, 'keep')
+        self.assertFalse(self._line(unbuild, self.case).is_disassemble)
+        # unchecking removes the children again
+        self._set(mech, is_disassemble=False)
+        self.assertEqual(mech.disassembly_action, 'keep')
+        self.assertFalse(unbuild.component_line_ids.filtered(
+            lambda l: l.product_id in self.motor | self.gauge))

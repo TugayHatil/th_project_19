@@ -178,10 +178,15 @@ class MrpUnbuild(models.Model):
 
     @staticmethod
     def _ml_previous(lines):
-        return {
-            line.key: {'disassembly_action': line.disassembly_action, 'scrap_qty': line.scrap_qty}
-            for line in lines if line.key
-        }
+        previous = {}
+        for line in lines:
+            if not line.key:
+                continue
+            # is_disassemble carries the pending checkbox value during onchanges,
+            # before its inverse has written disassembly_action
+            action = 'disassemble' if line.is_disassemble else 'keep'
+            previous[line.key] = {'disassembly_action': action, 'scrap_qty': line.scrap_qty}
+        return previous
 
     @staticmethod
     def _ml_value(record, fname):

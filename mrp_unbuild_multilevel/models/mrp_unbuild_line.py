@@ -43,6 +43,9 @@ class MrpUnbuildLine(models.Model):
         ('keep', 'Return as a Whole'),
         ('disassemble', 'Disassemble'),
     ], string='Disassembly Action', required=True, default='keep')
+    is_disassemble = fields.Boolean(
+        'Disassemble', compute='_compute_is_disassemble',
+        inverse='_inverse_is_disassemble')
     scrap_qty = fields.Float('Scrap Quantity', digits='Product Unit', default=0.0)
     good_qty = fields.Float(
         'Good Quantity', digits='Product Unit',
@@ -62,6 +65,17 @@ class MrpUnbuildLine(models.Model):
     def _compute_level(self):
         for line in self:
             line.level = (line.key or '').count(KEY_SEPARATOR) + 1
+
+    @api.depends('disassembly_action')
+    def _compute_is_disassemble(self):
+        for line in self:
+            line.is_disassemble = line.disassembly_action == 'disassemble'
+
+    def _inverse_is_disassemble(self):
+        for line in self:
+            if line.component_type != 'semi':
+                continue
+            line.disassembly_action = 'disassemble' if line.is_disassemble else 'keep'
 
     @api.depends('product_qty', 'scrap_qty', 'disassembly_action')
     def _compute_good_qty(self):
@@ -156,7 +170,7 @@ class MrpUnbuildLine(models.Model):
         self._check_editable()
         res = super().write(vals)
         if not self.env.context.get('mrp_unbuild_ml_skip_sync') and \
-                {'disassembly_action', 'scrap_qty'} & set(vals):
+                {'disassembly_action', 'is_disassemble', 'scrap_qty'} & set(vals):
             self.unbuild_id.exists()._sync_component_lines()
         return res
 
