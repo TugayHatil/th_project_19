@@ -7,6 +7,8 @@ import { ListRenderer } from "@web/views/list/list_renderer";
 const KEY_SEPARATOR = "/";
 
 export class UnbuildHierarchyListRenderer extends ListRenderer {
+    static rowsTemplate = "mrp_unbuild_multilevel.UnbuildHierarchyRows";
+
     setup() {
         super.setup();
         this.hierarchyState = useState({ collapsed: {} });
@@ -18,6 +20,13 @@ export class UnbuildHierarchyListRenderer extends ListRenderer {
                 },
             },
         });
+    }
+
+    get hierarchyRecords() {
+        // onchange appends new lines at the end; display them in tree order
+        return [...this.props.list.records].sort(
+            (r1, r2) => (r1.data.sequence || 0) - (r2.data.sequence || 0)
+        );
     }
 
     getRowClass(record) {
