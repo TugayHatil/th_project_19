@@ -184,8 +184,12 @@ msgid "Product"
 msgstr "Ürün"
 
 #. module: mrp_unbuild_multilevel
-msgid "Product Type"
-msgstr "Ürün Türü"
+msgid "Type"
+msgstr "Tür"
+
+#. module: mrp_unbuild_multilevel
+msgid "H: raw material, Y: semi-finished product."
+msgstr "H: hammadde, Y: yarı mamul."
 
 #. module: mrp_unbuild_multilevel
 msgid "Quantity"

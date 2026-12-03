@@ -36,9 +36,10 @@ class MrpUnbuildLine(models.Model):
     product_qty = fields.Float('Quantity', digits='Product Unit', readonly=True)
     product_uom_id = fields.Many2one('uom.uom', 'Unit', required=True, readonly=True)
     component_type = fields.Selection([
-        ('raw', 'Raw Material'),
-        ('semi', 'Semi-Finished'),
-    ], string='Product Type', required=True, default='raw', readonly=True)
+        ('raw', 'H'),
+        ('semi', 'Y'),
+    ], string='Type', required=True, default='raw', readonly=True,
+        help="H: raw material, Y: semi-finished product.")
     disassembly_action = fields.Selection([
         ('keep', 'Return as a Whole'),
         ('disassemble', 'Disassemble'),
