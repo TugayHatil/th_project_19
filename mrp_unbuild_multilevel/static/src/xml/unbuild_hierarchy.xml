@@ -19,11 +19,10 @@
     </t>
 
     <t t-name="mrp_unbuild_multilevel.UnbuildDisassembleField">
-        <div class="o_field_boolean o_unbuild_disassemble form-check d-inline-flex align-items-center gap-1">
+        <div class="o_field_boolean o_unbuild_disassemble form-check d-inline-flex align-items-center">
             <input type="checkbox" class="form-check-input" role="switch" name="is_disassemble"
                    t-att-checked="checked" t-att-disabled="props.readonly"
                    t-on-change="onChange"/>
-            <span class="o_unbuild_disassemble_label" t-esc="label"/>
         </div>
     </t>
 </templates>

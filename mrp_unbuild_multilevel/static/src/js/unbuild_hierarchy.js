@@ -108,10 +108,6 @@ export class UnbuildDisassembleField extends Component {
         return Boolean(this.props.record.data[this.props.name]);
     }
 
-    get label() {
-        return this.props.record.fields[this.props.name].string || "";
-    }
-
     onChange(ev) {
         const checked = ev.target.checked;
         // write the canonical selection too, so the hierarchy onchange sees
