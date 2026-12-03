@@ -169,13 +169,25 @@ class TestUnbuildMultiLevel(TransactionCase):
         self.assertAlmostEqual(glass.good_qty, 0.75)
         unbuild.action_unbuild()
         moves = self._done_moves(unbuild)
+        # recovered first to the destination location, then scrapped out via stock.scrap
+        self.assertEqual(moves[(self.minute, self.stock)], 1.0)
         self.assertEqual(moves[(self.minute, self.scrap_location)], 1.0)
-        self.assertNotIn((self.minute, self.stock), moves)
+        self.assertEqual(self._qty(self.minute, self.stock), 0.0)
         self.assertEqual(moves[(self.hour, self.stock)], 1.0)
         self.assertEqual(moves[(self.second, self.stock)], 1.0)
-        self.assertAlmostEqual(moves[(self.glass, self.stock)], 0.75)
+        self.assertAlmostEqual(moves[(self.glass, self.stock)], 1.0)
         self.assertAlmostEqual(moves[(self.glass, self.scrap_location)], 0.25)
         self.assertAlmostEqual(self._qty(self.glass, self.stock), 0.75)
+        # one standard scrap order per scrapped line
+        self.assertEqual(len(unbuild.scrap_ids), 2)
+        self.assertEqual(unbuild.scrap_count, 2)
+        self.assertTrue(all(s.state == 'done' for s in unbuild.scrap_ids))
+        scrap_minute = unbuild.scrap_ids.filtered(lambda s: s.product_id == self.minute)
+        self.assertEqual(scrap_minute.scrap_qty, 1.0)
+        self.assertEqual(scrap_minute.unbuild_id, unbuild)
+        self.assertEqual(scrap_minute.scrap_location_id, self.scrap_location)
+        self.assertEqual(scrap_minute.location_id, self.stock)
+        self.assertEqual(scrap_minute.move_ids.location_dest_id, self.scrap_location)
 
     def test_05_scrap_semi_finished(self):
         self._stock_watch()
@@ -187,8 +199,11 @@ class TestUnbuildMultiLevel(TransactionCase):
         self.assertEqual(mech.good_qty, 0.0)
         unbuild.action_unbuild()
         moves = self._done_moves(unbuild)
+        self.assertEqual(moves[(self.mechanism, self.stock)], 1.0)
         self.assertEqual(moves[(self.mechanism, self.scrap_location)], 1.0)
-        self.assertNotIn((self.mechanism, self.stock), moves)
+        self.assertEqual(self._qty(self.mechanism, self.stock), 0.0)
+        self.assertEqual(len(unbuild.scrap_ids), 1)
+        self.assertEqual(unbuild.scrap_ids.product_id, self.mechanism)
         self.assertFalse(self._component_moves(unbuild).filtered(lambda m: m.product_id in self.motor | self.gauge))
 
     def test_06_change_parent_choice_clears_children(self):
@@ -292,9 +307,11 @@ class TestUnbuildMultiLevel(TransactionCase):
         for line in unbuild.component_line_ids.filtered(lambda l: l.disassembly_action != 'disassemble'):
             self.assertEqual(sum(line.move_ids.mapped('quantity')), line.product_qty)
             self.assertTrue(all(m.state == 'done' for m in line.move_ids))
-        self.assertEqual(len(moves.filtered(lambda m: m.product_id == self.second)), 2)  # good + scrap
+        self.assertEqual(len(moves.filtered(lambda m: m.product_id == self.second)), 2)  # recovered + scrap
         self.assertEqual(len(moves.filtered(lambda m: m.product_id == self.hour)), 1)
-        self.assertEqual(sum(moves.filtered(lambda m: m.product_id == self.second).mapped('quantity')), 3)
+        second_moves = moves.filtered(lambda m: m.product_id == self.second)
+        self.assertEqual(second_moves.filtered(lambda m: m.scrap_id).quantity, 1)
+        self.assertEqual(second_moves.filtered(lambda m: not m.scrap_id).quantity, 3)
         # a done order cannot be validated nor modified again
         with self.assertRaises(UserError):
             unbuild.action_unbuild()
@@ -322,9 +339,11 @@ class TestUnbuildMultiLevel(TransactionCase):
         self.assertEqual(self._line(unbuild, self.hour).parent_line_id, nested)
         unbuild.action_unbuild()
         moves = self._done_moves(unbuild)
+        self.assertEqual(moves[(self.gauge, self.stock)], 1.0)
         self.assertEqual(moves[(self.gauge, self.scrap_location)], 1.0)
-        self.assertNotIn((self.gauge, self.stock), moves)
+        self.assertEqual(self._qty(self.gauge, self.stock), 0.0)
         self.assertEqual(moves[(self.hour, self.stock)], 1.0)
+        self.assertEqual(len(unbuild.scrap_ids), 1)
 
     def test_11_circular_bom(self):
         # Odoo refuses cyclic BoMs on save; simulate legacy / imported data at SQL level.
@@ -378,9 +397,14 @@ class TestUnbuildMultiLevel(TransactionCase):
         unbuild.action_unbuild()
         moves = self._done_moves(unbuild)
         self.assertEqual(moves, {
+            (self.case, self.stock): 1.0,
             (self.case, self.scrap_location): 1.0,
             (self.glass, self.stock): 1.0,
             (self.motor, self.stock): 1.0,
             (self.gauge, self.stock): 1.0,
         })
         self.assertEqual(self._qty(self.watch, self.stock), 1.0)
+        self.assertEqual(unbuild.scrap_ids.product_id, self.case)
+        action = unbuild.action_view_scraps()
+        self.assertEqual(action['res_model'], 'stock.scrap')
+        self.assertEqual(action['domain'], [('unbuild_id', '=', unbuild.id)])

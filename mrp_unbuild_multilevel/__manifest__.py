@@ -12,15 +12,16 @@ alt satırlar ve alt seçimler temizlenir.
 
 Tüm bileşenlerde (hammadde ve yarı mamul) hurda miktarı girilir, sağlam
 miktar otomatik hesaplanır. Doğrulamada standart parçalama stok hareketleri
-korunur: sağlam miktarlar hedef konuma, hurda miktarlar hurda konumuna
-gider; sökülen yarı mamul stoğa girmez, yalnızca alt bileşenleri hareket
-görür.""",
+korunur: bileşenler hedef konuma girer, hurda miktarlar standart
+Hurdaya Ayırma (stock.scrap) emirleriyle hurda konumuna çıkar; sökülen
+yarı mamul stoğa girmez, yalnızca alt bileşenleri hareket görür. Hurda
+emirleri parçalama emrine bağlanır ve "Hurdalar" akıllı butonundan açılır.""",
 
     'author': "Projet Solutions",
     'website': "https://projet.solutions",
 
     'category': 'Manufacturing/Manufacturing',
-    'version': '19.0.1.0.5',
+    'version': '19.0.1.0.6',
 
     'depends': [
         'mrp',
@@ -29,6 +30,7 @@ görür.""",
     'data': [
         'security/ir.model.access.csv',
         'views/mrp_unbuild_views.xml',
+        'views/stock_scrap_views.xml',
     ],
     'assets': {
         'web.assets_backend': [

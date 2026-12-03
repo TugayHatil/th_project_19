@@ -25,14 +25,13 @@ class MrpUnbuild(models.Model):
         domain="[('usage', '=', 'inventory')]", check_company=True,
         compute='_compute_scrap_location_id', store=True, readonly=False, precompute=True,
         help="Location receiving the scrapped components and semi-finished products.")
-    scrap_line_count = fields.Integer(
-        'Scrapped Components', compute='_compute_scrap_line_count')
+    scrap_ids = fields.One2many('stock.scrap', 'unbuild_id', 'Scraps', copy=False)
+    scrap_count = fields.Integer('Scraps', compute='_compute_scrap_count')
 
-    @api.depends('component_line_ids.scrap_qty')
-    def _compute_scrap_line_count(self):
+    @api.depends('scrap_ids')
+    def _compute_scrap_count(self):
         for unbuild in self:
-            unbuild.scrap_line_count = len(unbuild.component_line_ids.filtered(
-                lambda l: not l.product_uom_id.is_zero(l.scrap_qty)))
+            unbuild.scrap_count = len(unbuild.scrap_ids)
 
     @api.depends('company_id')
     def _compute_scrap_location_id(self):
@@ -259,18 +258,12 @@ class MrpUnbuild(models.Model):
     # Validation / stock moves
     # ------------------------------------------------------------------
 
-    def action_view_scrap_lines(self):
+    def action_view_scraps(self):
         self.ensure_one()
-        return {
-            'name': _('Scrapped Products'),
-            'type': 'ir.actions.act_window',
-            'res_model': 'mrp.unbuild.line',
-            'view_mode': 'list',
-            'views': [(self.env.ref(
-                'mrp_unbuild_multilevel.mrp_unbuild_line_view_list_scrap').id, 'list')],
-            'domain': [('unbuild_id', '=', self.id), ('scrap_qty', '>', 0)],
-            'context': {'create': False},
-        }
+        action = self.env['ir.actions.act_window']._for_xml_id('stock.action_stock_scrap')
+        action['domain'] = [('unbuild_id', '=', self.id)]
+        action['context'] = dict(self.env.context, default_unbuild_id=self.id)
+        return action
 
     def action_unbuild(self):
         self.ensure_one()
@@ -278,7 +271,30 @@ class MrpUnbuild(models.Model):
             raise UserError(_("The unbuild order %(name)s is already done.", name=self.display_name))
         self._sync_component_lines()
         self._ml_check_before_unbuild()
-        return super().action_unbuild()
+        res = super().action_unbuild()
+        self._ml_scrap_components()
+        return res
+
+    def _ml_scrap_components(self):
+        """Route the scrapped part of every component line through the standard
+        scrap flow: a stock.scrap order validated once the recovered components
+        have reached the destination location."""
+        self.ensure_one()
+        Scrap = self.env['stock.scrap']
+        for line in self.component_line_ids:
+            if line.disassembly_action == 'disassemble' or line.product_uom_id.is_zero(line.scrap_qty):
+                continue
+            scrap = Scrap.create({
+                'unbuild_id': self.id,
+                'product_id': line.product_id.id,
+                'product_uom_id': line.product_uom_id.id,
+                'scrap_qty': line.scrap_qty,
+                'location_id': self.location_dest_id.id,
+                'scrap_location_id': self.scrap_location_id.id,
+                'origin': self.name,
+                'company_id': self.company_id.id,
+            })
+            scrap.action_validate()
 
     def _ml_check_before_unbuild(self):
         self.ensure_one()
@@ -339,21 +355,7 @@ class MrpUnbuild(models.Model):
                     bom_line_id=child.bom_line_id.id)
                 moves |= self._ml_apply_line(child, child_move)
             return moves
-        uom = line.product_uom_id
-        if uom.compare(line.scrap_qty, move.product_uom_qty) >= 0:
-            move.location_dest_id = self.scrap_location_id
-            return move
-        if uom.is_zero(line.scrap_qty):
-            return move
-        move.product_uom_qty -= line.scrap_qty
-        scrap_move = move.copy({
-            'product_uom_qty': line.scrap_qty,
-            'location_dest_id': self.scrap_location_id.id,
-            'warehouse_id': False,
-            'unbuild_id': self.id,
-            'unbuild_line_id': line.id,
-            'origin_returned_move_id': move.origin_returned_move_id.id,
-            'bom_line_id': move.bom_line_id.id,
-            'date': move.date,
-        })
-        return move | scrap_move
+        # The whole line quantity is recovered to the destination location;
+        # the scrapped part leaves the stock afterwards through a stock.scrap
+        # order (see _ml_scrap_components).
+        return move

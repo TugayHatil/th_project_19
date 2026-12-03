@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="stock_scrap_form_view_inherit_unbuild" model="ir.ui.view">
+        <field name="name">stock.scrap.form.inherit.unbuild</field>
+        <field name="model">stock.scrap</field>
+        <field name="inherit_id" ref="stock.stock_scrap_form_view"/>
+        <field name="arch" type="xml">
+            <field name="production_id" position="after">
+                <field name="unbuild_id" domain="[('company_id', '=', company_id)]"
+                       invisible="not unbuild_id" readonly="state == 'done'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="stock_scrap_form_view2_inherit_unbuild" model="ir.ui.view">
+        <field name="name">stock.scrap.form2.inherit.unbuild</field>
+        <field name="model">stock.scrap</field>
+        <field name="inherit_id" ref="stock.stock_scrap_form_view2"/>
+        <field name="arch" type="xml">
+            <field name="production_id" position="after">
+                <field name="unbuild_id" invisible="not unbuild_id" readonly="state == 'done'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="stock_scrap_search_view_inherit_unbuild" model="ir.ui.view">
+        <field name="name">stock.scrap.search.inherit.unbuild</field>
+        <field name="model">stock.scrap</field>
+        <field name="inherit_id" ref="stock.stock_scrap_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='production_id']" position="after">
+                <filter string="Unbuild Order" name="unbuild_id" domain="[]"
+                        context="{'group_by': 'unbuild_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
