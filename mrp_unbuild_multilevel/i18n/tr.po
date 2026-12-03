@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:01+0000\n"
-"PO-Revision-Date: 2026-12-03 09:01+0000\n"
+"POT-Creation-Date: 2026-12-04 00:00+0000\n"
+"PO-Revision-Date: 2026-12-04 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: tr\n"
@@ -15,6 +15,194 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__bom_id
+msgid "Bill of Material"
+msgstr "Ürün Ağacı"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,help:mrp_unbuild_multilevel.field_mrp_unbuild_line__bom_id
+msgid "Bill of material used to disassemble this semi-finished product."
+msgstr "Bu yarı mamulü sökmek için kullanılan ürün ağacı."
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__bom_line_id
+msgid "BoM Line"
+msgstr "Ürün Ağacı Satırı"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__child_line_ids
+msgid "Child Lines"
+msgstr "Alt Satırlar"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__company_id
+msgid "Company"
+msgstr "Şirket"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild__component_line_ids
+#: model_terms:ir.ui.view,arch_db:mrp_unbuild_multilevel.mrp_unbuild_form_view_inherit_multilevel
+#: model_terms:ir.ui.view,arch_db:mrp_unbuild_multilevel.mrp_unbuild_form_view_simplified_inherit_multilevel
+msgid "Components"
+msgstr "Bileşenler"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__create_date
+msgid "Created on"
+msgstr "Oluşturulma"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__is_disassemble
+#: model:ir.model.fields.selection,name:mrp_unbuild_multilevel.selection__mrp_unbuild_line__disassembly_action__disassemble
+msgid "Disassemble"
+msgstr "Sök"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__disassembly_action
+msgid "Disassembly Action"
+msgstr "Söküm İşlemi"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__good_qty
+msgid "Good Quantity"
+msgstr "Sağlam Miktar"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__key
+msgid "Hierarchy Key"
+msgstr "Hiyerarşi Anahtarı"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__level
+msgid "Level"
+msgstr "Seviye"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,help:mrp_unbuild_multilevel.field_mrp_unbuild__scrap_location_id
+msgid "Location receiving the scrapped components and semi-finished products."
+msgstr "Hurdaya ayrılan bileşen ve yarı mamullerin gönderileceği konum."
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__origin_move_id
+msgid "Manufacturing Order Move"
+msgstr "Üretim Emri Hareketi"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__parent_line_id
+msgid "Parent Line"
+msgstr "Üst Satır"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__product_id
+msgid "Product"
+msgstr "Ürün"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__component_type
+msgid "Type"
+msgstr "Tür"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,help:mrp_unbuild_multilevel.field_mrp_unbuild_line__component_type
+msgid "H: raw material, Y: semi-finished product."
+msgstr "H: hammadde, Y: yarı mamul."
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__product_qty
+msgid "Quantity"
+msgstr "Miktar"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields.selection,name:mrp_unbuild_multilevel.selection__mrp_unbuild_line__disassembly_action__keep
+msgid "Return as a Whole"
+msgstr "Bütün Olarak Geri Al"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild__scrap_location_id
+msgid "Scrap Location"
+msgstr "Hurda Konumu"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__scrap_qty
+msgid "Scrap Quantity"
+msgstr "Hurda Miktarı"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild__scrap_ids
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild__scrap_count
+#: model_terms:ir.ui.view,arch_db:mrp_unbuild_multilevel.mrp_unbuild_form_view_inherit_multilevel
+#: model_terms:ir.ui.view,arch_db:mrp_unbuild_multilevel.mrp_unbuild_form_view_simplified_inherit_multilevel
+msgid "Scraps"
+msgstr "Hurdalar"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__state
+msgid "Status"
+msgstr "Durum"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__move_ids
+msgid "Stock Moves"
+msgstr "Stok Hareketleri"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,help:mrp_unbuild_multilevel.field_mrp_unbuild_line__key
+msgid ""
+"Technical path of BoM lines/MO moves leading to this component. Identifies "
+"the line by its branch, not only by its product."
+msgstr ""
+"Bu bileşene ulaşan ürün ağacı satırı/üretim hareketi teknik yolu. Satırı "
+"yalnızca ürününe göre değil, bulunduğu dala göre tanımlar."
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model,name:mrp_unbuild_multilevel.model_mrp_unbuild_line
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_stock_move__unbuild_line_id
+msgid "Unbuild Component Line"
+msgstr "Parçalama Bileşen Satırı"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__unbuild_id
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_stock_scrap__unbuild_id
+#: model_terms:ir.ui.view,arch_db:mrp_unbuild_multilevel.stock_scrap_search_view_inherit_unbuild
+msgid "Unbuild Order"
+msgstr "Parçalama Emri"
+
+#. module: mrp_unbuild_multilevel
+#: model:ir.model.fields,name:mrp_unbuild_multilevel.field_mrp_unbuild_line__product_uom_id
+msgid "Unit"
+msgstr "Birim"
 
 #. module: mrp_unbuild_multilevel
 #. odoo-python
@@ -63,55 +251,11 @@ msgid "%(product)s: the scrap quantity cannot be negative."
 msgstr "%(product)s: hurda miktarı negatif olamaz."
 
 #. module: mrp_unbuild_multilevel
-msgid "Bill of Material"
-msgstr "Ürün Ağacı"
-
-#. module: mrp_unbuild_multilevel
-msgid "Bill of material used to disassemble this semi-finished product."
-msgstr "Bu yarı mamulü sökmek için kullanılan ürün ağacı."
-
-#. module: mrp_unbuild_multilevel
-msgid "BoM Line"
-msgstr "Ürün Ağacı Satırı"
-
-#. module: mrp_unbuild_multilevel
-msgid "Child Lines"
-msgstr "Alt Satırlar"
-
-#. module: mrp_unbuild_multilevel
-msgid "Company"
-msgstr "Şirket"
-
-#. module: mrp_unbuild_multilevel
-msgid "Components"
-msgstr "Bileşenler"
-
-#. module: mrp_unbuild_multilevel
-msgid "Created by"
-msgstr "Oluşturan"
-
-#. module: mrp_unbuild_multilevel
-msgid "Created on"
-msgstr "Oluşturulma"
-
-#. module: mrp_unbuild_multilevel
-msgid "Disassemble"
-msgstr "Sök"
-
-#. module: mrp_unbuild_multilevel
-msgid "Disassembly Action"
-msgstr "Söküm İşlemi"
-
-#. module: mrp_unbuild_multilevel
 #. odoo-python
 #: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild.py
 #: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild_line.py
 msgid "Disassembly not possible"
 msgstr "Söküm yapılamaz"
-
-#. module: mrp_unbuild_multilevel
-msgid "Display Name"
-msgstr "Görünen Ad"
 
 #. module: mrp_unbuild_multilevel
 #. odoo-python
@@ -121,38 +265,10 @@ msgid "Duplicate component lines on %(unbuild)s."
 msgstr "%(unbuild)s üzerinde mükerrer bileşen satırları var."
 
 #. module: mrp_unbuild_multilevel
-msgid "Good Quantity"
-msgstr "Sağlam Miktar"
-
-#. module: mrp_unbuild_multilevel
-msgid "Hierarchy Key"
-msgstr "Hiyerarşi Anahtarı"
-
-#. module: mrp_unbuild_multilevel
-msgid "ID"
-msgstr "ID"
-
-#. module: mrp_unbuild_multilevel
 #. odoo-python
 #: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild_line.py
 msgid "Invalid scrap quantity"
 msgstr "Geçersiz hurda miktarı"
-
-#. module: mrp_unbuild_multilevel
-msgid "Last Updated by"
-msgstr "Son Güncelleyen"
-
-#. module: mrp_unbuild_multilevel
-msgid "Last Updated on"
-msgstr "Son Güncelleme"
-
-#. module: mrp_unbuild_multilevel
-msgid "Level"
-msgstr "Seviye"
-
-#. module: mrp_unbuild_multilevel
-msgid "Location receiving the scrapped components and semi-finished products."
-msgstr "Hurdaya ayrılan bileşen ve yarı mamullerin gönderileceği konum."
 
 #. module: mrp_unbuild_multilevel
 #. odoo-python
@@ -166,70 +282,10 @@ msgstr ""
 "%(products)s"
 
 #. module: mrp_unbuild_multilevel
-msgid "Manufacturing Order Move"
-msgstr "Üretim Emri Hareketi"
-
-#. module: mrp_unbuild_multilevel
-msgid "Parent Line"
-msgstr "Üst Satır"
-
-#. module: mrp_unbuild_multilevel
 #. odoo-python
 #: code:addons/mrp_unbuild_multilevel/models/mrp_unbuild.py
 msgid "Please set a scrap location to scrap components."
 msgstr "Bileşenleri hurdaya ayırmak için lütfen bir hurda konumu belirleyin."
-
-#. module: mrp_unbuild_multilevel
-msgid "Product"
-msgstr "Ürün"
-
-#. module: mrp_unbuild_multilevel
-msgid "Type"
-msgstr "Tür"
-
-#. module: mrp_unbuild_multilevel
-msgid "H: raw material, Y: semi-finished product."
-msgstr "H: hammadde, Y: yarı mamul."
-
-#. module: mrp_unbuild_multilevel
-msgid "Quantity"
-msgstr "Miktar"
-
-#. module: mrp_unbuild_multilevel
-msgid "Return as a Whole"
-msgstr "Bütün Olarak Geri Al"
-
-#. module: mrp_unbuild_multilevel
-msgid "Scrap Location"
-msgstr "Hurda Konumu"
-
-#. module: mrp_unbuild_multilevel
-msgid "Scrap Quantity"
-msgstr "Hurda Miktarı"
-
-#. module: mrp_unbuild_multilevel
-msgid "Sequence"
-msgstr "Sıra"
-
-#. module: mrp_unbuild_multilevel
-msgid "Status"
-msgstr "Durum"
-
-#. module: mrp_unbuild_multilevel
-msgid "Stock Move"
-msgstr "Stok Hareketi"
-
-#. module: mrp_unbuild_multilevel
-msgid "Stock Moves"
-msgstr "Stok Hareketleri"
-
-#. module: mrp_unbuild_multilevel
-msgid ""
-"Technical path of BoM lines/MO moves leading to this component. Identifies "
-"the line by its branch, not only by its product."
-msgstr ""
-"Bu bileşene ulaşan ürün ağacı satırı/üretim hareketi teknik yolu. Satırı "
-"yalnızca ürününe göre değil, bulunduğu dala göre tanımlar."
 
 #. module: mrp_unbuild_multilevel
 #. odoo-python
@@ -267,24 +323,3 @@ msgstr "Hurda miktarı negatif olamaz."
 #, python-format
 msgid "The unbuild order %(name)s is already done."
 msgstr "%(name)s parçalama emri zaten tamamlandı."
-
-#. module: mrp_unbuild_multilevel
-msgid "Unbuild Component Line"
-msgstr "Parçalama Bileşen Satırı"
-
-#. module: mrp_unbuild_multilevel
-msgid "Unbuild Order"
-msgstr "Parçalama Emri"
-
-#. module: mrp_unbuild_multilevel
-msgid "Unit"
-msgstr "Birim"
-
-
-#. module: mrp_unbuild_multilevel
-#. odoo-xml
-#: code:addons/mrp_unbuild_multilevel/views/mrp_unbuild_views.xml
-msgid "Scraps"
-msgstr "Hurdalar"
-
-
