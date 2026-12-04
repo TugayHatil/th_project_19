@@ -428,3 +428,17 @@ class TestUnbuildMultiLevel(TransactionCase):
         self.assertEqual(mech.disassembly_action, 'keep')
         self.assertFalse(unbuild.component_line_ids.filtered(
             lambda l: l.product_id in self.motor | self.gauge))
+
+    def test_15_explicit_bom_on_create(self):
+        """A bom_id passed to create() must win over the product-driven compute."""
+        self._stock_watch()
+        alt_bom = self.env['mrp.bom'].create({
+            'product_tmpl_id': self.watch.product_tmpl_id.id,
+            'product_qty': 1.0,
+            'type': 'normal',
+            'bom_line_ids': [Command.create({'product_id': self.motor.id, 'product_qty': 3})],
+        })
+        unbuild = self._new_unbuild(bom_id=alt_bom.id)
+        self.assertEqual(unbuild.bom_id, alt_bom)
+        self.assertEqual(unbuild.component_line_ids.product_id, self.motor)
+        self.assertEqual(unbuild.component_line_ids.product_qty, 3.0)

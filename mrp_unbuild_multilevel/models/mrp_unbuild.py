@@ -246,6 +246,12 @@ class MrpUnbuild(models.Model):
     def create(self, vals_list):
         unbuilds = super(MrpUnbuild, self.with_context(mrp_unbuild_ml_skip_sync=True)).create(vals_list)
         unbuilds = unbuilds.with_env(self.env)
+        for unbuild, vals in zip(unbuilds, vals_list):
+            # an explicit bom_id passed at create time is discarded by the
+            # product-driven bom compute; re-apply it so imports/API calls honor it
+            if vals.get('bom_id') and not vals.get('mo_id') \
+                    and unbuild.bom_id.id != vals['bom_id']:
+                unbuild.bom_id = vals['bom_id']
         if not self.env.context.get('mrp_unbuild_ml_skip_sync'):
             unbuilds._sync_component_lines()
         return unbuilds
