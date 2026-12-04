@@ -79,15 +79,17 @@ class ProductTemplate(models.Model):
             [('is_failure_location', '=', True),
              ('usage', '=', 'internal')])
         template_vals = self._pqn_reference_point_vals()
-        # The reference can carry extra operation types / failure
-        # locations (e.g. an unflagged WH/KKD) — union them with the
-        # mechanically required sets: every incoming operation must
-        # produce checks and every flagged failure location stays.
+        # The reference's operation types are authoritative when it
+        # lists any — the auto point mirrors exactly those. A reference
+        # without types falls back to every incoming operation.
+        # Failure locations union instead: the flagged-location set
+        # must always stay covered, reference extras (e.g. an
+        # unflagged WH/KKD) are added on top.
         ref_types = set(
             template_vals.pop('picking_type_ids', [(6, 0, [])])[0][2])
         ref_fails = set(
             template_vals.pop('failure_location_ids', [(6, 0, [])])[0][2])
-        incoming_ids = set(incoming.ids) | ref_types
+        type_ids = ref_types or set(incoming.ids)
         fail_loc_ids = set(fail_locs.ids) | ref_fails
         for tmpl in self:
             point = Point.search(
@@ -111,9 +113,10 @@ class ProductTemplate(models.Model):
                     'measure_on': 'move_line',
                 })
                 point.write(write_vals)
-                point.picking_type_ids = [
-                    (4, t) for t in
-                    incoming_ids - set(point.picking_type_ids.ids)]
+                # Mirror the reference's operation types exactly —
+                # the auto point is template-managed, so types it
+                # does not list are dropped on re-activation too.
+                point.picking_type_ids = [(6, 0, list(type_ids))]
                 point.failure_location_ids = [
                     (4, l) for l in
                     fail_loc_ids - set(point.failure_location_ids.ids)]
@@ -126,7 +129,7 @@ class ProductTemplate(models.Model):
                         'test_type_id') or test_type.id,
                     'team_id': template_vals.get('team_id') or team.id,
                     'measure_on': 'move_line',
-                    'picking_type_ids': [(6, 0, list(incoming_ids))],
+                    'picking_type_ids': [(6, 0, list(type_ids))],
                     'failure_location_ids': [(6, 0, list(fail_loc_ids))],
                     'company_id': tmpl.company_id.id
                     or self.env.company.id,
