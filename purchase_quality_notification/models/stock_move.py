@@ -161,5 +161,23 @@ class StockMove(models.Model):
                         base, move_line_id=False, pqn_sent=False,
                         pqn_sent_qty=rem_qty, pqn_remainder=True))
             elif remainder:
-                remainder.unlink()
+                rem = remainder[:1]
+                free = lines.filtered(
+                    lambda l: l not in merged.mapped(
+                        'move_line_id'))[:1]
+                if free and not merged and not rem.pqn_sent:
+                    # The remainder is the line's only pending check
+                    # (e.g. the unsent part rode to a backorder whose
+                    # product has no quality point) — it takes the line
+                    # over so this send covers it.
+                    rem.write({
+                        'move_line_id': free.id,
+                        'pqn_remainder': False,
+                        'pqn_sent': True,
+                        'pqn_sent_qty': free.quantity})
+                    sent |= rem
+                    merged |= rem
+                    (remainder - rem).unlink()
+                else:
+                    remainder.unlink()
         return sent

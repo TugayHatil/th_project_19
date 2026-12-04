@@ -252,9 +252,25 @@ class StockPicking(models.Model):
                     lambda c: not c.move_line_id
                     and (c.picking_id in self or not c.picking_id)):
                 if check.pqn_remainder:
+                    if not backorder.move_ids.filtered(
+                            lambda m: m.product_id == check.product_id):
+                        continue
                     # The unsent remainder follows the backorder as a
                     # detached check — it must not absorb into a line.
-                    check.picking_id = backorder.id
+                    # When standard Odoo already re-created a line check
+                    # from the quality point, that check covers the same
+                    # unsent quantity and the remainder is dropped.
+                    existing = Check.search([
+                        ('picking_id', '=', backorder.id),
+                        ('product_id', '=', check.product_id.id),
+                        ('quality_state', '=', 'none'),
+                        ('pqn_remainder', '=', False),
+                        ('pqn_sent', '=', False),
+                        ('id', '!=', check.id)], limit=1)
+                    if existing:
+                        check.unlink()
+                    else:
+                        check.picking_id = backorder.id
                     continue
                 existing = Check.search([
                     ('picking_id', '=', backorder.id),
