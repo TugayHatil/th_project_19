@@ -6,12 +6,12 @@
     }
 
     .o_list_table {
-        .o_field_cell {
+        th[data-name]:not([data-name="product_id"]) {
             width: 1%;
         }
-        td:has(.o_unbuild_ml_product) {
-            width: 100%;
-            min-width: 22rem;
+        th[data-name="product_id"] {
+            width: auto;
+            min-width: 20rem;
         }
     }
 
