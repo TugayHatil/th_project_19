@@ -158,9 +158,17 @@ class StockPicking(models.Model):
             ('picking_id', 'in', self.ids),
             ('quality_state', '=', 'none')])
         snapshot = pending.read([
-            'product_id', 'test_type_id', 'team_id', 'company_id',
-            'failure_location_id', 'measure_on', 'pqn_sent',
+            'picking_id', 'product_id', 'test_type_id', 'team_id',
+            'company_id', 'failure_location_id', 'measure_on', 'pqn_sent',
             'pqn_sent_qty', 'pqn_remainder', 'point_id'])
+        # Standard Odoo refuses to validate a picking that still carries
+        # a pending check. Checks parked on an emptied line — or on no
+        # line at all (the unsent remainder) — are detached first; the
+        # backorder sync links them to the new picking afterwards.
+        parked = pending.filtered(
+            lambda c: c.measure_on == 'move_line'
+            and (not c.move_line_id or not c.move_line_id.quantity))
+        parked.write({'picking_id': False})
         res = super()._action_done()
         self._pqn_sync_backorder_checks(pending, snapshot)
         return res
@@ -241,7 +249,8 @@ class StockPicking(models.Model):
             # that product (re-created from the point), which then
             # absorbs the sent state and the stray check is dropped.
             for check in alive.exists().filtered(
-                    lambda c: c.picking_id in self and not c.move_line_id):
+                    lambda c: not c.move_line_id
+                    and (c.picking_id in self or not c.picking_id)):
                 if check.pqn_remainder:
                     # The unsent remainder follows the backorder as a
                     # detached check — it must not absorb into a line.
@@ -278,6 +287,11 @@ class StockPicking(models.Model):
                         lambda m: m.product_id == move.product_id
                         and m.quality_send_ok):
                     move.quality_send_ok = True
+        # A parked check that found no backorder to ride is re-anchored
+        # to its original picking — it must not be left orphaned.
+        orig = {row['id']: m2o(row['picking_id']) for row in snapshot}
+        for check in alive.exists().filtered(lambda c: not c.picking_id):
+            check.picking_id = orig.get(check.id) or self[:1].id
 
     def check_quality(self):
         res = super().check_quality()
