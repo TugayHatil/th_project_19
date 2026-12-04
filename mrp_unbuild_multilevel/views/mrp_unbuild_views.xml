@@ -21,7 +21,10 @@
                 <field name="is_disassemble" widget="unbuild_disassemble"
                        invisible="component_type != 'semi'"
                        readonly="state == 'done'"/>
-                <field name="bom_id" optional="hide" readonly="1" force_save="1"/>
+                <field name="bom_id" optional="hide" force_save="1"
+                       domain="[('product_tmpl_id.product_variant_ids', 'in', product_id),
+                                ('type', '=', 'normal')]"
+                       readonly="component_type != 'semi' or state == 'done'"/>
                 <field name="product_qty" readonly="1" force_save="1"/>
                 <field name="product_uom_id" groups="uom.group_uom" readonly="1" force_save="1"
                        options="{'no_open': True}"/>

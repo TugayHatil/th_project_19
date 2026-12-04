@@ -133,9 +133,17 @@ class MrpUnbuild(models.Model):
                 used_keys[key] += 1
                 if used_keys[key] > 1:
                     key = '%s#%s' % (key, used_keys[key])
-                bom = bom_by_product.get(product) or self.env['mrp.bom']
-                is_semi = bool(bom) or self._ml_is_manufactured(product)
                 prev = previous.get(key, {})
+                bom = bom_by_product.get(product) or self.env['mrp.bom']
+                prev_bom_id = prev.get('bom_id')
+                if prev_bom_id:
+                    prev_bom = self.env['mrp.bom'].browse(prev_bom_id)
+                    # a BoM the user picked for this line stays picked, as long
+                    # as it still manufactures this product
+                    if prev_bom.exists() and prev_bom.type == 'normal' \
+                            and product in prev_bom.product_tmpl_id.product_variant_ids:
+                        bom = prev_bom
+                is_semi = bool(bom) or self._ml_is_manufactured(product)
                 action = prev.get('disassembly_action') or 'keep'
                 if action not in ('keep', 'disassemble') or not is_semi:
                     action = 'keep'
@@ -185,7 +193,11 @@ class MrpUnbuild(models.Model):
             # is_disassemble carries the pending checkbox value during onchanges,
             # before its inverse has written disassembly_action
             action = 'disassemble' if line.is_disassemble else 'keep'
-            previous[line.key] = {'disassembly_action': action, 'scrap_qty': line.scrap_qty}
+            previous[line.key] = {
+                'disassembly_action': action,
+                'scrap_qty': line.scrap_qty,
+                'bom_id': line.bom_id.id,
+            }
         return previous
 
     @staticmethod

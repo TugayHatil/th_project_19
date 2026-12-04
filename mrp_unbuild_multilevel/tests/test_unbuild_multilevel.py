@@ -442,3 +442,31 @@ class TestUnbuildMultiLevel(TransactionCase):
         self.assertEqual(unbuild.bom_id, alt_bom)
         self.assertEqual(unbuild.component_line_ids.product_id, self.motor)
         self.assertEqual(unbuild.component_line_ids.product_qty, 3.0)
+
+    def test_16_user_selected_bom(self):
+        """A BoM picked manually on a semi line drives the disassembly tree."""
+        self._stock_watch()
+        alt_bom = self.env['mrp.bom'].create({
+            'product_tmpl_id': self.mechanism.product_tmpl_id.id,
+            'product_qty': 1.0,
+            'type': 'normal',
+            'bom_line_ids': [Command.create({'product_id': self.hour.id, 'product_qty': 2})],
+        })
+        unbuild = self._new_unbuild()
+        mech = self._line(unbuild, self.mechanism)
+        self._set(mech, bom_id=alt_bom.id, is_disassemble=True)
+        mech = self._line(unbuild, self.mechanism)
+        self.assertEqual(mech.bom_id, alt_bom)
+        self.assertEqual(mech.child_line_ids.product_id, self.hour)
+        self.assertEqual(mech.child_line_ids.product_qty, 2.0)
+        # an invalid BoM (different product) falls back to the auto-picked one
+        bogus = self.env['mrp.bom'].create({
+            'product_tmpl_id': self.gauge.product_tmpl_id.id,
+            'product_qty': 1.0,
+            'type': 'normal',
+            'bom_line_ids': [Command.create({'product_id': self.second.id, 'product_qty': 1})],
+        })
+        self._set(mech, bom_id=bogus.id)
+        mech = self._line(unbuild, self.mechanism)
+        self.assertEqual(mech.bom_id, self.bom_mechanism)
+        self.assertEqual(mech.child_line_ids.product_id, self.motor | self.gauge)

@@ -31,7 +31,7 @@ class MrpUnbuildLine(models.Model):
     origin_move_id = fields.Many2one(
         'stock.move', 'Manufacturing Order Move', readonly=True, check_company=True)
     bom_id = fields.Many2one(
-        'mrp.bom', 'Bill of Material', readonly=True, check_company=True,
+        'mrp.bom', 'Bill of Material', check_company=True,
         help="Bill of material used to disassemble this semi-finished product.")
     product_qty = fields.Float('Quantity', digits='Product Unit', readonly=True)
     product_uom_id = fields.Many2one('uom.uom', 'Unit', required=True, readonly=True)
@@ -171,7 +171,7 @@ class MrpUnbuildLine(models.Model):
         self._check_editable()
         res = super().write(vals)
         if not self.env.context.get('mrp_unbuild_ml_skip_sync') and \
-                {'disassembly_action', 'is_disassemble', 'scrap_qty'} & set(vals):
+                {'disassembly_action', 'is_disassemble', 'scrap_qty', 'bom_id'} & set(vals):
             self.unbuild_id.exists()._sync_component_lines()
         return res
 
