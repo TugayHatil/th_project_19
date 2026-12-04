@@ -48,6 +48,10 @@ Her akış değişikliğinde aşağıdaki kurallarla test yap:
 - Silinen kaydın alanını okuma → `MissingError`; unlink öncesi listele.
 - `fields.Datetime.context_timestamp` aware döner; `localize` öncesi
   `tzinfo` soy.
+- `quality.check.wizard.confirm_fail` RPC'sinde `from_failure_form`
+  context'i yoksa wizard sessizce sadece `qty_tested` yazar, fail/split
+  YAPMAZ — UI'daki hata formunun bağlamı zorunlu
+  (`context={'from_failure_form': True}`).
 
 ## Odoo.sh Deploy Kurali (zorunlu)
 
