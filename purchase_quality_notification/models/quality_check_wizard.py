@@ -16,14 +16,14 @@ class QualityCheckWizard(models.TransientModel):
         before = Check.search(domain)
         res = super().confirm_fail()
         # The failure split carves the failed quantity onto its own
-        # move line and auto-passes the good remainder through a
-        # brand-new check — which knows nothing about the send. Carry
-        # the sent state over so the passed part does not look unsent,
-        # and shrink the failed check's sent quantity to the part it
-        # actually stands for now.
+        # move line and handles the remainder through a brand-new
+        # check — which knows nothing about the send. Depending on
+        # the split direction the new check can be the passed part
+        # or the failed part; either way it was covered by the send,
+        # so carry the sent state over.
         for check in Check.search(
                 domain + [('id', 'not in', before.ids)]).filtered(
-                lambda c: c.quality_state == 'pass' and not c.pqn_sent):
+                lambda c: not c.pqn_sent and not c.pqn_remainder):
             check.write({
                 'pqn_sent': True,
                 'pqn_sent_qty': (check.move_line_id.quantity

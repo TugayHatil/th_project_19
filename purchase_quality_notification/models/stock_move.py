@@ -76,10 +76,13 @@ class StockMove(models.Model):
                     keep.quantity = sum(group.mapped('quantity'))
                     (group - keep).unlink()
             lines = lines.exists()
-            point = self.env['quality.point'].with_context(
-                active_test=False).search(
-                    [('auto_purchase_tmpl_id', '=',
-                      move.product_id.product_tmpl_id.id)], limit=1)
+            # The product's own quality point (managed manually in
+            # Quality > Control Points) supplies the defaults for a
+            # check created on send — when it exists.
+            point = self.env['quality.point'].search(
+                [('product_ids', 'in', move.product_id.id),
+                 ('picking_type_ids', 'in',
+                  move.picking_id.picking_type_id.id)], limit=1)
             base = {
                 'point_id': point.id,
                 'test_type_id': (point.test_type_id or test_type).id,

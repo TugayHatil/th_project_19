@@ -8,13 +8,34 @@ class TestPurchaseQualityNotification(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.category = cls.env['product.category'].create({
+            'name': 'KK Kategori',
+            'quality_purchase_ok': True,
+        })
         cls.product = cls.env['product.template'].create({
             'name': 'KK Test Ürünü',
             'is_storable': True,
-            'quality_purchase_ok': True,
+            'categ_id': cls.category.id,
         })
         cls.stock_location = cls.env.ref('stock.stock_location_stock')
         cls.supplier = cls.env['res.partner'].create({'name': 'KK Tedarikçi'})
+
+    def _quality_point(self, tmpl):
+        team = self.env['quality.alert.team'].search([], limit=1)
+        test_type = self.env['quality.point.test_type'].search(
+            [('technical_name', '=', 'passfail')], limit=1)
+        return self.env['quality.point'].create({
+            'name': 'Test Nokta',
+            'team_id': team.id,
+            'test_type_id': test_type.id,
+            'test_report_type': 'pdf',
+            'measure_on': 'move_line',
+            'measure_frequency_type': 'all',
+            'picking_type_ids': [
+                (6, 0, self.env.ref('stock.picking_type_in').ids)],
+            'product_ids': [(6, 0, tmpl.product_variant_ids.ids)],
+            'company_id': self.env.company.id,
+        })
 
     def _incoming_picking(self, tmpl=None):
         tmpl = tmpl or self.product
@@ -31,6 +52,17 @@ class TestPurchaseQualityNotification(TransactionCase):
                 'location_dest_id': self.stock_location.id,
             })],
         })
+
+    def test_category_flag_drives_product(self):
+        other_cat = self.env['product.category'].create(
+            {'name': 'Kapsam Dışı'})
+        outside = self.env['product.template'].create({
+            'name': 'KK Kapsam Dışı Ürün',
+            'is_storable': True,
+            'categ_id': other_cat.id,
+        })
+        self.assertTrue(self.product.quality_purchase_ok)
+        self.assertFalse(outside.quality_purchase_ok)
 
     def test_failure_location_requires_internal(self):
         supplier_loc = self.env['stock.location'].create({
@@ -54,9 +86,10 @@ class TestPurchaseQualityNotification(TransactionCase):
         self.assertFalse(outgoing.show_quality_notify)
 
     def test_checks_unsent_on_confirm(self):
-        # With an active auto quality point the standard confirmation
-        # hook creates pending checks — but they start unsent and can
-        # only be worked on after "Kaliteye Gönder".
+        # With an active quality point the standard confirmation hook
+        # creates pending checks — but they start unsent and can only
+        # be worked on after "Kaliteye Gönder".
+        self._quality_point(self.product)
         picking = self._incoming_picking()
         picking.action_confirm()
         checks = self.env['quality.check'].search(
@@ -69,8 +102,10 @@ class TestPurchaseQualityNotification(TransactionCase):
         other = self.env['product.template'].create({
             'name': 'KK Test Ürünü 2',
             'is_storable': True,
-            'quality_purchase_ok': True,
+            'categ_id': self.category.id,
         })
+        self._quality_point(self.product)
+        self._quality_point(other)
         picking = self._incoming_picking()
         picking.write({'move_ids': [(0, 0, {
             'name': 'move2',
@@ -99,51 +134,3 @@ class TestPurchaseQualityNotification(TransactionCase):
         self.assertFalse(again)
         self.assertEqual(self.env['quality.check'].search_count(
             [('picking_id', '=', picking.id)]), before)
-
-    def test_reference_point_template(self):
-        # Inventory settings hold a reference quality point used as the
-        # template for auto purchase points: presentation/config fields
-        # are inherited, mechanical fields stay under sync control.
-        team = self.env['quality.alert.team'].search([], limit=1)
-        test_type = self.env['quality.point.test_type'].search(
-            [('technical_name', '=', 'passfail')], limit=1)
-        fail_loc = self.env['stock.location'].create({
-            'name': 'Şablon Arıza Konumu',
-            'usage': 'internal',
-            'location_id': self.stock_location.id,
-        })
-        ref = self.env['quality.point'].create({
-            'name': 'Referans Nokta',
-            'team_id': team.id,
-            'test_type_id': test_type.id,
-            'test_report_type': 'pdf',
-            'measure_on': 'product',
-            'measure_frequency_type': 'all',
-            'picking_type_ids': [
-                (6, 0, self.env.ref('stock.picking_type_in').ids)],
-            'failure_location_ids': [(6, 0, fail_loc.ids)],
-            'company_id': self.env.company.id,
-            'title': 'Referans Başlık',
-            'note': '<p>şablon notu</p>',
-            'user_id': self.env.user.id,
-        })
-        self.env['ir.config_parameter'].set_param(
-            'purchase_quality_notification.reference_point_id', ref.id)
-        tmpl = self.env['product.template'].create({
-            'name': 'Şablonlu Ürün',
-            'is_storable': True,
-            'quality_purchase_ok': True,
-        })
-        point = self.env['quality.point'].search(
-            [('auto_purchase_tmpl_id', '=', tmpl.id)])
-        self.assertEqual(point.title, 'Referans Başlık')
-        self.assertEqual(point.note, '<p>şablon notu</p>')
-        self.assertEqual(point.user_id, self.env.user)
-        # mechanical fields still come from the sync, not the template
-        self.assertEqual(point.measure_on, 'move_line')
-        self.assertEqual(point.product_ids, tmpl.product_variant_ids)
-        self.assertTrue(point.picking_type_ids.filtered(
-            lambda t: t.code == 'incoming'))
-        # the reference's failure location is inherited on top of the
-        # flagged-location set
-        self.assertIn(fail_loc, point.failure_location_ids)

@@ -24,7 +24,7 @@ kalite kontrol mekanizmasını otomatikleştirir.
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Purchase',
-    'version': '19.0.1.4.0',
+    'version': '19.0.1.5.0',
 
     'depends': [
         'mail',
@@ -35,11 +35,11 @@ kalite kontrol mekanizmasını otomatikleştirir.
 
     'data': [
         'data/mail_template_data.xml',
+        'views/product_category_views.xml',
         'views/product_template_views.xml',
         'views/stock_location_views.xml',
         'views/stock_picking_views.xml',
         'views/quality_check_views.xml',
-        'views/res_config_settings_views.xml',
     ],
     'license': 'LGPL-3',
     'installable': True,
