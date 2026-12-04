@@ -2,6 +2,20 @@
 from odoo import api, fields, models
 
 
+# Fields inherited from the reference quality point. Computed/related
+# entries (is_lot_tested_fractionally, show_failure_location,
+# spreadsheet_check_cell) are deliberately left out — they are either
+# not writable or would write back into the referenced record.
+PQN_POINT_TEMPLATE_FIELDS = (
+    'title', 'note', 'failure_message', 'test_type_id', 'team_id',
+    'user_id', 'measure_frequency_type', 'measure_frequency_unit',
+    'measure_frequency_unit_value', 'measure_frequency_value',
+    'norm', 'norm_unit', 'tolerance_min', 'tolerance_max',
+    'testing_percentage_within_lot', 'test_report_type',
+    'spreadsheet_template_id', 'worksheet_document',
+)
+
+
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
 
@@ -24,6 +38,31 @@ class ProductTemplate(models.Model):
             self._sync_purchase_quality_point()
         return res
 
+    def _pqn_reference_point_vals(self):
+        # Settings hold a template quality point for new products;
+        # whitelisted settings are inherited, the mechanical fields
+        # (product, incoming operations, move-line measuring) always
+        # come from the sync itself. Empty template fields are left
+        # to the standard fallbacks.
+        ref_id = self.env['ir.config_parameter'].sudo().get_param(
+            'purchase_quality_notification.reference_point_id')
+        if not ref_id:
+            return {}
+        ref = self.env['quality.point'].browse(int(ref_id)).exists()
+        if not ref or ref.auto_purchase_tmpl_id:
+            return {}
+        vals = {}
+        for name in PQN_POINT_TEMPLATE_FIELDS:
+            field = ref._fields[name]
+            value = ref[name]
+            if field.type == 'many2one':
+                value = value.id
+            elif field.type in ('many2many', 'one2many'):
+                value = [(6, 0, value.ids)]
+            if value:
+                vals[name] = value
+        return vals
+
     def _sync_purchase_quality_point(self):
         # Keep exactly one active quality point per flagged template so
         # Odoo's standard confirmation hook creates the pending checks;
@@ -38,6 +77,7 @@ class ProductTemplate(models.Model):
         fail_locs = self.env['stock.location'].search(
             [('is_failure_location', '=', True),
              ('usage', '=', 'internal')])
+        template_vals = self._pqn_reference_point_vals()
         for tmpl in self:
             point = Point.search(
                 [('auto_purchase_tmpl_id', '=', tmpl.id)], limit=1)
@@ -46,14 +86,20 @@ class ProductTemplate(models.Model):
                     point.active = False
                 continue
             if point:
-                point.write({
+                write_vals = dict(template_vals)
+                write_vals.update({
                     'active': True,
                     'product_ids': [
                         (6, 0, tmpl.product_variant_ids.ids)],
-                    'test_type_id': point.test_type_id.id or test_type.id,
-                    'team_id': point.team_id.id or team.id,
+                    'test_type_id': (
+                        template_vals.get('test_type_id')
+                        or point.test_type_id.id or test_type.id),
+                    'team_id': (
+                        template_vals.get('team_id')
+                        or point.team_id.id or team.id),
                     'measure_on': 'move_line',
                 })
+                point.write(write_vals)
                 point.picking_type_ids = [
                     (4, t.id)
                     for t in incoming - point.picking_type_ids]
@@ -61,15 +107,16 @@ class ProductTemplate(models.Model):
                     (4, l.id)
                     for l in fail_locs - point.failure_location_ids]
             else:
-                Point.create({
+                Point.create(dict(template_vals, **{
                     'auto_purchase_tmpl_id': tmpl.id,
                     'product_ids': [
                         (6, 0, tmpl.product_variant_ids.ids)],
-                    'test_type_id': test_type.id,
-                    'team_id': team.id,
+                    'test_type_id': template_vals.get(
+                        'test_type_id') or test_type.id,
+                    'team_id': template_vals.get('team_id') or team.id,
                     'measure_on': 'move_line',
                     'picking_type_ids': [(6, 0, incoming.ids)],
                     'failure_location_ids': [(6, 0, fail_locs.ids)],
                     'company_id': tmpl.company_id.id
                     or self.env.company.id,
-                })
+                }))

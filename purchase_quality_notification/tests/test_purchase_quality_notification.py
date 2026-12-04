@@ -99,3 +99,42 @@ class TestPurchaseQualityNotification(TransactionCase):
         self.assertFalse(again)
         self.assertEqual(self.env['quality.check'].search_count(
             [('picking_id', '=', picking.id)]), before)
+
+    def test_reference_point_template(self):
+        # Inventory settings hold a reference quality point used as the
+        # template for auto purchase points: presentation/config fields
+        # are inherited, mechanical fields stay under sync control.
+        team = self.env['quality.alert.team'].search([], limit=1)
+        test_type = self.env['quality.point.test_type'].search(
+            [('technical_name', '=', 'passfail')], limit=1)
+        ref = self.env['quality.point'].create({
+            'name': 'Referans Nokta',
+            'team_id': team.id,
+            'test_type_id': test_type.id,
+            'test_report_type': 'pdf',
+            'measure_on': 'product',
+            'measure_frequency_type': 'all',
+            'picking_type_ids': [
+                (6, 0, self.env.ref('stock.picking_type_in').ids)],
+            'company_id': self.env.company.id,
+            'title': 'Referans Başlık',
+            'note': '<p>şablon notu</p>',
+            'user_id': self.env.user.id,
+        })
+        self.env['ir.config_parameter'].set_param(
+            'purchase_quality_notification.reference_point_id', ref.id)
+        tmpl = self.env['product.template'].create({
+            'name': 'Şablonlu Ürün',
+            'is_storable': True,
+            'quality_purchase_ok': True,
+        })
+        point = self.env['quality.point'].search(
+            [('auto_purchase_tmpl_id', '=', tmpl.id)])
+        self.assertEqual(point.title, 'Referans Başlık')
+        self.assertEqual(point.note, '<p>şablon notu</p>')
+        self.assertEqual(point.user_id, self.env.user)
+        # mechanical fields still come from the sync, not the template
+        self.assertEqual(point.measure_on, 'move_line')
+        self.assertEqual(point.product_ids, tmpl.product_variant_ids)
+        self.assertTrue(point.picking_type_ids.filtered(
+            lambda t: t.code == 'incoming'))

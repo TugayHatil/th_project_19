@@ -24,12 +24,13 @@ kalite kontrol mekanizmasını otomatikleştirir.
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Purchase',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
 
     'depends': [
         'mail',
         'purchase',
         'quality_control',
+        'stock',
     ],
 
     'data': [
@@ -38,6 +39,7 @@ kalite kontrol mekanizmasını otomatikleştirir.
         'views/stock_location_views.xml',
         'views/stock_picking_views.xml',
         'views/quality_check_views.xml',
+        'views/res_config_settings_views.xml',
     ],
     'license': 'LGPL-3',
     'installable': True,
