@@ -30,7 +30,7 @@ class QualityCheck(models.Model):
     qty_line = fields.Float(compute='_compute_qty_line')
 
     @api.depends('production_id.qty_producing', 'move_line_id.quantity',
-                 'pqn_sent', 'pqn_sent_qty')
+                 'pqn_sent', 'pqn_sent_qty', 'quality_state')
     def _compute_qty_line(self):
         for check in self:
             if check.production_id:
@@ -39,9 +39,12 @@ class QualityCheck(models.Model):
                 # A sent check always shows the quantity it was sent
                 # with — the line may revert to demand on a backorder
                 # or be re-served in parts; neither changes what was
-                # sent to quality.
+                # sent to quality. Once the check is done the failure
+                # split has already carved the line into pass/fail
+                # parts, so a finished check follows its own line.
                 qty = check.move_line_id.quantity
-                if check.pqn_sent and check.pqn_sent_qty:
+                if (check.quality_state == 'none'
+                        and check.pqn_sent and check.pqn_sent_qty):
                     qty = check.pqn_sent_qty
                 check.qty_line = qty
             else:
