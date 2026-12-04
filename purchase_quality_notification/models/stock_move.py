@@ -133,13 +133,16 @@ class StockMove(models.Model):
                 for check in merged:
                     check.pqn_sent_qty = check.move_line_id.quantity
                 unsent = merged.filtered(lambda c: not c.pqn_sent)
-                unsent.pqn_sent = True
+                unsent.write({
+                    'pqn_sent': True,
+                    'pqn_sent_user_id': self.env.user.id})
                 sent |= unsent
             else:
                 merged = Check
                 remainder = Check
                 new_check = Check.create(
                     dict(base, pqn_sent=True,
+                         pqn_sent_user_id=self.env.user.id,
                          move_line_id=lines[0].id if lines else False))
                 new_check.pqn_sent_qty = new_check.qty_to_test
                 sent |= new_check
@@ -174,6 +177,7 @@ class StockMove(models.Model):
                         'move_line_id': free.id,
                         'pqn_remainder': False,
                         'pqn_sent': True,
+                        'pqn_sent_user_id': self.env.user.id,
                         'pqn_sent_qty': free.quantity})
                     sent |= rem
                     merged |= rem

@@ -20,6 +20,16 @@ class QualityCheck(models.Model):
         string='Kalan Miktar Kontrolü', readonly=True, copy=False,
         help='Gönderilen miktarın talepten eksik kalan kısmını temsil '
              'eden, henüz kaliteye gönderilmemiş bekleyen kontrol.')
+    pqn_sent_user_id = fields.Many2one(
+        'res.users', string='Kaliteye Gönderen', readonly=True,
+        copy=False,
+        help='Kontrolü "Kaliteye Gönder" ile kalite ekibine ileten '
+             'depo kullanıcısı — sonuç aktivitesi bu kullanıcıya '
+             'atanır.')
+    pqn_result_activity_id = fields.Many2one(
+        'mail.activity', readonly=True, copy=False,
+        help='Kontrol tamamlandığında gönderen kullanıcı için '
+             'oluşturulan sonuç aktivitesi.')
     pqn_receipt_label = fields.Char(
         string='Tedarik', compute='_compute_pqn_receipt_label',
         store=True, index=True,
@@ -145,9 +155,48 @@ class QualityCheck(models.Model):
                 'gönderilmedi: %s',
                 ', '.join(blocked.mapped('display_name'))))
 
+    def _pqn_create_result_activity(self):
+        # When a sent check finishes, the warehouse user who sent it
+        # gets a same-day activity with the result details on the
+        # transfer (or on the check itself when it lost its picking).
+        for check in self:
+            if (check.quality_state not in ('pass', 'fail')
+                    or not check.pqn_sent_user_id
+                    or check.pqn_result_activity_id):
+                continue
+            record = check.picking_id or check
+            if 'activity_ids' not in record._fields:
+                continue
+            activity = record.activity_schedule(
+                'purchase_quality_notification'
+                '.pqn_activity_type_result',
+                user_id=check.pqn_sent_user_id.id,
+                date_deadline=fields.Date.context_today(self),
+                summary=_(
+                    'Kalite kontrolü tamamlandı: %s',
+                    check.product_id.display_name),
+                note=_(
+                    '<p>%(check)s kontrolü tamamlandı.</p><ul>'
+                    '<li>Ürün: %(product)s</li>'
+                    '<li>Başarılı Miktar: %(passed)s</li>'
+                    '<li>Başarısız Miktar: %(failed)s</li>'
+                    '<li>Kaliteyi Yapan: %(user)s</li>'
+                    '<li>Transfer: %(picking)s</li></ul>') % {
+                        'check': check.display_name,
+                        'product': check.product_id.display_name,
+                        'passed': check.qty_passed,
+                        'failed': check.qty_failed,
+                        'user': self.env.user.display_name,
+                        'picking': (
+                            check.picking_id.name or _('(Transfersiz)')),
+                    })
+            check.pqn_result_activity_id = activity[:1].id
+
     def do_pass(self):
         self._pqn_assert_sent()
-        return super().do_pass()
+        res = super().do_pass()
+        self._pqn_create_result_activity()
+        return res
 
     def do_fail(self):
         if (self.env.context.get('pqn_internal')

@@ -8,6 +8,8 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='point_id']" position="after">
                 <field name="pqn_sent" readonly="1"/>
+                <field name="pqn_sent_user_id" readonly="1"
+                       invisible="not pqn_sent"/>
             </xpath>
             <!-- The standard qty block hides when the check has no move
                  line; detached remainder checks still carry a quantity

@@ -21,14 +21,22 @@ class QualityCheckWizard(models.TransientModel):
         # the split direction the new check can be the passed part
         # or the failed part; either way it was covered by the send,
         # so carry the sent state over.
-        for check in Check.search(
-                domain + [('id', 'not in', before.ids)]).filtered(
-                lambda c: not c.pqn_sent and not c.pqn_remainder):
+        new_checks = Check.search(
+            domain + [('id', 'not in', before.ids)]).filtered(
+            lambda c: not c.pqn_sent and not c.pqn_remainder)
+        for check in new_checks:
             check.write({
                 'pqn_sent': True,
+                'pqn_sent_user_id': (
+                    self.check_ids[:1].pqn_sent_user_id.id),
                 'pqn_sent_qty': (check.move_line_id.quantity
                                  or check.qty_line)})
         for check in self.check_ids.filtered(
                 lambda c: c.quality_state == 'fail' and c.move_line_id):
             check.pqn_sent_qty = check.move_line_id.quantity
+        # Both sides of the split are finished checks — the sender
+        # gets a result activity for each.
+        (self.check_ids | new_checks).filtered(
+            lambda c: c.quality_state in ('pass', 'fail')
+        )._pqn_create_result_activity()
         return res

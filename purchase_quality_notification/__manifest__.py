@@ -24,7 +24,7 @@ kalite kontrol mekanizmasını otomatikleştirir.
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Purchase',
-    'version': '19.0.1.7.0',
+    'version': '19.0.1.8.0',
 
     'depends': [
         'mail',
@@ -35,6 +35,7 @@ kalite kontrol mekanizmasını otomatikleştirir.
 
     'data': [
         'data/mail_template_data.xml',
+        'data/activity_type_data.xml',
         'views/product_category_views.xml',
         'views/product_template_views.xml',
         'views/stock_location_views.xml',
