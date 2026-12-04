@@ -6,12 +6,26 @@
     }
 
     .o_list_table {
-        th[data-name]:not([data-name="product_id"]) {
-            width: 1% !important;
-        }
         th[data-name="product_id"] {
             width: auto !important;
-            min-width: 20rem;
+            min-width: 16rem;
+        }
+        th[data-name="component_type"] {
+            width: 3.25rem !important;
+        }
+        th[data-name="is_disassemble"] {
+            width: 3.25rem !important;
+        }
+        th[data-name="product_qty"],
+        th[data-name="scrap_qty"],
+        th[data-name="good_qty"] {
+            width: 5rem !important;
+        }
+        th[data-name="product_uom_id"] {
+            width: 4.5rem !important;
+        }
+        th[data-name="bom_id"] {
+            width: 9rem !important;
         }
     }
 
