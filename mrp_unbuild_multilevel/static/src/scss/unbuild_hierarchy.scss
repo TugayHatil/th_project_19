@@ -7,10 +7,10 @@
 
     .o_list_table {
         th[data-name]:not([data-name="product_id"]) {
-            width: 1%;
+            width: 1% !important;
         }
         th[data-name="product_id"] {
-            width: auto;
+            width: auto !important;
             min-width: 20rem;
         }
     }
