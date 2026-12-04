@@ -13,6 +13,7 @@ PQN_POINT_TEMPLATE_FIELDS = (
     'norm', 'norm_unit', 'tolerance_min', 'tolerance_max',
     'testing_percentage_within_lot', 'test_report_type',
     'spreadsheet_template_id', 'worksheet_document',
+    'picking_type_ids', 'failure_location_ids',
 )
 
 
@@ -78,6 +79,16 @@ class ProductTemplate(models.Model):
             [('is_failure_location', '=', True),
              ('usage', '=', 'internal')])
         template_vals = self._pqn_reference_point_vals()
+        # The reference can carry extra operation types / failure
+        # locations (e.g. an unflagged WH/KKD) — union them with the
+        # mechanically required sets: every incoming operation must
+        # produce checks and every flagged failure location stays.
+        ref_types = set(
+            template_vals.pop('picking_type_ids', [(6, 0, [])])[0][2])
+        ref_fails = set(
+            template_vals.pop('failure_location_ids', [(6, 0, [])])[0][2])
+        incoming_ids = set(incoming.ids) | ref_types
+        fail_loc_ids = set(fail_locs.ids) | ref_fails
         for tmpl in self:
             point = Point.search(
                 [('auto_purchase_tmpl_id', '=', tmpl.id)], limit=1)
@@ -101,11 +112,11 @@ class ProductTemplate(models.Model):
                 })
                 point.write(write_vals)
                 point.picking_type_ids = [
-                    (4, t.id)
-                    for t in incoming - point.picking_type_ids]
+                    (4, t) for t in
+                    incoming_ids - set(point.picking_type_ids.ids)]
                 point.failure_location_ids = [
-                    (4, l.id)
-                    for l in fail_locs - point.failure_location_ids]
+                    (4, l) for l in
+                    fail_loc_ids - set(point.failure_location_ids.ids)]
             else:
                 Point.create(dict(template_vals, **{
                     'auto_purchase_tmpl_id': tmpl.id,
@@ -115,8 +126,8 @@ class ProductTemplate(models.Model):
                         'test_type_id') or test_type.id,
                     'team_id': template_vals.get('team_id') or team.id,
                     'measure_on': 'move_line',
-                    'picking_type_ids': [(6, 0, incoming.ids)],
-                    'failure_location_ids': [(6, 0, fail_locs.ids)],
+                    'picking_type_ids': [(6, 0, list(incoming_ids))],
+                    'failure_location_ids': [(6, 0, list(fail_loc_ids))],
                     'company_id': tmpl.company_id.id
                     or self.env.company.id,
                 }))

@@ -26,11 +26,17 @@ class StockLocation(models.Model):
     def _sync_failure_locations_to_points(self):
         # The standard check's failure dialog offers the locations listed
         # on its quality point — keep the auto purchase points in sync
-        # with the locations flagged as failure locations.
-        locs = self.env['stock.location'].search(
+        # with the locations flagged as failure locations. Locations the
+        # settings' reference point lists are kept as a baseline even
+        # when they are not flagged themselves (e.g. WH/KKD).
+        locs = set(self.env['stock.location'].search(
             [('is_failure_location', '=', True),
-             ('usage', '=', 'internal')])
+             ('usage', '=', 'internal')]).ids)
+        ref_vals = self.env[
+            'product.template']._pqn_reference_point_vals()
+        locs |= set(ref_vals.get(
+            'failure_location_ids', [(6, 0, [])])[0][2])
         points = self.env['quality.point'].with_context(
             active_test=False).search(
                 [('auto_purchase_tmpl_id', '!=', False)])
-        points.failure_location_ids = [(6, 0, locs.ids)]
+        points.failure_location_ids = [(6, 0, list(locs))]

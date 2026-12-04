@@ -107,6 +107,11 @@ class TestPurchaseQualityNotification(TransactionCase):
         team = self.env['quality.alert.team'].search([], limit=1)
         test_type = self.env['quality.point.test_type'].search(
             [('technical_name', '=', 'passfail')], limit=1)
+        fail_loc = self.env['stock.location'].create({
+            'name': 'Şablon Arıza Konumu',
+            'usage': 'internal',
+            'location_id': self.stock_location.id,
+        })
         ref = self.env['quality.point'].create({
             'name': 'Referans Nokta',
             'team_id': team.id,
@@ -116,6 +121,7 @@ class TestPurchaseQualityNotification(TransactionCase):
             'measure_frequency_type': 'all',
             'picking_type_ids': [
                 (6, 0, self.env.ref('stock.picking_type_in').ids)],
+            'failure_location_ids': [(6, 0, fail_loc.ids)],
             'company_id': self.env.company.id,
             'title': 'Referans Başlık',
             'note': '<p>şablon notu</p>',
@@ -138,3 +144,6 @@ class TestPurchaseQualityNotification(TransactionCase):
         self.assertEqual(point.product_ids, tmpl.product_variant_ids)
         self.assertTrue(point.picking_type_ids.filtered(
             lambda t: t.code == 'incoming'))
+        # the reference's failure location is inherited on top of the
+        # flagged-location set
+        self.assertIn(fail_loc, point.failure_location_ids)
