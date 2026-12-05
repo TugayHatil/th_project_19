@@ -1,6 +1,8 @@
 /** @odoo-module **/
 
+import { markup } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
+import { escape } from "@web/core/utils/strings";
 import { registry } from "@web/core/registry";
 
 export const pqnQualityResultService = {
@@ -8,8 +10,9 @@ export const pqnQualityResultService = {
 
     start(env, { bus_service, notification, action }) {
         bus_service.subscribe("pqn_quality_result", (payload) => {
-            const { title, message, sticky, type, picking_id } = payload;
-            notification.add(message, {
+            const { title, sticky, type, picking_id } = payload;
+            const lines = (payload.lines || []).map((l) => escape(l));
+            notification.add(markup(lines.join("<br/>")), {
                 title,
                 sticky,
                 type,
