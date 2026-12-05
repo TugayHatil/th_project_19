@@ -10,31 +10,36 @@ export const pqnQualityResultService = {
 
     start(env, { bus_service, notification, action }) {
         bus_service.subscribe("pqn_quality_result", (payload) => {
-            const { sticky, type, picking_id } = payload;
+            const { sticky, type, picking_id, picking_name } = payload;
             const lines = (payload.lines || []).map((l) => escape(l));
             const body = lines.length
                 ? `<strong>${lines[0]}</strong>` +
                   (lines.length > 1 ? "<br/>" + lines.slice(1).join("<br/>") : "")
                 : "";
+            const openPicking = () =>
+                action.doAction({
+                    type: "ir.actions.act_window",
+                    res_model: "stock.picking",
+                    res_id: picking_id,
+                    views: [[false, "form"]],
+                    target: "current",
+                });
+            const buttons = [];
+            if (picking_id) {
+                buttons.push({
+                    name: _t("Transferi Aç"),
+                    primary: true,
+                    onClick: openPicking,
+                });
+                if (picking_name) {
+                    buttons.push({ name: picking_name, onClick: openPicking });
+                }
+            }
             notification.add(markup(body), {
                 sticky,
                 type,
-                buttons: picking_id
-                    ? [
-                          {
-                              name: _t("Transferi Aç"),
-                              primary: true,
-                              onClick: () =>
-                                  action.doAction({
-                                      type: "ir.actions.act_window",
-                                      res_model: "stock.picking",
-                                      res_id: picking_id,
-                                      views: [[false, "form"]],
-                                      target: "current",
-                                  }),
-                          },
-                      ]
-                    : [],
+                className: "o_pqn_result_notification",
+                buttons,
             });
         });
         bus_service.start();

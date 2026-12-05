@@ -204,15 +204,15 @@ class QualityCheck(models.Model):
                         _('Depo girişi bekliyor')
                         if check.quality_state == 'pass'
                         else _('Depo işlemi bekliyor'),
-                        '%s — %s' % (
-                            check.picking_id.name or check.name,
-                            check.product_id.display_name),
+                        check.product_id.display_name,
                         _('Başarılı: %(passed)s · '
                           'Başarısız: %(failed)s') % {
                             'passed': check.qty_passed,
                             'failed': check.qty_failed},
                     ],
                     'picking_id': check.picking_id.id or False,
+                    'picking_name': (
+                        check.picking_id.name or check.name),
                 })
 
     def do_pass(self):

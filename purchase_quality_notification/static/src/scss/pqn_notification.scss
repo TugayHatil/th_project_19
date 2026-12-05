@@ -1,0 +1,15 @@
+// Stack the action buttons of the quality result toast vertically:
+// "Transferi Aç" sits above the linked picking name.
+.o_pqn_result_notification .o_notification_buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    padding-left: 0.5rem;
+
+    .btn {
+        padding-top: 0;
+        padding-bottom: 0;
+        white-space: nowrap;
+    }
+}
