@@ -24,7 +24,7 @@ kalite kontrol mekanizmasını otomatikleştirir.
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Purchase',
-    'version': '19.0.1.16.0',
+    'version': '19.0.1.17.0',
 
     'depends': [
         'mail',
@@ -46,6 +46,8 @@ kalite kontrol mekanizmasını otomatikleştirir.
         'web.assets_backend': [
             'purchase_quality_notification'
             '/static/src/services/pqn_notification_service.js',
+            'purchase_quality_notification'
+            '/static/src/scss/pqn_notification.scss',
         ],
     },
     'license': 'LGPL-3',

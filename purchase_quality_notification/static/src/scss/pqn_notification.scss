@@ -1,0 +1,4 @@
+// Keep the picking link in the quality result toast on one line.
+.o_pqn_result_notification .o_notification_buttons .btn {
+    white-space: nowrap;
+}
