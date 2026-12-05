@@ -191,6 +191,26 @@ class QualityCheck(models.Model):
                             check.picking_id.name or _('(Transfersiz)')),
                     })
             check.pqn_result_activity_id = activity[:1].id
+            # The activity only shows as a tiny counter — push a toast
+            # to the sender's screen so the result is noticed at once.
+            self.env['bus.bus']._sendone(
+                check.pqn_sent_user_id, 'simple_notification', {
+                    'type': ('success' if check.quality_state == 'pass'
+                             else 'danger'),
+                    'sticky': True,
+                    'title': _('Kalite kontrolü tamamlandı'),
+                    'message': _(
+                        '%(check)s — %(product)s · '
+                        'Başarılı: %(passed)s · Başarısız: %(failed)s · '
+                        'Transfer: %(picking)s') % {
+                            'check': check.name,
+                            'product': check.product_id.display_name,
+                            'passed': check.qty_passed,
+                            'failed': check.qty_failed,
+                            'picking': (check.picking_id.name
+                                        or _('(Transfersiz)')),
+                        },
+                })
 
     def do_pass(self):
         self._pqn_assert_sent()
