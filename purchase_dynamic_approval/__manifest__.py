@@ -22,12 +22,11 @@ yeniden onay desteği içerir.""",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Purchase',
-    'version': '19.0.2.0.1',
+    'version': '19.0.2.0.0',
 
     'depends': [
         'purchase',
         'product_extra_fields',
-        'purchase_approval',
     ],
 
     'data': [
