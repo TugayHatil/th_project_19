@@ -22,7 +22,7 @@ Göster" onay kutusu, ilgili banka satırının teklif ve proforma PDF
     'website': "https://projet.solutions",
 
     'category': 'Sales/Sales',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
 
     'depends': [
         'sale',
