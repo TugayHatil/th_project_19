@@ -53,15 +53,15 @@ class MrpBom(models.Model):
 
         output = io.BytesIO()
         workbook = xlsxwriter.Workbook(output, {'in_memory': True})
-        sheet = workbook.add_worksheet(_('Components')[:31])
+        sheet = workbook.add_worksheet(_('Bileşenler')[:31])
         header_fmt = workbook.add_format({
             'bold': True, 'bg_color': '#E7E6E6', 'border': 1,
         })
         qty_fmt = workbook.add_format({'num_format': '#,##0.00'})
 
         for col, title in enumerate([
-            _('Component Code'), _('Component Name'), _('Type'),
-            _('Usage Quantity'), _('Unit of Measure'),
+            _('Bileşen Kodu'), _('Bileşen Adı'), _('Tür'),
+            _('Kullanım Miktarı'), _('Ölçü Birimi'),
         ]):
             sheet.write(0, col, title, header_fmt)
         sheet.set_column(0, 0, 16)

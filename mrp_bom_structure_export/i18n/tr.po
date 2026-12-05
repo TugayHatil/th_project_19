@@ -33,35 +33,5 @@ msgstr "Excel'e<br/>Aktar"
 
 #. module: mrp_bom_structure_export
 #: code:addons/mrp_bom_structure_export/models/mrp_bom.py:51
-msgid "Components"
-msgstr "Bileşenler"
-
-#. module: mrp_bom_structure_export
-#: code:addons/mrp_bom_structure_export/models/mrp_bom.py:51
-msgid "Type"
-msgstr "Tür"
-
-#. module: mrp_bom_structure_export
-#: code:addons/mrp_bom_structure_export/models/mrp_bom.py:51
-msgid "Component Code"
-msgstr "Bileşen Kodu"
-
-#. module: mrp_bom_structure_export
-#: code:addons/mrp_bom_structure_export/models/mrp_bom.py:51
-msgid "Component Name"
-msgstr "Bileşen Adı"
-
-#. module: mrp_bom_structure_export
-#: code:addons/mrp_bom_structure_export/models/mrp_bom.py:51
-msgid "Usage Quantity"
-msgstr "Kullanım Miktarı"
-
-#. module: mrp_bom_structure_export
-#: code:addons/mrp_bom_structure_export/models/mrp_bom.py:51
-msgid "Unit of Measure"
-msgstr "Ölçü Birimi"
-
-#. module: mrp_bom_structure_export
-#: code:addons/mrp_bom_structure_export/models/mrp_bom.py:51
 msgid "The bill of material has no components."
 msgstr "Reçetenin bileşeni bulunmuyor."
