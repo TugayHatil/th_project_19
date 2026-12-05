@@ -1,0 +1,62 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * mrp_bom_structure_export
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 00:00+0000\n"
+"PO-Revision-Date: 2026-12-04 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: mrp_bom_structure_export
+#: model:ir.model.fields,field_description:mrp_bom_structure_export.field_mrp_bom_line__component_type
+msgid "Type"
+msgstr "Tür"
+
+#. module: mrp_bom_structure_export
+#: model:ir.model.fields,help:mrp_bom_structure_export.field_mrp_bom_line__component_type
+msgid "H: raw material, Y: semi-finished product."
+msgstr "H: hammadde, Y: yarı mamul."
+
+#. module: mrp_bom_structure_export
+#: model_terms:ir.ui.view,arch_db:mrp_bom_structure_export.mrp_bom_form_structure_export
+msgid "Export to<br/>Excel"
+msgstr "Excel'e<br/>Aktar"
+
+#. module: mrp_bom_structure_export
+#: code:addons/mrp_bom_structure_export/models/mrp_bom.py
+msgid "Components"
+msgstr "Bileşenler"
+
+#. module: mrp_bom_structure_export
+#: code:addons/mrp_bom_structure_export/models/mrp_bom.py
+msgid "Component Code"
+msgstr "Bileşen Kodu"
+
+#. module: mrp_bom_structure_export
+#: code:addons/mrp_bom_structure_export/models/mrp_bom.py
+msgid "Component Name"
+msgstr "Bileşen Adı"
+
+#. module: mrp_bom_structure_export
+#: code:addons/mrp_bom_structure_export/models/mrp_bom.py
+msgid "Usage Quantity"
+msgstr "Kullanım Miktarı"
+
+#. module: mrp_bom_structure_export
+#: code:addons/mrp_bom_structure_export/models/mrp_bom.py
+msgid "Unit of Measure"
+msgstr "Ölçü Birimi"
+
+#. module: mrp_bom_structure_export
+#: code:addons/mrp_bom_structure_export/models/mrp_bom.py
+msgid "The bill of material has no components."
+msgstr "Reçetenin bileşeni bulunmuyor."

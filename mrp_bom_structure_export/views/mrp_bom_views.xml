@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_bom_form_structure_export" model="ir.ui.view">
+        <field name="name">mrp.bom.form.inherit.structure.export</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_export_structure_excel" type="object"
+                        class="oe_stat_button" icon="fa-file-excel-o">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Export to<br/>Excel</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='bom_line_ids']/list/field[@name='product_id']" position="after">
+                <field name="component_type" widget="badge" optional="show"
+                       decoration-info="component_type == 'semi'"
+                       decoration-muted="component_type == 'raw'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
