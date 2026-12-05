@@ -27,13 +27,13 @@ export const pqnQualityResultService = {
             const buttons = [];
             if (picking_id) {
                 buttons.push({
-                    name: _t("Transferi Aç"),
+                    // Two-line label: CSS renders the \n via pre-line.
+                    name: picking_name
+                        ? _t("Transferi Aç") + "\n" + picking_name
+                        : _t("Transferi Aç"),
                     primary: true,
                     onClick: openPicking,
                 });
-                if (picking_name) {
-                    buttons.push({ name: picking_name, onClick: openPicking });
-                }
             }
             notification.add(markup(body), {
                 sticky,
