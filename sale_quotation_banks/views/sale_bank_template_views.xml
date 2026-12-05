@@ -19,11 +19,11 @@
                 <sheet>
                     <div class="oe_button_box" name="button_box"/>
                     <field name="active" invisible="1"/>
-                    <widget name="web_ribbon" title="Arşivlendi" bg_color="bg-danger"
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
                             invisible="active"/>
                     <div class="oe_title">
                         <h1>
-                            <field name="name" placeholder="örn. TL Hesapları"/>
+                            <field name="name" placeholder="e.g. TL Accounts"/>
                         </h1>
                     </div>
                     <group>
@@ -32,7 +32,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="Banka Hesapları" name="bank_lines">
+                        <page string="Bank Accounts" name="bank_lines">
                             <field name="line_ids">
                                 <list editable="bottom">
                                     <field name="sequence" widget="handle"/>
@@ -51,17 +51,17 @@
     </record>
 
     <record id="action_sale_bank_template" model="ir.actions.act_window">
-        <field name="name">Teklif Bankaları</field>
+        <field name="name">Quotation Banks</field>
         <field name="res_model">sale.bank.template</field>
         <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                Henüz banka bilgi şablonu yok
+                No bank info template yet
             </p>
             <p>
-                Tekliflerde çıktıya basılacak banka hesaplarını şablon olarak
-                tanımlayın. "Ön Tanımlı" işaretli şablon yeni tekliflere
-                otomatik uygulanır.
+                Define reusable bank accounts to be printed on quotations.
+                A template marked as "Default" is automatically applied
+                to new quotations.
             </p>
         </field>
     </record>

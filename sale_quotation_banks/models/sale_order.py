@@ -6,11 +6,11 @@ class SaleOrder(models.Model):
     _inherit = 'sale.order'
 
     bank_template_id = fields.Many2one(
-        'sale.bank.template', 'Banka Bilgi Şablonu',
+        'sale.bank.template', 'Bank Info Template',
         default=lambda self: self.env['sale.bank.template'].search(
             [('is_default', '=', True)], limit=1))
     bank_line_ids = fields.One2many(
-        'sale.order.bank.line', 'order_id', 'Banka Bilgileri', copy=True)
+        'sale.order.bank.line', 'order_id', 'Bank Information', copy=True)
 
     @api.model_create_multi
     def create(self, vals_list):

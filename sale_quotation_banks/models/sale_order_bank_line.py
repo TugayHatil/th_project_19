@@ -4,18 +4,18 @@ from odoo import fields, models
 
 class SaleOrderBankLine(models.Model):
     _name = 'sale.order.bank.line'
-    _description = 'Satış Siparişi Banka Bilgi Satırı'
+    _description = 'Sales Order Bank Info Line'
     _order = 'sequence, id'
 
-    sequence = fields.Integer('Sıra', default=10)
+    sequence = fields.Integer('Sequence', default=10)
     order_id = fields.Many2one(
-        'sale.order', 'Satış Siparişi', required=True, ondelete='cascade')
+        'sale.order', 'Sales Order', required=True, ondelete='cascade')
     show_on_report = fields.Boolean(
-        'Çıktıda Göster', default=True,
-        help='İşaretliyse bu satır teklif ve proforma PDF çıktılarında '
-             'görünür.')
-    bank_name = fields.Char('Banka Adı', required=True)
-    branch = fields.Char('Şube')
-    account_name = fields.Char('Hesap Adı')
+        'Show on Report', default=True,
+        help='When checked, this line is printed on the quotation and '
+             'pro-forma PDF reports.')
+    bank_name = fields.Char('Bank Name', required=True)
+    branch = fields.Char('Branch')
+    account_name = fields.Char('Account Name')
     iban = fields.Char('IBAN')
-    swift_code = fields.Char('SWIFT Kodu')
+    swift_code = fields.Char('SWIFT Code')

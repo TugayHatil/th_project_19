@@ -3,7 +3,7 @@
     <!-- Teklif Şablonları (sale_management.sale_order_template_menu) ile aynı
          menü grubunda, paralel menü -->
     <menuitem id="menu_sale_bank_template"
-              name="Teklif Bankaları"
+              name="Quotation Banks"
               parent="sale.menu_sales_config"
               action="action_sale_bank_template"
               sequence="30"/>

@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='other_information']" position="before">
-                <page string="Banka Bilgileri" name="bank_info">
+                <page string="Bank Information" name="bank_info">
                     <group>
                         <field name="bank_template_id"
                                readonly="state in ['sale', 'cancel'] or locked"

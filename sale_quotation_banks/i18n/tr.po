@@ -1,0 +1,203 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_quotation_banks
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 00:00+0000\n"
+"PO-Revision-Date: 2026-12-05 00:00+0300\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: sale_quotation_banks
+#: model:ir.model,name:sale_quotation_banks.model_sale_bank_template
+msgid "Quotation Bank Template"
+msgstr "Teklif Banka Şablonu"
+
+#. module: sale_quotation_banks
+#: model:ir.model,name:sale_quotation_banks.model_sale_bank_template_line
+msgid "Quotation Bank Template Line"
+msgstr "Teklif Banka Şablon Satırı"
+
+#. module: sale_quotation_banks
+#: model:ir.model,name:sale_quotation_banks.model_sale_order_bank_line
+msgid "Sales Order Bank Info Line"
+msgstr "Satış Siparişi Banka Bilgi Satırı"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template__name
+msgid "Template Name"
+msgstr "Şablon Adı"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template__is_default
+msgid "Default"
+msgstr "Ön Tanımlı"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,help:sale_quotation_banks.field_sale_bank_template__is_default
+msgid ""
+"When checked, automatically applied to new sales quotations. Only one "
+"template can be default at a time."
+msgstr ""
+"İşaretliyse yeni satış tekliflerinde otomatik uygulanır. Aynı anda yalnızca "
+"bir şablon ön tanımlı olabilir."
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template__line_ids
+msgid "Bank Accounts"
+msgstr "Banka Hesapları"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__sequence
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__template_id
+msgid "Template"
+msgstr "Şablon"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__bank_name
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__bank_name
+#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.report_saleorder_document_inherit_bank
+msgid "Bank Name"
+msgstr "Banka Adı"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__branch
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__branch
+#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.report_saleorder_document_inherit_bank
+msgid "Branch"
+msgstr "Şube"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__account_name
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__account_name
+#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.report_saleorder_document_inherit_bank
+msgid "Account Name"
+msgstr "Hesap Adı"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__iban
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__iban
+#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.report_saleorder_document_inherit_bank
+msgid "IBAN"
+msgstr "IBAN"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__swift_code
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__swift_code
+msgid "SWIFT Code"
+msgstr "SWIFT Kodu"
+
+#. module: sale_quotation_banks
+#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.report_saleorder_document_inherit_bank
+msgid "SWIFT"
+msgstr "SWIFT"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order__bank_template_id
+msgid "Bank Info Template"
+msgstr "Banka Bilgi Şablonu"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order__bank_line_ids
+msgid "Bank Information"
+msgstr "Banka Bilgileri"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__order_id
+msgid "Sales Order"
+msgstr "Satış Siparişi"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__show_on_report
+msgid "Show on Report"
+msgstr "Çıktıda Göster"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,help:sale_quotation_banks.field_sale_order_bank_line__show_on_report
+msgid ""
+"When checked, this line is printed on the quotation and pro-forma PDF "
+"reports."
+msgstr ""
+"İşaretliyse bu satır teklif ve proforma PDF çıktılarında görünür."
+
+#. module: sale_quotation_banks
+#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.view_order_form_inherit_bank
+msgid "Bank Information"
+msgstr "Banka Bilgileri"
+
+#. module: sale_quotation_banks
+#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.sale_bank_template_form
+msgid "Bank Accounts"
+msgstr "Banka Hesapları"
+
+#. module: sale_quotation_banks
+#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.sale_bank_template_form
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: sale_quotation_banks
+#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.sale_bank_template_form
+msgid "e.g. TL Accounts"
+msgstr "örn. TL Hesapları"
+
+#. module: sale_quotation_banks
+#: model:ir.ui.menu,name:sale_quotation_banks.menu_sale_bank_template
+#: model:ir.actions.act_window,name:sale_quotation_banks.action_sale_bank_template
+msgid "Quotation Banks"
+msgstr "Teklif Bankaları"
+
+#. module: sale_quotation_banks
+#: model:ir.actions.act_window,help:sale_quotation_banks.action_sale_bank_template
+msgid "No bank info template yet"
+msgstr "Henüz banka bilgi şablonu yok"
+
+#. module: sale_quotation_banks
+#: model:ir.actions.act_window,help:sale_quotation_banks.action_sale_bank_template
+msgid ""
+"Define reusable bank accounts to be printed on quotations. A template "
+"marked as \"Default\" is automatically applied to new quotations."
+msgstr ""
+"Tekliflerde çıktıya basılacak banka hesaplarını şablon olarak tanımlayın. "
+"\"Ön Tanımlı\" işaretli şablon yeni tekliflere otomatik uygulanır."
+
+#. module: sale_quotation_banks
+#: code:addons/sale_quotation_banks/models/sale_bank_template.py:0
+#, python-format
+msgid ""
+"Only one template can be default at a time. Current default template: %s"
+msgstr ""
+"Aynı anda yalnızca bir şablon ön tanımlı olabilir. Mevcut ön tanımlı "
+"şablon: %s"
+
+#. module: sale_quotation_banks
+#: code:addons/sale_quotation_banks/models/sale_bank_template.py:0
+msgid "Default Template"
+msgstr "Ön Tanımlı Şablon"
+
+#. module: sale_quotation_banks
+#: code:addons/sale_quotation_banks/models/sale_bank_template.py:0
+#, python-format
+msgid ""
+"\"%s\" is already marked as default. You cannot save this template as "
+"default; first uncheck the other template."
+msgstr ""
+"\"%s\" şablonu zaten ön tanımlı olarak işaretli. Bu şablonu kaydedemezsiniz; "
+"önce diğer şablondaki işareti kaldırın."
