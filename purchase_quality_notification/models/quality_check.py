@@ -196,22 +196,24 @@ class QualityCheck(models.Model):
             # Personal bus channels are keyed on the partner record.
             self.env['bus.bus']._sendone(
                 check.pqn_sent_user_id.partner_id,
-                'simple_notification', {
+                'pqn_quality_result', {
                     'type': ('success' if check.quality_state == 'pass'
                              else 'danger'),
                     'sticky': True,
-                    'title': _('Kalite kontrolü tamamlandı'),
+                    'title': _(
+                        'Kalitesi tamamlanan ürünler depo girişi '
+                        'bekliyor'),
                     'message': _(
-                        '%(check)s — %(product)s · '
+                        '%(picking)s — %(product)s · '
                         'Başarılı: %(passed)s · Başarısız: %(failed)s · '
-                        'Transfer: %(picking)s') % {
-                            'check': check.name,
+                        'Depo girişi için transferi açın.') % {
+                            'picking': (check.picking_id.name
+                                        or _('(Transfersiz)')),
                             'product': check.product_id.display_name,
                             'passed': check.qty_passed,
                             'failed': check.qty_failed,
-                            'picking': (check.picking_id.name
-                                        or _('(Transfersiz)')),
                         },
+                    'picking_id': check.picking_id.id or False,
                 })
 
     def do_pass(self):
