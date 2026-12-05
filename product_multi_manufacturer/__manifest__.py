@@ -13,12 +13,13 @@ menüsü ekler.""",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Inventory',
-    'version': '19.0.1.5.1',
+    'version': '19.0.1.6.0',
 
     'depends': [
         'product',
         'stock',
         'purchase',
+        'purchase_stock',
     ],
 
     'data': [
@@ -32,6 +33,7 @@ menüsü ekler.""",
         'views/product_product_views.xml',
         'views/res_partner_views.xml',
         'views/purchase_order_views.xml',
+        'views/stock_picking_views.xml',
         'reports/purchase_report_templates.xml',
     ],
     'assets': {
