@@ -38,6 +38,11 @@ msgstr "Bileşenler"
 
 #. module: mrp_bom_structure_export
 #: code:addons/mrp_bom_structure_export/models/mrp_bom.py:51
+msgid "Type"
+msgstr "Tür"
+
+#. module: mrp_bom_structure_export
+#: code:addons/mrp_bom_structure_export/models/mrp_bom.py:51
 msgid "Component Code"
 msgstr "Bileşen Kodu"
 

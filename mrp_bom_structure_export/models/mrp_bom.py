@@ -20,9 +20,9 @@ class MrpBom(models.Model):
     def _structure_rows(self):
         """Flatten the BoM tree to leaf level.
 
-        Returns (level, line, usage_qty) tuples in tree order; usage_qty is the
-        cumulative quantity needed for one unit of the root product, expressed
-        in the line's own uom.
+        Returns (level, line, usage_qty, is_semi) tuples in tree order; usage_qty
+        is the cumulative quantity needed for one unit of the root product,
+        expressed in the line's own uom.
         """
         self.ensure_one()
         rows = []
@@ -35,8 +35,8 @@ class MrpBom(models.Model):
                 qty_per_parent = line.product_qty / bom.product_uom_id._compute_quantity(
                     bom.product_qty, line.product_uom_id)
                 usage = qty_per_parent * factor
-                rows.append((level, line, usage))
                 sub = self._structure_find_bom(line.product_id)
+                rows.append((level, line, usage, bool(sub)))
                 if sub and sub.id not in visited:
                     visited.add(sub.id)
                     _walk(sub, usage, level + 1)
@@ -60,21 +60,23 @@ class MrpBom(models.Model):
         qty_fmt = workbook.add_format({'num_format': '#,##0.00'})
 
         for col, title in enumerate([
-            _('Component Code'), _('Component Name'),
+            _('Component Code'), _('Component Name'), _('Type'),
             _('Usage Quantity'), _('Unit of Measure'),
         ]):
             sheet.write(0, col, title, header_fmt)
         sheet.set_column(0, 0, 16)
         sheet.set_column(1, 1, 50)
-        sheet.set_column(2, 2, 16)
-        sheet.set_column(3, 3, 14)
+        sheet.set_column(2, 2, 6)
+        sheet.set_column(3, 3, 16)
+        sheet.set_column(4, 4, 14)
 
-        for index, (level, line, usage) in enumerate(rows, start=1):
+        for index, (level, line, usage, is_semi) in enumerate(rows, start=1):
             product = line.product_id
             sheet.write(index, 0, product.default_code or '')
             sheet.write(index, 1, '%s%s' % ('    ' * level, product.name or ''))
-            sheet.write_number(index, 2, usage, qty_fmt)
-            sheet.write(index, 3, line.product_uom_id.display_name)
+            sheet.write(index, 2, 'Y' if is_semi else 'H')
+            sheet.write_number(index, 3, usage, qty_fmt)
+            sheet.write(index, 4, line.product_uom_id.display_name)
 
         workbook.close()
         output.seek(0)
