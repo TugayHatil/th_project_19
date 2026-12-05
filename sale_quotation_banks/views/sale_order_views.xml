@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_bank" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.bank</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='other_information']" position="before">
+                <page string="Banka Bilgileri" name="bank_info">
+                    <group>
+                        <field name="bank_template_id"
+                               readonly="state in ['sale', 'cancel'] or locked"
+                               options="{'no_create': True}"/>
+                    </group>
+                    <field name="bank_line_ids"
+                           readonly="state in ['sale', 'cancel'] or locked">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="show_on_report"/>
+                            <field name="bank_name"/>
+                            <field name="branch"/>
+                            <field name="account_name"/>
+                            <field name="iban"/>
+                            <field name="swift_code"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
