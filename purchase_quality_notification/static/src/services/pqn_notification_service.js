@@ -10,10 +10,13 @@ export const pqnQualityResultService = {
 
     start(env, { bus_service, notification, action }) {
         bus_service.subscribe("pqn_quality_result", (payload) => {
-            const { title, sticky, type, picking_id } = payload;
+            const { sticky, type, picking_id } = payload;
             const lines = (payload.lines || []).map((l) => escape(l));
-            notification.add(markup(lines.join("<br/>")), {
-                title,
+            const body = lines.length
+                ? `<strong>${lines[0]}</strong>` +
+                  (lines.length > 1 ? "<br/>" + lines.slice(1).join("<br/>") : "")
+                : "";
+            notification.add(markup(body), {
                 sticky,
                 type,
                 buttons: picking_id

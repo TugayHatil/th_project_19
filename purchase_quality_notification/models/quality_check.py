@@ -200,10 +200,10 @@ class QualityCheck(models.Model):
                     'type': ('success' if check.quality_state == 'pass'
                              else 'danger'),
                     'sticky': True,
-                    'title': (_('Depo girişi bekliyor')
-                              if check.quality_state == 'pass'
-                              else _('Depo işlemi bekliyor')),
                     'lines': [
+                        _('Depo girişi bekliyor')
+                        if check.quality_state == 'pass'
+                        else _('Depo işlemi bekliyor'),
                         '%s — %s' % (
                             check.picking_id.name or check.name,
                             check.product_id.display_name),
