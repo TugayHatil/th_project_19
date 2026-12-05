@@ -193,8 +193,10 @@ class QualityCheck(models.Model):
             check.pqn_result_activity_id = activity[:1].id
             # The activity only shows as a tiny counter — push a toast
             # to the sender's screen so the result is noticed at once.
+            # Personal bus channels are keyed on the partner record.
             self.env['bus.bus']._sendone(
-                check.pqn_sent_user_id, 'simple_notification', {
+                check.pqn_sent_user_id.partner_id,
+                'simple_notification', {
                     'type': ('success' if check.quality_state == 'pass'
                              else 'danger'),
                     'sticky': True,
