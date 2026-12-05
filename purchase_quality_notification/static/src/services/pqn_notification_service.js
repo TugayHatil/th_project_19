@@ -27,10 +27,7 @@ export const pqnQualityResultService = {
             const buttons = [];
             if (picking_id) {
                 buttons.push({
-                    // Two-line label: CSS renders the \n via pre-line.
-                    name: picking_name
-                        ? _t("Transferi Aç") + "\n" + picking_name
-                        : _t("Transferi Aç"),
+                    name: picking_name || _t("Transferi Aç"),
                     primary: true,
                     onClick: openPicking,
                 });
