@@ -14,7 +14,7 @@ için özel görünüm düzenlemeleri bu modülde toplanır.
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Purchase',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.1.1',
 
     'depends': [
         'purchase',
@@ -23,6 +23,7 @@ için özel görünüm düzenlemeleri bu modülde toplanır.
     'data': [
         'views/report_templates.xml',
     ],
+    'license': 'LGPL-3',
     'installable': True,
     'auto_install': False,
 }
