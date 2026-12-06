@@ -12,6 +12,17 @@ class StockPickingBatch(models.Model):
         compute='_compute_show_quality_notify')
     quality_notified = fields.Boolean(
         compute='_compute_show_quality_notify')
+    pqn_check_ids = fields.Many2many(
+        'quality.check', compute='_compute_pqn_checks')
+    pqn_check_fail = fields.Boolean(compute='_compute_pqn_checks')
+
+    @api.depends('picking_ids.check_ids.quality_state')
+    def _compute_pqn_checks(self):
+        for batch in self:
+            checks = batch.picking_ids.check_ids
+            batch.pqn_check_ids = checks
+            batch.pqn_check_fail = any(
+                c.quality_state == 'fail' for c in checks)
 
     @api.depends('picking_ids.picking_type_code', 'picking_ids.state',
                  'picking_ids.quality_notified', 'move_ids.state',
@@ -71,3 +82,12 @@ class StockPickingBatch(models.Model):
                 'sticky': False,
             },
         }
+
+    def action_open_quality_check_batch(self):
+        # Smart button: the batch's quality checks across all its
+        # transfers — same list the picking stat button opens.
+        self.ensure_one()
+        action = self.env['ir.actions.actions']._for_xml_id(
+            'quality_control.quality_check_action_picking')
+        action['domain'] = [('picking_id', 'in', self.picking_ids.ids)]
+        return action

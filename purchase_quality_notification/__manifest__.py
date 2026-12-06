@@ -24,7 +24,7 @@ kalite kontrol mekanizmasını otomatikleştirir.
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Purchase',
-    'version': '19.0.1.35.0',
+    'version': '19.0.1.36.0',
 
     'depends': [
         'mail',
