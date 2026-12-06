@@ -188,8 +188,12 @@ class StockPicking(models.Model):
         for product in fail_lines.mapped('product_id'):
             total = sum(fail_lines.filtered(
                 lambda l: l.product_id == product).mapped('quantity'))
+            # qty_failed/qty_to_test follow the line quantity — raising
+            # the failed row inflates them (50 -> 60) and would erase
+            # the cap. pqn_sent_qty is the send-time record and the
+            # split writes the failed portion onto it, so it stays 50.
             failed = sum(
-                (c.qty_failed or c.pqn_sent_qty or c.qty_to_test)
+                (c.pqn_sent_qty or c.qty_failed or c.qty_to_test)
                 for c in self.check_ids
                 if c.product_id == product
                 and c.quality_state == 'fail')
