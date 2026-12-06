@@ -53,6 +53,21 @@ class StockPicking(models.Model):
                 partners |= partner
         return partners
 
+    def _pqn_dedupe_open_line_checks(self):
+        # Odoo's point-driven check creation can arrive *after* a
+        # send — e.g. the quantity raise after a failure split spawns
+        # a fresh line whose auto-check materializes once our own
+        # check is already sent. A line keeps exactly one open check:
+        # the sent duplicate wins, the late unsent copy is dropped so
+        # it neither double-books quality nor blocks validation.
+        for line in self.move_line_ids:
+            open_checks = line.check_ids.filtered(
+                lambda c: c.quality_state == 'none')
+            sent_open = open_checks.filtered('pqn_sent')
+            if sent_open:
+                (open_checks - sent_open).filtered(
+                    lambda c: not c.pqn_remainder).unlink()
+
     def _pqn_assert_quality_checked(self):
         # A quality-controlled product must not be received into stock
         # while it has a pending check — and never without a check at
@@ -74,6 +89,7 @@ class StockPicking(models.Model):
                 ('pqn_remainder', '=', False)], limit=1)
             if detached:
                 detached.move_line_id = line.id
+        self._pqn_dedupe_open_line_checks()
         missing = lines.filtered(
             lambda l: l.check_state == 'no_checks')
         if missing:
@@ -410,6 +426,7 @@ class StockPicking(models.Model):
             self.id, force_send=True, raise_exception=False,
             email_values={'recipient_ids': [(6, 0, partners.ids)]})
         self.quality_notified = True
+        self._pqn_dedupe_open_line_checks()
         return {
             'type': 'ir.actions.client',
             'tag': 'display_notification',
