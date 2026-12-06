@@ -15,14 +15,19 @@ class StockPickingBatch(models.Model):
     pqn_check_ids = fields.Many2many(
         'quality.check', compute='_compute_pqn_checks')
     pqn_check_fail = fields.Boolean(compute='_compute_pqn_checks')
+    pqn_check_todo = fields.Boolean(compute='_compute_pqn_checks')
 
     @api.depends('picking_ids.check_ids.quality_state')
     def _compute_pqn_checks(self):
+        # quality_check_todo lives in quality_control_picking_batch —
+        # not our dependency, so the batch gets its own pending flag.
         for batch in self:
             checks = batch.picking_ids.check_ids
             batch.pqn_check_ids = checks
             batch.pqn_check_fail = any(
                 c.quality_state == 'fail' for c in checks)
+            batch.pqn_check_todo = any(
+                c.quality_state == 'none' for c in checks)
 
     @api.depends('picking_ids.picking_type_code', 'picking_ids.state',
                  'picking_ids.quality_notified', 'move_ids.state',
