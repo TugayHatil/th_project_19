@@ -24,13 +24,14 @@ kalite kontrol mekanizmasını otomatikleştirir.
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Purchase',
-    'version': '19.0.1.34.0',
+    'version': '19.0.1.35.0',
 
     'depends': [
         'mail',
         'purchase',
         'quality_control',
         'stock',
+        'stock_picking_batch',
     ],
 
     'data': [
@@ -40,6 +41,7 @@ kalite kontrol mekanizmasını otomatikleştirir.
         'views/product_template_views.xml',
         'views/stock_location_views.xml',
         'views/stock_picking_views.xml',
+        'views/stock_picking_batch_views.xml',
         'views/quality_check_views.xml',
     ],
     'assets': {
