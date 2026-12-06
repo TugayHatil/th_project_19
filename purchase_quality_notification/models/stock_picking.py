@@ -355,8 +355,16 @@ class StockPicking(models.Model):
                 'Kaliteye gönderilecek en az bir satırı "KK\'ya Gönder" '
                 'ile işaretleyin.'))
         checks = marked._pqn_send_quality_checks()
+        if not checks:
+            # Nothing was actually sent — e.g. the flagged rows have
+            # zero received quantity or their checks were already sent.
+            # Bail out instead of mailing the quality team an empty
+            # request.
+            raise UserError(_(
+                'İşaretlenen satırlar için gönderilecek kalite kontrolü '
+                'yok — satırların teslim alınan miktarı 0 ya da '
+                'kontrolleri zaten kaliteye gönderilmiş.'))
         # The flag stays set — it marks which rows were sent to quality.
-        if checks:
             self.message_post(body=_(
                 '%(count)s satır kaliteye gönderildi: %(checks)s',
                 count=len(checks),

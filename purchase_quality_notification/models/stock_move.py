@@ -125,13 +125,19 @@ class StockMove(models.Model):
                     if free:
                         check.move_line_id = free.id
                         merged |= check
+                    elif check.pqn_sent:
+                        # Sent checks carry the proof of what was sent —
+                        # park them instead of deleting (e.g. the line
+                        # was zeroed out after the send).
+                        merged |= check
                     else:
                         check.unlink()
                 # Remember the quantity this send covers: on a
                 # backorder the move line reverts to demand qty
                 # and the check must keep showing what was sent.
                 for check in merged:
-                    check.pqn_sent_qty = check.move_line_id.quantity
+                    if check.move_line_id:
+                        check.pqn_sent_qty = check.move_line_id.quantity
                 unsent = merged.filtered(lambda c: not c.pqn_sent)
                 unsent.write({
                     'pqn_sent': True,
