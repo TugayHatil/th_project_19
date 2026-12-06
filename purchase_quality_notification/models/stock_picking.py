@@ -77,16 +77,33 @@ class StockPicking(models.Model):
         missing = lines.filtered(
             lambda l: l.check_state == 'no_checks')
         if missing:
+            def _missing_row(product):
+                # A leftover from a partial send / failure split has a
+                # checkless extra line — tell the user exactly how much
+                # quality already approved for this product so the
+                # receivable cap is obvious.
+                passed = sum(
+                    c.qty_passed for c in self.check_ids
+                    if c.product_id == product
+                    and c.quality_state == 'pass')
+                if passed:
+                    return _(
+                        '• %(name)s — KK onaylı: %(qty)g '
+                        '(satır miktarını en fazla bu değere indirin)') % {
+                            'name': product.display_name, 'qty': passed}
+                return '• %s' % product.display_name
             raise UserError(_(
                 'Kalite Kontrolü Eksik\n\n'
-                'Aşağıdaki ürünler için hiç kalite kontrolü bulunmadığından '
-                'depoya kabul işlemi yapılamaz:\n\n'
+                'Aşağıdaki ürünlerin satır miktarı kalite onaylı '
+                'miktarı aşıyor ya da hiç kontrolü yok — depoya '
+                'kabul işlemi yapılamaz:\n\n'
                 '%s\n\n'
-                'İlgili satırda "KK\'ya Gönder" seçeneğini işaretleyip '
-                '"Kaliteye Gönder" butonuyla kontrol başlatın, '
-                'ya da satır miktarını sıfırlayın.',
-                '\n'.join('• %s' % n for n in dict.fromkeys(
-                    missing.mapped('product_id.display_name')))))
+                'Satır miktarını KK onaylı değere indirin; fark '
+                'miktarı da almak için ilgili satırda "KK\'ya Gönder" '
+                'seçeneğini işaretleyip "Kaliteye Gönder" butonuyla '
+                'yeni kontrol başlatın.',
+                '\n'.join(_missing_row(p)
+                          for p in missing.mapped('product_id'))))
         pending = lines.filtered(
             lambda l: l.check_ids.filtered(
                 lambda c: c.quality_state == 'none'))
@@ -113,17 +130,25 @@ class StockPicking(models.Model):
                 for c in l.check_ids
                 if c.quality_state != 'cancel') > 0.0001)
         if over:
+            def _over_row(product):
+                sent = sum(
+                    (c.pqn_sent_qty or c.qty_to_test)
+                    for l in lines if l.product_id == product
+                    for c in l.check_ids if c.quality_state != 'cancel')
+                return _(
+                    '• %(name)s — kaliteye gönderilen: %(qty)g') % {
+                        'name': product.display_name, 'qty': sent}
             raise UserError(_(
                 'Kaliteye Gönderilen Miktar Aşıldı\n\n'
                 'Aşağıdaki ürünlerin satır miktarı, kaliteye '
                 'gönderilen miktardan fazla olduğu için depoya '
                 'kabul işlemi yapılamaz:\n\n'
                 '%s\n\n'
-                'Fark miktarı da kaliteye göndermek için "Kaliteye '
-                'Tekrar Bildir" butonunu kullanın, ya da satır '
-                'miktarını gönderilen değere indirin.',
-                '\n'.join('• %s' % n for n in dict.fromkeys(
-                    over.mapped('product_id.display_name')))))
+                'Satır miktarını gönderilen değere indirin, ya da '
+                'fark miktarı da kaliteye göndermek için "Kaliteye '
+                'Tekrar Bildir" butonunu kullanın.',
+                '\n'.join(_over_row(p)
+                          for p in over.mapped('product_id'))))
 
     def _pre_action_done_hook(self):
         self._pqn_assert_quality_checked()
