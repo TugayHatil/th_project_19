@@ -157,10 +157,12 @@ class StockMove(models.Model):
                     if free:
                         check.move_line_id = free.id
                         merged |= check
-                    elif check.pqn_sent:
+                    elif check.pqn_sent or check.measure_on == 'product':
                         # Sent checks carry the proof of what was sent —
                         # park them instead of deleting (e.g. the line
-                        # was zeroed out after the send).
+                        # was zeroed out after the send). A
+                        # product-measure check judges the product
+                        # itself — it needs no line to live on.
                         merged |= check
                     else:
                         check.unlink()
@@ -170,6 +172,8 @@ class StockMove(models.Model):
                 for check in merged:
                     if check.move_line_id:
                         check.pqn_sent_qty = check.move_line_id.quantity
+                    elif check.measure_on == 'product':
+                        check.pqn_sent_qty = move.product_uom_qty
                 unsent = merged.filtered(lambda c: not c.pqn_sent)
                 unsent.write({
                     'pqn_sent': True,
