@@ -12,6 +12,10 @@ class StockPicking(models.Model):
         compute='_compute_show_quality_notify')
     quality_notified = fields.Boolean(
         string='Kaliteye Bildirildi', default=False, copy=False, readonly=True)
+    pqn_last_send_check_ids = fields.Many2many(
+        'quality.check', readonly=True, copy=False,
+        help='Son "Kaliteye Gönder" aksiyonunda kaliteye iletilen '
+             'kontroller — bildirim e-postası yalnızca bunları listeler.')
     quality_picking_url = fields.Char(compute='_compute_quality_picking_url')
 
     @api.depends('picking_type_code', 'state', 'move_ids.product_id',
@@ -422,6 +426,10 @@ class StockPicking(models.Model):
                 'Main Quality Team için e-posta adresi tanımlı üye bulunamadı. '
                 'Kalite (Quality / User) grubundaki kullanıcıların e-posta '
                 'adreslerini kontrol edin.'))
+        # The mail lists only what this send actually pushed to
+        # quality — the row flag stays set across sends, so moves
+        # would re-report their full quantity every time.
+        self.pqn_last_send_check_ids = [(6, 0, checks.ids)]
         template.send_mail(
             self.id, force_send=True, raise_exception=False,
             email_values={'recipient_ids': [(6, 0, partners.ids)]})

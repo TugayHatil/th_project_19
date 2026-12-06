@@ -21,8 +21,8 @@
     </ul>
     <p><b>Ürünler:</b></p>
     <ul>
-        <t t-foreach="object.move_ids" t-as="move">
-            <li t-if="move.state != 'cancel' and move.product_id.product_tmpl_id.quality_purchase_ok and move.quality_send_ok"><t t-out="move.product_id.display_name"/> – <t t-out="'{:g}'.format(move.quantity)"/> <t t-out="move.product_uom.name"/></li>
+        <t t-foreach="object.pqn_last_send_check_ids" t-as="check">
+            <li><t t-out="check.product_id.display_name"/> – <t t-out="'{:g}'.format(check.pqn_sent_qty or check.qty_to_test)"/> <t t-out="check.product_id.uom_id.name"/></li>
         </t>
     </ul>
     <p>İlgili ürünlerin uygunluk kontrollerinin gerçekleştirilmesini rica ederiz.</p>
