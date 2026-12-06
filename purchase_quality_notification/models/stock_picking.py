@@ -181,27 +181,33 @@ class StockPicking(models.Model):
             and l.location_dest_id.is_failure_location
             and l.picking_code == 'incoming'
             and l.product_id.product_tmpl_id.quality_purchase_ok)
-        fail_over = fail_lines.filtered(
-            lambda l: l.quantity - sum(
-                (c.pqn_sent_qty or c.qty_failed or c.qty_to_test)
-                for c in l.check_ids
-                if c.quality_state == 'fail') > 0.0001)
+        # Per product: the failure-bound total may not exceed the
+        # quantity quality actually failed — a checkless extra row
+        # on the failure move counts against the same cap.
+        fail_over = []
+        for product in fail_lines.mapped('product_id'):
+            total = sum(fail_lines.filtered(
+                lambda l: l.product_id == product).mapped('quantity'))
+            failed = sum(
+                (c.qty_failed or c.pqn_sent_qty or c.qty_to_test)
+                for c in self.check_ids
+                if c.product_id == product
+                and c.quality_state == 'fail')
+            if total - failed > 0.0001:
+                fail_over.append((product, total, failed))
         if fail_over:
             raise UserError(_(
                 'Arızalı Miktar Aşıldı\n\n'
-                'Aşağıdaki ürünlerin satır miktarı, kalite '
-                'tarafından başarısız onaylanan miktardan fazla '
-                'olduğu için karantina girişi yapılamaz:\n\n'
+                'Aşağıdaki ürünlerin arıza satırlarındaki toplam '
+                'miktar, kalite tarafından başarısız onaylanan '
+                'miktarı aşıyor — karantina girişi yapılamaz:\n\n'
                 '%s\n\n'
-                'Satır miktarını başarısız onaylanan değere indirin.',
+                'Satır miktarlarını, arıza satırları toplamı KK '
+                'başarısız değeri aşmayacak şekilde indirin.',
                 '\n'.join(
-                    '• %s (satır: %g) — KK başarısız: %g' % (
-                        l.product_id.display_name, l.quantity,
-                        sum((c.pqn_sent_qty or c.qty_failed
-                             or c.qty_to_test)
-                            for c in l.check_ids
-                            if c.quality_state == 'fail'))
-                    for l in fail_over)))
+                    '• %s — KK başarısız: %g (arıza satırı toplamı: %g)'
+                    % (p.display_name, f, t)
+                    for p, t, f in fail_over)))
 
     def _pre_action_done_hook(self):
         self._pqn_assert_quality_checked()
