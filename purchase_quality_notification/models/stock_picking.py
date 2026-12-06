@@ -83,7 +83,8 @@ class StockPicking(models.Model):
                 # quality already approved for this product so the
                 # receivable cap is obvious.
                 passed = sum(
-                    c.qty_passed for c in self.check_ids
+                    (c.pqn_sent_qty or c.qty_passed)
+                    for c in self.check_ids
                     if c.product_id == product
                     and c.quality_state == 'pass')
                 if passed:

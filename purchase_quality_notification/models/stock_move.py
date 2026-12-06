@@ -70,11 +70,21 @@ class StockMove(models.Model):
                     lambda l: l.lot_id.id or 0)):
                 group = lines.filtered(
                     lambda l: (l.lot_id.id or 0) == lot_key)
-                if len(group) > 1:
-                    keep = group.sorted(
+                # A line already judged (pass/fail) is history —
+                # folding fresh quantity into it inflates the
+                # recorded passed amount and orphans the new
+                # line's own check (which then re-docks onto an
+                # unrelated line). Only merge lines with no
+                # finished check.
+                mergeable = group.filtered(
+                    lambda l: not l.check_ids.filtered(
+                        lambda c: c.quality_state
+                        in ('pass', 'fail')))
+                if len(mergeable) > 1:
+                    keep = mergeable.sorted(
                         key=lambda l: l.quantity, reverse=True)[0]
-                    keep.quantity = sum(group.mapped('quantity'))
-                    (group - keep).unlink()
+                    keep.quantity = sum(mergeable.mapped('quantity'))
+                    (mergeable - keep).unlink()
             lines = lines.exists()
             # The product's own quality point (managed manually in
             # Quality > Control Points) supplies the defaults for a
@@ -146,13 +156,38 @@ class StockMove(models.Model):
             else:
                 merged = Check
                 remainder = Check
-                new_check = Check.create(
-                    dict(base, pqn_sent=True,
-                         pqn_sent_user_id=self.env.user.id,
-                         move_line_id=lines[0].id if lines else False))
-                new_check.pqn_sent_qty = new_check.qty_to_test
-                sent |= new_check
-                merged |= new_check
+                # Send only what quality has not covered yet. On a
+                # re-send the receiver may have raised a checked
+                # line (250 -> 275 after a 250 pass): the delta is
+                # split onto its own line so the fresh check shows
+                # the real quantity to test instead of re-testing
+                # the whole line. A fully covered move sends
+                # nothing — the caller reports the empty send.
+                def _covered(line):
+                    return sum(
+                        (c.pqn_sent_qty or c.qty_to_test)
+                        for c in line.check_ids
+                        if c.quality_state != 'cancel')
+                target = lines.filtered(
+                    lambda l: not l.check_ids)[:1]
+                if not target:
+                    target = lines.filtered(
+                        lambda l: l.quantity
+                        - _covered(l) > 0.0001)[:1]
+                if target:
+                    covered = _covered(target)
+                    if covered > 0:
+                        new_line = target.copy(default={
+                            'quantity': target.quantity - covered})
+                        target.quantity = covered
+                        target = new_line
+                    new_check = Check.create(
+                        dict(base, pqn_sent=True,
+                             pqn_sent_user_id=self.env.user.id,
+                             move_line_id=target.id))
+                    new_check.pqn_sent_qty = new_check.qty_to_test
+                    sent |= new_check
+                    merged |= new_check
             # The part of the demand the warehouse did not send gets
             # its own unsent check — e.g. ordered 100, received 80:
             # one sent check for 80 and one pending remainder for 20.
