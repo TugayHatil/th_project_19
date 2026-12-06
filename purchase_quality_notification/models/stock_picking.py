@@ -159,11 +159,17 @@ class StockPicking(models.Model):
         # A line may not receive more than what was actually sent to
         # quality — e.g. 80 of 100 sent: receiving the full 100 after
         # the check passes would bypass quality for the difference.
-        over = lines.filtered(
-            lambda l: l.quantity - sum(
+        # A product-measure check judges the product, not a quantity —
+        # once it exists the line is covered at any amount.
+        def _over_qty(line):
+            cov = _line_cov(line)
+            if any(c.measure_on == 'product'
+                   and c.quality_state != 'cancel' for c in cov):
+                return 0.0
+            return line.quantity - sum(
                 (c.pqn_sent_qty or c.qty_to_test)
-                for c in _line_cov(l)
-                if c.quality_state != 'cancel') > 0.0001)
+                for c in cov if c.quality_state != 'cancel')
+        over = lines.filtered(lambda l: _over_qty(l) > 0.0001)
         if over:
             def _over_row(line):
                 sent = sum(

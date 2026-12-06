@@ -103,7 +103,7 @@ class StockMove(models.Model):
                 'company_id': move.company_id.id,
                 'failure_location_id': (
                     point.failure_location_ids[:1] or fail_loc).id,
-                'measure_on': 'move_line',
+                'measure_on': point.measure_on or 'move_line',
             }
             pending = Check.search([
                 ('picking_id', '=', move.picking_id.id),
@@ -201,6 +201,24 @@ class StockMove(models.Model):
                     new_check.pqn_sent_qty = new_check.qty_to_test
                     sent |= new_check
                     merged |= new_check
+            # A product-measure check judges the product itself, not
+            # a quantity — it is approved or not, no matter how much
+            # of the demand was received. No remainder marker tracks
+            # the unsent gap: the backorder gets a fresh check from
+            # the point anyway.
+            product_level = Check.search_count([
+                ('picking_id', '=', move.picking_id.id),
+                ('product_id', '=', move.product_id.id),
+                ('quality_state', '=', 'none'),
+                ('measure_on', '=', 'product')])
+            if product_level:
+                Check.search([
+                    ('picking_id', '=', move.picking_id.id),
+                    ('product_id', '=', move.product_id.id),
+                    ('quality_state', '=', 'none'),
+                    ('pqn_remainder', '=', True),
+                    ('move_line_id', '=', False)]).unlink()
+                continue
             # The part of the demand the warehouse did not send gets
             # its own unsent check — e.g. ordered 100, received 80:
             # one sent check for 80 and one pending remainder for 20.

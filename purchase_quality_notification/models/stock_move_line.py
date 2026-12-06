@@ -84,6 +84,15 @@ class StockMoveLine(models.Model):
             ('quality_state', '=', 'none'),
             ('pqn_remainder', '=', True),
             ('move_line_id', '=', False)])
+        # A product-measure check covers the product as a whole —
+        # no remainder marker tracks the unreceived gap for it.
+        if Check.search_count([
+                ('picking_id', '=', picking.id),
+                ('product_id', '=', product.id),
+                ('quality_state', '=', 'none'),
+                ('measure_on', '=', 'product')]):
+            rem.unlink()
+            return
         if rem_qty <= 0.0001:
             rem.unlink()
         elif rem:
