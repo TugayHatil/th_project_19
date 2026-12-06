@@ -87,9 +87,12 @@ class StockPicking(models.Model):
         # it covers the product on this picking. Count it as coverage
         # too or the line reads "no check" while a pending check is
         # actually queued.
+        # Remainder markers never count as coverage — they stand for
+        # the NOT-yet-received quantity, not for checks on the line.
         prod_checks = Check.search([
             ('picking_id', 'in', self.ids),
-            ('measure_on', '=', 'product')])
+            ('measure_on', '=', 'product'),
+            ('pqn_remainder', '=', False)])
 
         def _line_cov(line):
             return line.check_ids | prod_checks.filtered(
