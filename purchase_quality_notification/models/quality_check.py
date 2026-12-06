@@ -91,7 +91,11 @@ class QualityCheck(models.Model):
                     or check.pqn_remainder or not check.picking_id
                     or check.picking_id.picking_type_code != 'incoming'
                     or not check.product_id.product_tmpl_id
-                            .quality_purchase_ok):
+                            .quality_purchase_ok
+                    or self.env.context.get('pqn_internal')):
+                # pqn_internal: checks born inside the failure split
+                # must stay untouched — the remainder swap would flag
+                # the brand-new pass check as the remainder.
                 continue
             lot_key = check.move_line_id.lot_id.id or 0
             # When a remainder already represents the not-sent part,
