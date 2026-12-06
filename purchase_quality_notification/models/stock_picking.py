@@ -83,11 +83,17 @@ class StockPicking(models.Model):
         # A check that lost its line when the quantity was zeroed is
         # re-attached to the new line — it counts as sent.
         Check = self.env['quality.check']
-        # A product-measure check lives on the move, not the line —
-        # count it as coverage too or the line reads "no check" while
-        # a pending check is actually queued.
+        # A product-measure check carries no line/move link at all —
+        # it covers the product on this picking. Count it as coverage
+        # too or the line reads "no check" while a pending check is
+        # actually queued.
+        prod_checks = Check.search([
+            ('picking_id', 'in', self.ids),
+            ('measure_on', '=', 'product')])
+
         def _line_cov(line):
-            return line.check_ids | line.move_id.check_id
+            return line.check_ids | prod_checks.filtered(
+                lambda c: c.product_id == line.product_id)
         for line in lines.filtered(lambda l: not _line_cov(l)):
             detached = Check.search([
                 ('picking_id', '=', line.picking_id.id),
