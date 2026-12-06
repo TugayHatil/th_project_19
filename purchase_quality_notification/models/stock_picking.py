@@ -83,7 +83,12 @@ class StockPicking(models.Model):
         # A check that lost its line when the quantity was zeroed is
         # re-attached to the new line — it counts as sent.
         Check = self.env['quality.check']
-        for line in lines.filtered(lambda l: l.check_state == 'no_checks'):
+        # A product-measure check lives on the move, not the line —
+        # count it as coverage too or the line reads "no check" while
+        # a pending check is actually queued.
+        def _line_cov(line):
+            return line.check_ids | line.move_id.check_id
+        for line in lines.filtered(lambda l: not _line_cov(l)):
             detached = Check.search([
                 ('picking_id', '=', line.picking_id.id),
                 ('product_id', '=', line.product_id.id),
@@ -94,8 +99,7 @@ class StockPicking(models.Model):
             if detached:
                 detached.move_line_id = line.id
         self._pqn_dedupe_open_line_checks()
-        missing = lines.filtered(
-            lambda l: l.check_state == 'no_checks')
+        missing = lines.filtered(lambda l: not _line_cov(l))
         if missing:
             def _missing_row(line):
                 # A leftover from a partial send / failure split has a
@@ -127,7 +131,7 @@ class StockPicking(models.Model):
                 'yeni kontrol başlatın.',
                 '\n'.join(_missing_row(l) for l in missing)))
         pending = lines.filtered(
-            lambda l: l.check_ids.filtered(
+            lambda l: _line_cov(l).filtered(
                 lambda c: c.quality_state == 'none'))
         if pending:
             raise UserError(_(
@@ -149,13 +153,13 @@ class StockPicking(models.Model):
         over = lines.filtered(
             lambda l: l.quantity - sum(
                 (c.pqn_sent_qty or c.qty_to_test)
-                for c in l.check_ids
+                for c in _line_cov(l)
                 if c.quality_state != 'cancel') > 0.0001)
         if over:
             def _over_row(line):
                 sent = sum(
                     (c.pqn_sent_qty or c.qty_to_test)
-                    for c in line.check_ids
+                    for c in _line_cov(line)
                     if c.quality_state != 'cancel')
                 return _(
                     '• %(name)s (satır: %(line_qty)g) — '
