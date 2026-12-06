@@ -44,7 +44,82 @@ class StockMoveLine(models.Model):
                     detached.unlink()
                 else:
                     detached.move_line_id = line.id
+        lines._pqn_sync_remainder()
         return lines
+
+    def write(self, vals):
+        res = super().write(vals)
+        if 'quantity' in vals:
+            self._pqn_sync_remainder()
+        return res
+
+    def _pqn_sync_remainder(self):
+        pairs = {
+            (l.picking_id.id, l.product_id.id):
+                (l.picking_id, l.product_id)
+            for l in self}
+        for picking, product in pairs.values():
+            self._pqn_sync_remainder_one(picking, product)
+
+    def _pqn_sync_remainder_one(self, picking, product):
+        # The detached remainder check mirrors "demand minus received"
+        # per product — a quantity edit (60 -> 50 on the fail row), a
+        # zeroed/deleted line or a fresh line all shift that gap, and
+        # the user should not have to press "Kaliteye Gönder" again
+        # just to fix the pending figure.
+        Check = self.env['quality.check']
+        if (picking.picking_type_code != 'incoming'
+                or picking.state in ('done', 'cancel')
+                or not product.product_tmpl_id.quality_purchase_ok):
+            return
+        moves = picking.move_ids.filtered(
+            lambda m: m.product_id == product
+            and m.state not in ('done', 'cancel'))
+        rem_qty = sum(moves.mapped('product_uom_qty')) - sum(
+            l.quantity for l in moves.move_line_ids
+            if l.state not in ('done', 'cancel'))
+        rem = Check.search([
+            ('picking_id', '=', picking.id),
+            ('product_id', '=', product.id),
+            ('quality_state', '=', 'none'),
+            ('pqn_remainder', '=', True),
+            ('move_line_id', '=', False)])
+        if rem_qty <= 0.0001:
+            rem.unlink()
+        elif rem:
+            rem[0].pqn_sent_qty = rem_qty
+            rem[1:].unlink()
+        elif Check.search_count([
+                ('picking_id', '=', picking.id),
+                ('product_id', '=', product.id),
+                ('pqn_sent', '=', True)]):
+            # A send already ran for this product — restore the
+            # marker for the gap the edit just opened.
+            point = self.env['quality.point'].search([
+                ('product_ids', 'in', product.id),
+                ('picking_type_ids', 'in',
+                 picking.picking_type_id.id)], limit=1)
+            test_type = self.env['quality.point.test_type'].search(
+                [('technical_name', '=', 'passfail')], limit=1)
+            team = self.env['quality.alert.team'].search([], limit=1)
+            fail_loc = self.env['stock.location'].search(
+                [('is_failure_location', '=', True),
+                 ('usage', '=', 'internal')], limit=1)
+            Check.create({
+                'point_id': point.id,
+                'test_type_id': (point.test_type_id or test_type).id,
+                'team_id': (point.team_id or team).id,
+                'picking_id': picking.id,
+                'product_id': product.id,
+                'company_id': picking.company_id.id,
+                'failure_location_id': (
+                    point.failure_location_ids[:1] or fail_loc).id,
+                'measure_on': 'move_line',
+                'move_line_id': False,
+                'pqn_sent': False,
+                'pqn_sent_qty': rem_qty,
+                'pqn_remainder': True,
+            })
 
     def unlink(self):
         # Odoo deletes zero-quantity lines (user edits "Miktar" to 0, or
@@ -63,4 +138,14 @@ class StockMoveLine(models.Model):
             ])
             if pending:
                 pending.move_line_id = False
-        return super().unlink()
+        # A removed line opens the covered gap back up — capture the
+        # (picking, product) pairs now; after unlink the records are
+        # gone and the remainder must be resynced without them.
+        pairs = {
+            (l.picking_id.id, l.product_id.id):
+                (l.picking_id, l.product_id)
+            for l in self if l.picking_code == 'incoming'}
+        res = super().unlink()
+        for picking, product in pairs.values():
+            self._pqn_sync_remainder_one(picking, product)
+        return res
