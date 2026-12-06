@@ -197,7 +197,11 @@ class StockPicking(models.Model):
                 fail_over.append((product, total, failed))
         if fail_over:
             def _fail_row(product, total, failed):
-                base = '• %s (satır: %g)' % (product.display_name, total)
+                # Mirror the checkless-line bullet: the parenthesized
+                # "satır" figure is the overflow amount, not the whole
+                # row — total failure-bound qty minus the failed cap.
+                base = '• %s (satır: %g)' % (
+                    product.display_name, total - failed)
                 if failed:
                     return _(
                         '%(row)s — KK başarısız: %(qty)g '
