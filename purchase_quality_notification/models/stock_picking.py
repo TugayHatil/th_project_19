@@ -233,9 +233,8 @@ class StockPicking(models.Model):
             ctx = res.get('context') or {}
             ids = ctx.get('default_check_ids') or []
             pending_lines = self.env['quality.check'].browse(ids).filtered(
-                lambda c: (c.measure_on == 'move_line'
-                           and (not c.move_line_id
-                                or not c.move_line_id.quantity))
+                lambda c: (not c.move_line_id
+                           or not c.move_line_id.quantity)
                            or c._pqn_needs_send())
             keep = [i for i in ids if i not in pending_lines.ids]
             if not keep:
@@ -261,11 +260,11 @@ class StockPicking(models.Model):
             'pqn_sent_qty', 'pqn_remainder', 'point_id'])
         # Standard Odoo refuses to validate a picking that still carries
         # a pending check. Checks parked on an emptied line — or on no
-        # line at all (the unsent remainder) — are detached first; the
-        # backorder sync links them to the new picking afterwards.
+        # line at all (the unsent remainder, a detached product-level
+        # check) — are detached first; the backorder sync links them to
+        # the new picking afterwards.
         parked = pending.filtered(
-            lambda c: c.measure_on == 'move_line'
-            and (not c.move_line_id or not c.move_line_id.quantity))
+            lambda c: not c.move_line_id or not c.move_line_id.quantity)
         parked.write({'picking_id': False})
         res = super()._action_done()
         self._pqn_sync_backorder_checks(pending, snapshot)
