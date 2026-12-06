@@ -172,6 +172,36 @@ class StockPicking(models.Model):
                 'fark miktarı da kaliteye göndermek için "Kaliteye '
                 'Tekrar Bildir" butonunu kullanın.',
                 '\n'.join(_over_row(l) for l in over)))
+        # A failure-bound line needs no fresh check — it is already
+        # quarantined goods — but it may not carry more than what
+        # quality actually failed. Raising the failed row past the
+        # failed amount would sneak unchecked units into quarantine.
+        fail_lines = self.move_line_ids.filtered(
+            lambda l: l.quantity > 0
+            and l.location_dest_id.is_failure_location
+            and l.picking_code == 'incoming'
+            and l.product_id.product_tmpl_id.quality_purchase_ok)
+        fail_over = fail_lines.filtered(
+            lambda l: l.quantity - sum(
+                (c.pqn_sent_qty or c.qty_failed or c.qty_to_test)
+                for c in l.check_ids
+                if c.quality_state == 'fail') > 0.0001)
+        if fail_over:
+            raise UserError(_(
+                'Arızalı Miktar Aşıldı\n\n'
+                'Aşağıdaki ürünlerin satır miktarı, kalite '
+                'tarafından başarısız onaylanan miktardan fazla '
+                'olduğu için karantina girişi yapılamaz:\n\n'
+                '%s\n\n'
+                'Satır miktarını başarısız onaylanan değere indirin.',
+                '\n'.join(
+                    '• %s (satır: %g) — KK başarısız: %g' % (
+                        l.product_id.display_name, l.quantity,
+                        sum((c.pqn_sent_qty or c.qty_failed
+                             or c.qty_to_test)
+                            for c in l.check_ids
+                            if c.quality_state == 'fail'))
+                    for l in fail_over)))
 
     def _pre_action_done_hook(self):
         self._pqn_assert_quality_checked()
