@@ -196,18 +196,24 @@ class StockPicking(models.Model):
             if total - failed > 0.0001:
                 fail_over.append((product, total, failed))
         if fail_over:
+            def _fail_row(product, total, failed):
+                base = '• %s (satır: %g)' % (product.display_name, total)
+                if failed:
+                    return _(
+                        '%(row)s — KK başarısız: %(qty)g '
+                        '(satır miktarını en fazla bu değere indirin)') % {
+                            'row': base, 'qty': failed}
+                return base
             raise UserError(_(
                 'Arızalı Miktar Aşıldı\n\n'
-                'Aşağıdaki ürünlerin arıza satırlarındaki toplam '
-                'miktar, kalite tarafından başarısız onaylanan '
-                'miktarı aşıyor — karantina girişi yapılamaz:\n\n'
+                'Aşağıdaki ürünlerin arıza satırı miktarı, kalite '
+                'tarafından başarısız onaylanan miktarı aşıyor — '
+                'karantina girişi yapılamaz:\n\n'
                 '%s\n\n'
                 'Satır miktarlarını, arıza satırları toplamı KK '
                 'başarısız değeri aşmayacak şekilde indirin.',
-                '\n'.join(
-                    '• %s — KK başarısız: %g (arıza satırı toplamı: %g)'
-                    % (p.display_name, f, t)
-                    for p, t, f in fail_over)))
+                '\n'.join(_fail_row(p, t, f)
+                          for p, t, f in fail_over)))
 
     def _pre_action_done_hook(self):
         self._pqn_assert_quality_checked()
