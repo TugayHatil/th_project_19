@@ -59,7 +59,8 @@ class StockMove(models.Model):
         sent = Check
         for move in self:
             lines = move.move_line_ids.filtered(
-                lambda l: l.state not in ('done', 'cancel'))
+                lambda l: l.state not in ('done', 'cancel')
+                and not l.location_dest_id.is_failure_location)
             # Increasing the quantity after confirmation adds a
             # second move line (e.g. 100 + 5) and Odoo creates a
             # check per line. Merge lines that share the same lot
