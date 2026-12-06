@@ -9,3 +9,7 @@ class StockMove(models.Model):
         related='purchase_line_id.mpn_ids',
         string='MPN',
     )
+    purchase_id = fields.Many2one(
+        related='purchase_line_id.order_id',
+        string='Sipariş',
+    )

@@ -12,4 +12,20 @@
         </field>
     </record>
 
+    <!-- Temel hareket listesi: tek transfer formunun "Hareketler" listesi
+         ve stock_picking_batch kuruluysa Parti/Dalga/Küme transferinin
+         Operasyonlar listesi bu view'i paylaşır; batch'e bağımlılık
+         gerektirmez, batch yoksa da hata vermez. -->
+    <record id="stock_move_list_mpn" model="ir.ui.view">
+        <field name="name">stock.move.list.mpn</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_picking_move_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="mpn_ids" widget="mpn_tags" optional="hide"/>
+                <field name="purchase_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
 </odoo>
