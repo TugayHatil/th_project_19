@@ -22,12 +22,22 @@ class StockMove(models.Model):
         string='Kalite Kontrol', compute='_compute_quality_check_state')
     @api.depends('move_line_ids.check_state',
                  'move_line_ids.check_ids.pqn_sent',
-                 'check_id.quality_state', 'check_id.pqn_sent')
+                 'check_id.quality_state', 'check_id.pqn_sent',
+                 'picking_id.check_ids.quality_state',
+                 'picking_id.check_ids.pqn_sent')
     def _compute_quality_check_state(self):
+        Check = self.env['quality.check']
         for move in self:
             states = set(move.move_line_ids.mapped('check_state'))
             states.discard('no_checks')
-            checks = move.move_line_ids.check_ids | move.check_id
+            # Product-measure checks carry no move/line link — match
+            # them to this move by product on the same picking.
+            checks = (move.move_line_ids.check_ids | move.check_id
+                      | Check.search([
+                          ('picking_id', '=', move.picking_id.id),
+                          ('product_id', '=', move.product_id.id),
+                          ('measure_on', '=', 'product'),
+                          ('pqn_remainder', '=', False)]))
             check_states = set(checks.mapped('quality_state'))
             pending = checks.filtered(
                 lambda c: c.quality_state == 'none')
