@@ -110,6 +110,17 @@ class StockMove(models.Model):
                 ('quality_state', '=', 'none'),
                 '|', ('move_line_id', 'in', lines.ids),
                 ('move_line_id', '=', False)])
+            # Several moves can carry the same product on one
+            # picking — e.g. the failure split moves the failed
+            # part to its own move. A detached check then belongs
+            # to whichever move left it behind: letting a sibling
+            # move absorb it would dock the unsent remainder on a
+            # finished line.
+            siblings = move.picking_id.move_ids.filtered(
+                lambda m: m.product_id == move.product_id
+                and m.state not in ('done', 'cancel')) - move
+            if siblings:
+                pending = pending.filtered('move_line_id')
             if pending:
                 # After the line merge each lot has one line; keep
                 # a single pending check per surviving line and
@@ -181,6 +192,7 @@ class StockMove(models.Model):
                             'quantity': target.quantity - covered})
                         target.quantity = covered
                         target = new_line
+                        lines = lines | new_line
                     new_check = Check.create(
                         dict(base, pqn_sent=True,
                              pqn_sent_user_id=self.env.user.id,
@@ -191,11 +203,24 @@ class StockMove(models.Model):
             # The part of the demand the warehouse did not send gets
             # its own unsent check — e.g. ordered 100, received 80:
             # one sent check for 80 and one pending remainder for 20.
-            # Exceeding the demand (105) never splits.
-            rem_qty = move.product_uom_qty - sum(
-                lines.mapped('quantity'))
+            # Exceeding the demand (105) never splits. With sibling
+            # moves the remainder is a product-level marker: the gap
+            # is measured across all moves carrying the product.
+            if siblings:
+                rel = siblings | move
+                rem_qty = sum(rel.mapped('product_uom_qty')) - sum(
+                    l.quantity for l in rel.move_line_ids
+                    if l.state not in ('done', 'cancel'))
+            else:
+                rem_qty = move.product_uom_qty - sum(
+                    lines.mapped('quantity'))
             if rem_qty > 0:
-                rem = remainder[:1]
+                rem = (remainder or Check.search([
+                    ('picking_id', '=', move.picking_id.id),
+                    ('product_id', '=', move.product_id.id),
+                    ('quality_state', '=', 'none'),
+                    ('pqn_remainder', '=', True),
+                    ('move_line_id', '=', False)]))[:1]
                 if rem:
                     if rem.pqn_sent_qty != rem_qty:
                         rem.pqn_sent_qty = rem_qty
@@ -204,6 +229,13 @@ class StockMove(models.Model):
                     Check.create(dict(
                         base, move_line_id=False, pqn_sent=False,
                         pqn_sent_qty=rem_qty, pqn_remainder=True))
+            elif siblings:
+                Check.search([
+                    ('picking_id', '=', move.picking_id.id),
+                    ('product_id', '=', move.product_id.id),
+                    ('quality_state', '=', 'none'),
+                    ('pqn_remainder', '=', True),
+                    ('move_line_id', '=', False)]).unlink()
             elif remainder:
                 rem = remainder[:1]
                 free = lines.filtered(
