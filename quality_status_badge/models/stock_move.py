@@ -29,14 +29,19 @@ class StockMove(models.Model):
                 move.qs_state = False
 
     def _action_assign(self, *args, **kwargs):
-        before = self.picking_id.move_line_ids.ids
+        before = {l.id: l.quantity
+                  for l in self.picking_id.move_line_ids}
         res = super()._action_assign(*args, **kwargs)
         # Manual-reservation receipts still get lines filled from
         # demand — start them at 0 so the warehouse user types the
-        # quantity that actually arrived.
+        # quantity that actually arrived. An untouched (qty 0) line is
+        # zeroed again after each assign: confirm runs _action_assign
+        # twice and the second pass bumps the existing line to demand
+        # via the to_update branch.
         manual = self.picking_id.filtered(
             lambda p: p.picking_type_code == 'incoming'
             and p.picking_type_id.reservation_method == 'manual')
-        manual.move_line_ids.filtered(
-            lambda l: l.id not in before).quantity = 0.0
+        for line in manual.move_line_ids:
+            if before.get(line.id, 0.0) == 0.0:
+                line.quantity = 0.0
         return res
