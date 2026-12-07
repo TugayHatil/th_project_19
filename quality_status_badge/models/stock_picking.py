@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
-from odoo import _, models
+from odoo import _, fields, models
 from odoo.exceptions import UserError
 
 
 class StockPicking(models.Model):
     _inherit = 'stock.picking'
+
+    qsb_last_check_ids = fields.Many2many(
+        'quality.check', 'stock_picking_qsb_check_rel',
+        string='Son Kaliteye Gönderilenler', copy=False)
 
     def _qsb_quality_partners(self, company=None):
         company = company or self.company_id
@@ -54,6 +58,7 @@ class StockPicking(models.Model):
             return checks
         checks.qsb_sent = True
         marked.qsb_send_ok = False
+        self.qsb_last_check_ids = checks
         if not send_mail:
             return checks
         template = self.env.ref(

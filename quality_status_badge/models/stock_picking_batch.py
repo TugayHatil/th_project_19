@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
-from odoo import _, models
+from odoo import _, fields, models
 from odoo.exceptions import UserError
 
 
 class StockPickingBatch(models.Model):
     _inherit = 'stock.picking.batch'
+
+    qsb_last_check_ids = fields.Many2many(
+        'quality.check', 'stock_picking_batch_qsb_check_rel',
+        string='Son Kaliteye Gönderilenler', copy=False)
 
     def action_qsb_send_quality(self):
         self.ensure_one()
@@ -18,6 +22,7 @@ class StockPickingBatch(models.Model):
             raise UserError(_(
                 'İşaretlenen satırlar için gönderilecek kalite kontrolü '
                 'yok — kontrolleri zaten gönderilmiş olabilir.'))
+        self.qsb_last_check_ids = checks
         template = self.env.ref(
             'quality_status_badge.mail_template_qsb_send_batch',
             raise_if_not_found=False)
