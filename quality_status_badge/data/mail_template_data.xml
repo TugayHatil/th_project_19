@@ -17,11 +17,12 @@
         <field name="lang">{{ object.partner_id.lang }}</field>
         <field name="body_html"><![CDATA[
 <t t-set="qsb_checks" t-value="object.check_ids.filtered(lambda c: c.qsb_sent and c.measure_on == 'product' and c.quality_state == 'none')"/>
-<p>Merhaba {{ ', '.join(qsb_checks.mapped('user_id.name')) or 'kalite sorumlusu' }},</p>
+<p>Merhaba <t t-out="', '.join(sorted(set(qsb_checks.mapped('user_id.name')))) or 'kalite sorumlusu'"/>,</p>
 <p>Aşağıdaki ürünler için kalite kontrol işleminiz beklenmektedir.</p>
 <ul>
-    <li t-foreach="qsb_checks" t-as="check">[<t
-        t-out="check.product_id.default_code or ''"/>] <t
+    <li t-foreach="qsb_checks" t-as="check"><t
+        t-if="check.product_id.default_code">[<t
+        t-out="check.product_id.default_code"/>] </t><t
         t-out="check.product_id.display_name"/></li>
 </ul>
 <p><a t-att-href="object.get_base_url() + '/odoo/action-quality_status_badge.action_qsb_sent_checks'"
