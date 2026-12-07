@@ -10,6 +10,18 @@ class StockPicking(models.Model):
         'quality.check', 'stock_picking_qsb_check_rel',
         string='Son Kaliteye Gönderilenler', copy=False)
 
+    def _pre_action_done_hook(self):
+        # Odoo'nun auto-pick'i "hic picked yoksa" calisir; karisik
+        # durumda (bazi satirlar picked) miktar girilmis ama picked
+        # olmayan satirlar backorder sihirbazini tetikler. Miktar
+        # yazilmis satir islenmek istenmistir — onlari da isle.
+        self.move_ids.filtered(
+            lambda m: not m.picked
+            and m.state not in ('done', 'cancel')
+            and any(ml.quantity > 0 for ml in m.move_line_ids)
+        ).picked = True
+        return super()._pre_action_done_hook()
+
     def _qsb_quality_partners(self, company=None):
         company = company or self.company_id
         group = self.env.ref('quality.group_quality_user',
