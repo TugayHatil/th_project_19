@@ -64,13 +64,16 @@ class StockPicking(models.Model):
             '%(count)s satır kaliteye gönderildi: %(checks)s',
             count=len(checks),
             checks=', '.join(checks.mapped('display_name'))))
-        mail = template.send_mail(
+        mail_id = template.send_mail(
             self.id, force_send=True, raise_exception=False,
             email_values={'recipient_ids': [(6, 0, partners.ids)]})
-        message = getattr(mail, 'mail_message_id', None) or mail
+        mail = (self.env['mail.mail'].browse(mail_id)
+                if isinstance(mail_id, int)
+                else mail_id).exists()
         target = chatter_record or self
-        if getattr(message, '_name', '') == 'mail.message' and message.exists():
-            message.write({'model': target._name, 'res_id': target.id})
+        if mail and mail.mail_message_id.exists():
+            mail.mail_message_id.write(
+                {'model': target._name, 'res_id': target.id})
         return checks
 
     def action_qsb_send_quality(self):
