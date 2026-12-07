@@ -85,6 +85,8 @@ class StockPickingBatch(models.Model):
                     count=len(sent)),
                 'type': 'success',
                 'sticky': False,
+                'next': {'type': 'ir.actions.client',
+                         'tag': 'soft_reload'},
             },
         }
 

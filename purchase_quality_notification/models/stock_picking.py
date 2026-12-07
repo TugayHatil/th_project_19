@@ -513,6 +513,7 @@ class StockPicking(models.Model):
                 'message': _('Kalite ekibine bildirim gönderildi.'),
                 'type': 'success',
                 'sticky': False,
-                'next': {'type': 'ir.actions.act_window_close'},
+                'next': {'type': 'ir.actions.client',
+                         'tag': 'soft_reload'},
             },
         }
