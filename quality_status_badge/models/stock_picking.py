@@ -1,0 +1,72 @@
+# -*- coding: utf-8 -*-
+from odoo import _, models
+from odoo.exceptions import UserError
+
+
+class StockPicking(models.Model):
+    _inherit = 'stock.picking'
+
+    def _qsb_quality_partners(self):
+        group = self.env.ref('quality.group_quality_user',
+                             raise_if_not_found=False)
+        users = (group.all_user_ids if group else self.env['res.users'])
+        users = users.filtered(
+            lambda u: u.active and not u.share
+            and (not u.company_ids or self.company_id in u.company_ids))
+        partners = self.env['res.partner']
+        seen_emails = set()
+        for partner in users.mapped('partner_id'):
+            email = partner.email and partner.email.strip()
+            if email and email.lower() not in seen_emails:
+                seen_emails.add(email.lower())
+                partners |= partner
+        return partners
+
+    def action_qsb_send_quality(self):
+        self.ensure_one()
+        marked = self.move_ids.filtered(
+            lambda m: m.qsb_send_ok and m.state not in ('done', 'cancel'))
+        if not marked:
+            raise UserError(_(
+                'Kaliteye gönderilecek en az bir satırı "KK\'ya Gönder" '
+                'ile işaretleyin.'))
+        checks = self.env['quality.check'].search([
+            ('picking_id', '=', self.id),
+            ('product_id', 'in', marked.product_id.ids),
+            ('measure_on', '=', 'product'),
+            ('quality_state', '=', 'none'),
+            ('qsb_sent', '=', False)])
+        if not checks:
+            raise UserError(_(
+                'İşaretlenen satırlar için gönderilecek kalite kontrolü '
+                'yok — kontrolleri zaten gönderilmiş olabilir.'))
+        template = self.env.ref(
+            'quality_status_badge.mail_template_qsb_send',
+            raise_if_not_found=False)
+        if not template:
+            raise UserError(_('Kalite bildirimi e-posta şablonu bulunamadı.'))
+        partners = self._qsb_quality_partners()
+        if not partners:
+            raise UserError(_(
+                'Quality / User grubunda e-posta adresi tanımlı üye '
+                'bulunamadı.'))
+        checks.qsb_sent = True
+        self.message_post(body=_(
+            '%(count)s satır kaliteye gönderildi: %(checks)s',
+            count=len(checks),
+            checks=', '.join(checks.mapped('display_name'))))
+        template.send_mail(
+            self.id, force_send=True, raise_exception=False,
+            email_values={'recipient_ids': [(6, 0, partners.ids)]})
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': _('Kalite bildirimi'),
+                'message': _('Kalite ekibine bildirim gönderildi.'),
+                'type': 'success',
+                'sticky': False,
+                'next': {'type': 'ir.actions.client',
+                         'tag': 'soft_reload'},
+            },
+        }

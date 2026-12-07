@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_qsb_sent_checks" model="ir.actions.act_window">
+        <field name="name">Kaliteye Gönderilen Kontroller</field>
+        <field name="res_model">quality.check</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('qsb_sent', '=', True),
+                             ('quality_state', '=', 'none')]</field>
+    </record>
+
+    <record id="mail_template_qsb_send" model="mail.template">
+        <field name="name">Kaliteye Gönder Bildirimi</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="subject">Kalite Kontrol Talebi – {{ object.name }}</field>
+        <field name="email_from">{{ (object.user_id.email or
+                object.company_id.partner_id.email or '') }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="body_html"><![CDATA[
+<p>Merhaba kalite sorumlusu,</p>
+<p>Aşağıdaki ürünler için kalite kontrol işleminiz beklenmektedir.</p>
+<ul>
+% for move in object.move_ids.filtered(lambda m: m.qsb_send_ok and m.state not in ('done', 'cancel')):
+    <li>[${move.product_id.default_code or ''}] ${move.product_id.display_name}</li>
+% endfor
+</ul>
+<p><a href="${object.get_base_url()}/odoo/action-quality_status_badge.action_qsb_sent_checks"
+      style="background-color:#17a2b8;color:#ffffff;padding:8px 16px;
+             border-radius:4px;text-decoration:none;">Kalite Kontrol</a></p>
+        ]]></field>
+    </record>
+</odoo>

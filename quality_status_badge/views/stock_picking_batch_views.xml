@@ -8,7 +8,8 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='quantity']" position="after">
                 <field name="qs_state" widget="badge" optional="show"
-                       decoration-info="qs_state == 'none'"
+                       decoration-secondary="qs_state == 'none'"
+                       decoration-info="qs_state == 'sent'"
                        decoration-success="qs_state == 'pass'"
                        decoration-danger="qs_state == 'fail'"/>
             </xpath>

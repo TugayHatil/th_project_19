@@ -5,10 +5,20 @@
         <field name="model">stock.picking</field>
         <field name="inherit_id" ref="stock.view_picking_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//header//field[@name='state' and @widget='statusbar']"
+                   position="before">
+                <button name="action_qsb_send_quality" type="object"
+                        string="Kaliteye Gönder" class="btn-primary"
+                        invisible="picking_type_code != 'incoming'
+                                   or state in ('done', 'cancel')"/>
+            </xpath>
             <xpath expr="//field[@name='move_ids']/list/field[@name='quantity']"
                    position="after">
+                <field name="qsb_send_ok" string="KK'ya Gönder"
+                       readonly="state in ['done', 'cancel']"/>
                 <field name="qs_state" widget="badge" optional="show"
-                       decoration-info="qs_state == 'none'"
+                       decoration-secondary="qs_state == 'none'"
+                       decoration-info="qs_state == 'sent'"
                        decoration-success="qs_state == 'pass'"
                        decoration-danger="qs_state == 'fail'"/>
             </xpath>

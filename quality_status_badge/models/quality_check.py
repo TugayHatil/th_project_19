@@ -9,6 +9,11 @@ class QualityCheck(models.Model):
         'mail.activity', readonly=True, copy=False,
         help='Kontrol tamamlandığında batch sorumlusu için '
              'oluşturulan sonuç aktivitesi.')
+    qsb_sent = fields.Boolean(
+        string='Kaliteye Gönderildi', readonly=True, copy=False,
+        index=True,
+        help='Depo "Kaliteye Gönder" ile bu kontrolü kalite ekibine '
+             'iletti — yalnız bilgi amaçlı, işlem engellemez.')
 
     def _qsb_notify_batch_result(self):
         # When a product check on a batched picking finishes, the
