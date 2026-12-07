@@ -27,3 +27,16 @@ class StockMove(models.Model):
                 move.qs_state = 'pass'
             else:
                 move.qs_state = False
+
+    def _action_assign(self, *args, **kwargs):
+        before = self.picking_id.move_line_ids.ids
+        res = super()._action_assign(*args, **kwargs)
+        # Manual-reservation receipts still get lines filled from
+        # demand — start them at 0 so the warehouse user types the
+        # quantity that actually arrived.
+        manual = self.picking_id.filtered(
+            lambda p: p.picking_type_code == 'incoming'
+            and p.picking_type_id.reservation_method == 'manual')
+        manual.move_line_ids.filtered(
+            lambda l: l.id not in before).quantity = 0.0
+        return res
