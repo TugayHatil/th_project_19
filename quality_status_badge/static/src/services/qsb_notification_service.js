@@ -9,6 +9,9 @@ export const qsbQualityResultService = {
     dependencies: ["bus_service", "notification", "action"],
 
     start(env, { bus_service, notification, action }) {
+        // Close functions keyed by batch — opening a batch dismisses
+        // all pending toasts of that batch, other batches' stay.
+        const closersByBatch = new Map();
         bus_service.subscribe("qsb_quality_result", (payload) => {
             const { sticky, type, batch_id, batch_name } = payload;
             const lines = (payload.lines || []).map((l) => escape(l));
@@ -29,15 +32,26 @@ export const qsbQualityResultService = {
                 buttons.push({
                     name: batch_name || _t("Batch'i Aç"),
                     primary: true,
-                    onClick: openBatch,
+                    onClick: () => {
+                        (closersByBatch.get(batch_id) || []).forEach(
+                            (close) => close());
+                        closersByBatch.delete(batch_id);
+                        openBatch();
+                    },
                 });
             }
-            notification.add(markup(body), {
+            const close = notification.add(markup(body), {
                 sticky,
                 type,
                 className: "o_qsb_result_notification",
                 buttons,
             });
+            if (batch_id) {
+                if (!closersByBatch.has(batch_id)) {
+                    closersByBatch.set(batch_id, []);
+                }
+                closersByBatch.get(batch_id).push(close);
+            }
         });
         bus_service.start();
     },
