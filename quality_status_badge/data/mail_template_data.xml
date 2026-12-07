@@ -8,6 +8,30 @@
                              ('quality_state', '=', 'none')]</field>
     </record>
 
+    <record id="mail_template_qsb_send_batch" model="mail.template">
+        <field name="name">Kaliteye Gönder Bildirimi (Batch)</field>
+        <field name="model_id"
+               ref="stock_picking_batch.model_stock_picking_batch"/>
+        <field name="subject">Kalite Kontrol Talebi – {{ object.name }}</field>
+        <field name="email_from">{{ (object.user_id.email or
+                object.company_id.partner_id.email or '') }}</field>
+        <field name="body_html"><![CDATA[
+<t t-set="qsb_checks" t-value="object.picking_ids.check_ids.filtered(lambda c: c.qsb_sent and c.measure_on == 'product' and c.quality_state == 'none')"/>
+<p>Merhaba <t t-out="', '.join(sorted(set(qsb_checks.mapped('user_id.name') or qsb_checks.mapped('point_id.user_id.name')))) or 'kalite sorumlusu'"/>,</p>
+<p>Aşağıdaki ürünler için kalite kontrol işleminiz beklenmektedir.</p>
+<ul>
+    <li t-foreach="qsb_checks" t-as="check"><t
+        t-if="check.product_id.default_code">[<t
+        t-out="check.product_id.default_code"/>] </t><t
+        t-out="check.product_id.display_name"/> — <t
+        t-out="check.picking_id.name"/></li>
+</ul>
+<p><a t-att-href="object.get_base_url() + '/odoo/action-quality_status_badge.action_qsb_sent_checks'"
+      style="background-color:#17a2b8;color:#ffffff;padding:8px 16px;
+             border-radius:4px;text-decoration:none;">Kalite Kontrol</a></p>
+        ]]></field>
+    </record>
+
     <record id="mail_template_qsb_send" model="mail.template">
         <field name="name">Kaliteye Gönder Bildirimi</field>
         <field name="model_id" ref="stock.model_stock_picking"/>

@@ -22,12 +22,15 @@ class StockPicking(models.Model):
                 partners |= partner
         return partners
 
-    def _qsb_send_marked(self, raise_errors=True, chatter_record=None):
+    def _qsb_send_marked(self, raise_errors=True, chatter_record=None,
+                         send_mail=True):
         """Mark pending product checks of flagged moves and mail quality
         users. The mail's chatter message lands on chatter_record
-        (defaults to the picking; a batch passes itself). Returns the
-        checks sent. With raise_errors=False, pickings with nothing to
-        send are silently skipped (batch sends)."""
+        (defaults to the picking; a batch passes itself). With
+        send_mail=False only marking happens — the caller sends a single
+        merged mail (batch sends). Returns the checks sent. With
+        raise_errors=False, pickings with nothing to send are silently
+        skipped."""
         self.ensure_one()
         marked = self.move_ids.filtered(
             lambda m: m.qsb_send_ok and m.state not in ('done', 'cancel'))
@@ -48,6 +51,10 @@ class StockPicking(models.Model):
                     'İşaretlenen satırlar için gönderilecek kalite kontrolü '
                     'yok — kontrolleri zaten gönderilmiş olabilir.'))
             return checks
+        checks.qsb_sent = True
+        marked.qsb_send_ok = False
+        if not send_mail:
+            return checks
         template = self.env.ref(
             'quality_status_badge.mail_template_qsb_send',
             raise_if_not_found=False)
@@ -58,8 +65,6 @@ class StockPicking(models.Model):
             raise UserError(_(
                 'Quality / User grubunda e-posta adresi tanımlı üye '
                 'bulunamadı.'))
-        checks.qsb_sent = True
-        marked.qsb_send_ok = False
         mail_id = template.send_mail(
             self.id, force_send=True, raise_exception=False,
             email_values={'recipient_ids': [(6, 0, partners.ids)]})
