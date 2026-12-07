@@ -7,11 +7,29 @@
                ref="stock_picking_batch.view_picking_move_tree_inherited"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='quantity']" position="after">
+                <field name="qsb_send_ok" string="KK'ya Gönder"
+                       readonly="state in ['done', 'cancel']"/>
                 <field name="qs_state" widget="badge" optional="show"
                        decoration-muted="qs_state == 'none'"
                        decoration-info="qs_state == 'sent'"
                        decoration-success="qs_state == 'pass'"
                        decoration-danger="qs_state == 'fail'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_batch_form_qsb" model="ir.ui.view">
+        <field name="name">stock.picking.batch.form.qsb</field>
+        <field name="model">stock.picking.batch</field>
+        <field name="inherit_id"
+               ref="stock_picking_batch.view_picking_batch_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header//field[@name='state' and @widget='statusbar']"
+                   position="before">
+                <button name="action_qsb_send_quality" type="object"
+                        string="Kaliteye Gönder" class="btn-primary"
+                        invisible="picking_type_code != 'incoming'
+                                   or state == 'done'"/>
             </xpath>
         </field>
     </record>

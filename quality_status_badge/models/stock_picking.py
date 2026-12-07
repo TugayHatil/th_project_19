@@ -22,7 +22,9 @@ class StockPicking(models.Model):
                 partners |= partner
         return partners
 
-    def action_qsb_send_quality(self):
+    def _qsb_send_marked(self):
+        """Mark pending product checks of flagged moves and mail quality
+        users. Returns the checks sent."""
         self.ensure_one()
         marked = self.move_ids.filtered(
             lambda m: m.qsb_send_ok and m.state not in ('done', 'cancel'))
@@ -58,6 +60,11 @@ class StockPicking(models.Model):
         template.send_mail(
             self.id, force_send=True, raise_exception=False,
             email_values={'recipient_ids': [(6, 0, partners.ids)]})
+        return checks
+
+    def action_qsb_send_quality(self):
+        self.ensure_one()
+        self._qsb_send_marked()
         return {
             'type': 'ir.actions.client',
             'tag': 'display_notification',
