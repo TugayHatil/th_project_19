@@ -47,18 +47,16 @@ class StockMove(models.Model):
         # (the user's entry otherwise): confirm runs _action_assign
         # twice and the to_update branch tops any existing line back
         # up to demand. Lines freshly created by this assign are
-        # dropped instead of zeroed — a leftover 0 row makes the move's
-        # quantity setter open a second line on user entry.
+        # dropped instead of zeroed — incoming moves bypass quant
+        # reservation, so a leftover 0 row is dead weight and makes
+        # the move's quantity setter open a second line on user entry.
         manual = self.picking_id.filtered(
             lambda p: p.picking_type_code == 'incoming'
             and p.picking_type_id.reservation_method == 'manual')
         for line in manual.move_line_ids:
             qty = before.get(line.id)
             if qty is None:
-                if not line.quantity_product_uom:
-                    line.unlink()
-                    continue
-                qty = 0.0
-            if line.quantity != qty:
+                line.unlink()
+            elif line.quantity != qty:
                 line.quantity = qty
         return res
