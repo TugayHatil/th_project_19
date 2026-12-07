@@ -19,7 +19,7 @@ Yalnızca görüntüleme katmanıdır; kalite akışını değiştirmez.""",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Quality',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.4.0',
 
     'depends': [
         'mail',
@@ -37,6 +37,8 @@ Yalnızca görüntüleme katmanıdır; kalite akışını değiştirmez.""",
         'web.assets_backend': [
             'quality_status_badge'
             '/static/src/services/qsb_notification_service.js',
+            'quality_status_badge'
+            '/static/src/scss/qsb_notification.scss',
         ],
     },
     'license': 'LGPL-3',
