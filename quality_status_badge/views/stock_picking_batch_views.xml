@@ -22,7 +22,7 @@
         <field name="name">stock.picking.batch.form.qsb</field>
         <field name="model">stock.picking.batch</field>
         <field name="inherit_id"
-               ref="stock_picking_batch.view_picking_batch_form"/>
+               ref="stock_picking_batch.stock_picking_batch_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header//field[@name='state' and @widget='statusbar']"
                    position="before">
