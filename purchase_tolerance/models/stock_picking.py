@@ -332,7 +332,9 @@ class StockPicking(models.Model):
 
     def _create_tolerance_return_pickings(self, actual_excess):
         """Mal kabul doğrulanırken, koşullu onaylı taleplerin fiili tolerans
-        dışı miktarları için iade transferi oluşturur (onay anında değil)."""
+        dışı miktarları için iade transferi oluşturur (onay anında değil).
+        İade zaten varsa (sihirbaz kesintisiyle erken oluşmuşsa) yenisini
+        açmaz — mevcut iade fiili miktara senkronlanır."""
         if not actual_excess:
             return
         Request = self.env['purchase.tolerance.request'].sudo()
@@ -344,7 +346,21 @@ class StockPicking(models.Model):
                     'iade transferi oluşturulmadı.', name=request.name),
                     message_type='comment')
                 continue
-            return_picking = request._create_return_picking(excess_qty)
+            return_picking = request.return_picking_id.filtered(
+                lambda p: p.state != 'cancel')
+            if return_picking:
+                if return_picking.state != 'done':
+                    move = return_picking.move_ids[:1]
+                    if move:
+                        move_qty = request.uom_id._compute_quantity(
+                            excess_qty, move.product_uom,
+                            rounding_method='HALF-UP')
+                        move.write({
+                            'product_uom_qty': move_qty,
+                            'quantity': move_qty,
+                        })
+            else:
+                return_picking = request._create_return_picking(excess_qty)
             if return_picking:
                 request.picking_id.message_post(body=_(
                     '%(qty)s %(uom)s tolerans dışı miktar %(loc)s konumuna '
@@ -361,11 +377,10 @@ class StockPicking(models.Model):
                 wizard = self.env['purchase.tolerance.request.wizard'] \
                     .create_from_exceeded(self, exceeded)
                 return wizard._get_open_action()
-            actual_excess = self._apply_conditional_tolerance_split()
-            self._create_tolerance_return_pickings(actual_excess)
-        # _action_done aynı çağrı zincirinde tekrar kontrol yapmasın;
-        # farklı istekten gelen _action_done çağrıları (ör. iade
-        # sihirbazı process()) kendi kontrolünü yapar.
+        # Flag yalnız aşım kontrolünü atlatır — aynı çağrı zincirinde
+        # _action_done wizard/tekrar sormaz. Split ve iade transferi
+        # _action_done'da yapılır: backorder/irsaliye gibi bir sihirbazla
+        # kesilen doğrulamada erken iade oluşmaz.
         return super(StockPicking, self.with_context(
             skip_purchase_tolerance_check=True)).button_validate()
 
@@ -395,6 +410,8 @@ class StockPicking(models.Model):
             exceeded = self._get_purchase_tolerance_exceeded_lines()
             if exceeded:
                 raise UserError(self._get_exceeded_tolerance_message(exceeded))
-            actual_excess = self._apply_conditional_tolerance_split()
-            self._create_tolerance_return_pickings(actual_excess)
+        # Doğrulama bu noktaya ulaştıysa gerçekleşecek demektir —
+        # split reconcile + iade transferi burada, fiili miktara göre.
+        actual_excess = self._apply_conditional_tolerance_split()
+        self._create_tolerance_return_pickings(actual_excess)
         return super()._action_done()
