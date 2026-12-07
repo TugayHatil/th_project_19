@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_move_tree_qsb" model="ir.ui.view">
+        <field name="name">stock.picking.batch.move.tree.qsb</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id"
+               ref="stock_picking_batch.view_picking_move_tree_inherited"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='quantity']" position="after">
+                <field name="qs_state" widget="badge" optional="show"
+                       decoration-info="qs_state == 'none'"
+                       decoration-success="qs_state == 'pass'"
+                       decoration-danger="qs_state == 'fail'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

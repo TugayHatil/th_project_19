@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_qsb" model="ir.ui.view">
+        <field name="name">stock.picking.form.qsb</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_ids']/list/field[@name='quantity']"
+                   position="after">
+                <field name="qs_state" widget="badge" optional="show"
+                       decoration-info="qs_state == 'none'"
+                       decoration-success="qs_state == 'pass'"
+                       decoration-danger="qs_state == 'fail'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

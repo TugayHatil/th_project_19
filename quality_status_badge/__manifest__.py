@@ -1,0 +1,37 @@
+# -*- coding: utf-8 -*-
+{
+    'name': "Quality Status Badge",
+
+    'summary': "Transfer ve batch operasyon satırlarında ürün-bazlı kalite "
+               "durumunu renkli etiket olarak gösterir",
+
+    'description': """Ürün bazlı (measure_on='product') kalite kontrollerinin
+durumunu stok transferi operasyon satırlarında ve batch operasyon
+satırlarında renkli etiket olarak gösterir:
+
+- Yapılacak  → turkuvaz
+- Başarılı   → yeşil
+- Başarısız  → kırmızı
+
+Yalnızca görüntüleme katmanıdır; kalite akışını değiştirmez.""",
+
+    'author': "Projet Solutions",
+    'website': "https://projet.solutions",
+
+    'category': 'Inventory/Quality',
+    'version': '19.0.1.0.0',
+
+    'depends': [
+        'quality_control',
+        'stock',
+        'stock_picking_batch',
+    ],
+
+    'data': [
+        'views/stock_picking_views.xml',
+        'views/stock_picking_batch_views.xml',
+    ],
+    'license': 'LGPL-3',
+    'installable': True,
+    'auto_install': False,
+}
