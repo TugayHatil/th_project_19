@@ -133,9 +133,10 @@ class StockMoveLine(models.Model):
     def unlink(self):
         # Odoo deletes zero-quantity lines (user edits "Miktar" to 0, or
         # the backorder split rebuilds lines) and the quality module
-        # removes the pending checks on them. Detach the check first so
-        # it survives on the picking and can follow the new line —
-        # the warehouse user already sent it to quality.
+        # removes the checks on them — unreserve included. Detach first:
+        # pending checks survive to follow the new line, and
+        # product-measure checks keep their verdict whatever the state —
+        # they judge the product, not the line.
         # Scoped to quality-controlled receipt lines: other picking
         # types keep the standard delete-the-check behaviour.
         receipt = self.filtered(
@@ -143,7 +144,8 @@ class StockMoveLine(models.Model):
         if receipt:
             pending = self.env['quality.check'].search([
                 ('move_line_id', 'in', receipt.ids),
-                ('quality_state', '=', 'none'),
+                '|', ('quality_state', '=', 'none'),
+                     ('measure_on', '=', 'product'),
             ])
             if pending:
                 pending.move_line_id = False
