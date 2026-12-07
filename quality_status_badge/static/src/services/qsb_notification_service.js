@@ -36,6 +36,15 @@ export const qsbQualityResultService = {
                         (closersByBatch.get(batch_id) || []).forEach(
                             (close) => close());
                         closersByBatch.delete(batch_id);
+                        // Fallback: remove any toast for this batch that
+                        // was rendered before this service loaded.
+                        document
+                            .querySelectorAll(".o_qsb_result_notification")
+                            .forEach((el) => {
+                                if (batch_name && el.textContent.includes(batch_name)) {
+                                    el.remove();
+                                }
+                            });
                         openBatch();
                     },
                 });
