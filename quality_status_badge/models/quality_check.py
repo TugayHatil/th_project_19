@@ -49,14 +49,7 @@ class QualityCheck(models.Model):
                     'type': ('success' if check.quality_state == 'pass'
                              else 'danger'),
                     'sticky': True,
-                    'lines': [
-                        _('Kalite Kontrol Yapıldı — %(product)s (%(result)s)') % {
-                            'product': check.product_id.display_name,
-                            'result': dict(
-                                check._fields['quality_state']
-                                ._description_selection(self.env)
-                            ).get(check.quality_state,
-                                  check.quality_state)}],
+                    'lines': [_('Kalite Kontrol Yapıldı')],
                     'batch_id': batch.id,
                     'batch_name': batch.name,
                 })
