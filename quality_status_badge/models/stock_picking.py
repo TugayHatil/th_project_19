@@ -22,16 +22,19 @@ class StockPicking(models.Model):
                 partners |= partner
         return partners
 
-    def _qsb_send_marked(self):
+    def _qsb_send_marked(self, raise_errors=True):
         """Mark pending product checks of flagged moves and mail quality
-        users. Returns the checks sent."""
+        users. Returns the checks sent. With raise_errors=False, pickings
+        with nothing to send are silently skipped (batch sends)."""
         self.ensure_one()
         marked = self.move_ids.filtered(
             lambda m: m.qsb_send_ok and m.state not in ('done', 'cancel'))
         if not marked:
-            raise UserError(_(
-                'Kaliteye gönderilecek en az bir satırı "KK\'ya Gönder" '
-                'ile işaretleyin.'))
+            if raise_errors:
+                raise UserError(_(
+                    'Kaliteye gönderilecek en az bir satırı "KK\'ya Gönder" '
+                    'ile işaretleyin.'))
+            return self.env['quality.check']
         checks = self.env['quality.check'].search([
             ('picking_id', '=', self.id),
             ('product_id', 'in', marked.product_id.ids),
@@ -39,9 +42,11 @@ class StockPicking(models.Model):
             ('quality_state', '=', 'none'),
             ('qsb_sent', '=', False)])
         if not checks:
-            raise UserError(_(
-                'İşaretlenen satırlar için gönderilecek kalite kontrolü '
-                'yok — kontrolleri zaten gönderilmiş olabilir.'))
+            if raise_errors:
+                raise UserError(_(
+                    'İşaretlenen satırlar için gönderilecek kalite kontrolü '
+                    'yok — kontrolleri zaten gönderilmiş olabilir.'))
+            return checks
         template = self.env.ref(
             'quality_status_badge.mail_template_qsb_send',
             raise_if_not_found=False)

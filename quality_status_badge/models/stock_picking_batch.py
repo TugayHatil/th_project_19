@@ -9,19 +9,15 @@ class StockPickingBatch(models.Model):
     def action_qsb_send_quality(self):
         self.ensure_one()
         sent = self.env['stock.picking']
-        marked_pickings = self.picking_ids.filtered(
-            lambda p: p.picking_type_code == 'incoming'
-            and p.state not in ('done', 'cancel')
-            and p.move_ids.filtered(
-                lambda m: m.qsb_send_ok
-                and m.state not in ('done', 'cancel')))
-        for picking in marked_pickings:
-            picking._qsb_send_marked()
-            sent |= picking
+        for picking in self.picking_ids.filtered(
+                lambda p: p.picking_type_code == 'incoming'
+                and p.state not in ('done', 'cancel')):
+            if picking._qsb_send_marked(raise_errors=False):
+                sent |= picking
         if not sent:
             raise UserError(_(
-                'Kaliteye gönderilecek en az bir satırı "KK\'ya Gönder" '
-                'ile işaretleyin.'))
+                'İşaretlenen satırlar için gönderilecek kalite kontrolü '
+                'yok — kontrolleri zaten gönderilmiş olabilir.'))
         self.message_post(body=_(
             '%(count)s transfer kaliteye gönderildi: %(names)s',
             count=len(sent),
