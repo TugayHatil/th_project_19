@@ -19,10 +19,6 @@ class StockPickingBatch(models.Model):
             raise UserError(_(
                 'İşaretlenen satırlar için gönderilecek kalite kontrolü '
                 'yok — kontrolleri zaten gönderilmiş olabilir.'))
-        self.message_post(body=_(
-            '%(count)s transfer kaliteye gönderildi: %(names)s',
-            count=len(sent),
-            names=', '.join(sent.mapped('name'))))
         return {
             'type': 'ir.actions.client',
             'tag': 'display_notification',

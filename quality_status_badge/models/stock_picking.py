@@ -60,10 +60,6 @@ class StockPicking(models.Model):
                 'bulunamadı.'))
         checks.qsb_sent = True
         marked.qsb_send_ok = False
-        self.message_post(body=_(
-            '%(count)s satır kaliteye gönderildi: %(checks)s',
-            count=len(checks),
-            checks=', '.join(checks.mapped('display_name'))))
         mail_id = template.send_mail(
             self.id, force_send=True, raise_exception=False,
             email_values={'recipient_ids': [(6, 0, partners.ids)]})
