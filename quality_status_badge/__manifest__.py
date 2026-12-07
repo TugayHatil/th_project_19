@@ -19,18 +19,26 @@ Yalnızca görüntüleme katmanıdır; kalite akışını değiştirmez.""",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Quality',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
 
     'depends': [
+        'mail',
         'quality_control',
         'stock',
         'stock_picking_batch',
     ],
 
     'data': [
+        'data/activity_type_data.xml',
         'views/stock_picking_views.xml',
         'views/stock_picking_batch_views.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'quality_status_badge'
+            '/static/src/services/qsb_notification_service.js',
+        ],
+    },
     'license': 'LGPL-3',
     'installable': True,
     'auto_install': False,
