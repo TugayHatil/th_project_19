@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="quality_point_view_form_qsb" model="ir.ui.view">
+        <field name="name">quality.point.form.qsb.readonly</field>
+        <field name="model">quality.point</field>
+        <field name="priority">99</field>
+        <field name="inherit_id"
+               ref="quality.quality_point_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='measure_on']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='measure_frequency_type']"
+                   position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='test_type_id']"
+                   position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
