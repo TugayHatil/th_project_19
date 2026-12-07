@@ -21,6 +21,7 @@ class QualityCheck(models.Model):
         # and a sticky toast — clicking it opens the batch form.
         for check in self:
             if (check.quality_state not in ('pass', 'fail')
+                    or check.measure_on != 'product'
                     or check.qsb_result_activity_id):
                 continue
             batch = check.picking_id.batch_id
