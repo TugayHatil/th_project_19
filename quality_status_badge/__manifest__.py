@@ -19,7 +19,7 @@ Yalnızca görüntüleme katmanıdır; kalite akışını değiştirmez.""",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Quality',
-    'version': '19.0.1.11.0',
+    'version': '19.0.1.12.0',
 
     'depends': [
         'mail',
