@@ -22,10 +22,12 @@ class StockPicking(models.Model):
                 partners |= partner
         return partners
 
-    def _qsb_send_marked(self, raise_errors=True):
+    def _qsb_send_marked(self, raise_errors=True, chatter_record=None):
         """Mark pending product checks of flagged moves and mail quality
-        users. Returns the checks sent. With raise_errors=False, pickings
-        with nothing to send are silently skipped (batch sends)."""
+        users. The mail's chatter message lands on chatter_record
+        (defaults to the picking; a batch passes itself). Returns the
+        checks sent. With raise_errors=False, pickings with nothing to
+        send are silently skipped (batch sends)."""
         self.ensure_one()
         marked = self.move_ids.filtered(
             lambda m: m.qsb_send_ok and m.state not in ('done', 'cancel'))
@@ -39,8 +41,7 @@ class StockPicking(models.Model):
             ('picking_id', '=', self.id),
             ('product_id', 'in', marked.product_id.ids),
             ('measure_on', '=', 'product'),
-            ('quality_state', '=', 'none'),
-            ('qsb_sent', '=', False)])
+            ('quality_state', '=', 'none')])
         if not checks:
             if raise_errors:
                 raise UserError(_(
@@ -58,13 +59,18 @@ class StockPicking(models.Model):
                 'Quality / User grubunda e-posta adresi tanımlı üye '
                 'bulunamadı.'))
         checks.qsb_sent = True
+        marked.qsb_send_ok = False
         self.message_post(body=_(
             '%(count)s satır kaliteye gönderildi: %(checks)s',
             count=len(checks),
             checks=', '.join(checks.mapped('display_name'))))
-        template.send_mail(
+        mail = template.send_mail(
             self.id, force_send=True, raise_exception=False,
             email_values={'recipient_ids': [(6, 0, partners.ids)]})
+        message = getattr(mail, 'mail_message_id', None) or mail
+        target = chatter_record or self
+        if getattr(message, '_name', '') == 'mail.message' and message.exists():
+            message.write({'model': target._name, 'res_id': target.id})
         return checks
 
     def action_qsb_send_quality(self):

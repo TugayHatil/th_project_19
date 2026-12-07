@@ -12,7 +12,8 @@ class StockPickingBatch(models.Model):
         for picking in self.picking_ids.filtered(
                 lambda p: p.picking_type_code == 'incoming'
                 and p.state not in ('done', 'cancel')):
-            if picking._qsb_send_marked(raise_errors=False):
+            if picking._qsb_send_marked(
+                    raise_errors=False, chatter_record=self):
                 sent |= picking
         if not sent:
             raise UserError(_(
