@@ -19,7 +19,7 @@ Yalnızca görüntüleme katmanıdır; kalite akışını değiştirmez.""",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Quality',
-    'version': '19.0.1.4.0',
+    'version': '19.0.1.5.0',
 
     'depends': [
         'mail',
@@ -30,6 +30,7 @@ Yalnızca görüntüleme katmanıdır; kalite akışını değiştirmez.""",
 
     'data': [
         'data/activity_type_data.xml',
+        'data/stock_picking_type_data.xml',
         'views/stock_picking_views.xml',
         'views/stock_picking_batch_views.xml',
     ],
