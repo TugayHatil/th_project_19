@@ -29,24 +29,18 @@ class QualityCheck(models.Model):
                     'Kalite kontrolü tamamlandı: %s',
                     check.product_id.display_name),
                 note=_(
-                    '<p>%(check)s kontrolü tamamlandı.</p><ul>'
+                    '<ul>'
                     '<li>Ürün: %(product)s</li>'
                     '<li>Sonuç: %(result)s</li>'
-                    '<li>Başarılı Miktar: %(passed)s</li>'
-                    '<li>Başarısız Miktar: %(failed)s</li>'
                     '<li>Kaliteyi Yapan: %(user)s</li>'
-                    '<li>Transfer: %(picking)s</li></ul>') % {
-                        'check': check.display_name,
+                    '<li>Batch: %(batch)s</li></ul>') % {
                         'product': check.product_id.display_name,
                         'result': dict(
                             check._fields['quality_state']
                             ._description_selection(self.env)
                         ).get(check.quality_state, check.quality_state),
-                        'passed': check.qty_passed,
-                        'failed': check.qty_failed,
                         'user': self.env.user.display_name,
-                        'picking': (
-                            check.picking_id.name or _('(Transfersiz)')),
+                        'batch': batch.name,
                     })
             check.qsb_result_activity_id = activity[:1].id
             self.env['bus.bus']._sendone(
@@ -55,7 +49,14 @@ class QualityCheck(models.Model):
                     'type': ('success' if check.quality_state == 'pass'
                              else 'danger'),
                     'sticky': True,
-                    'lines': [_('Kalite Kontrol Yapıldı')],
+                    'lines': [
+                        _('Kalite Kontrol Yapıldı — %(product)s (%(result)s)') % {
+                            'product': check.product_id.display_name,
+                            'result': dict(
+                                check._fields['quality_state']
+                                ._description_selection(self.env)
+                            ).get(check.quality_state,
+                                  check.quality_state)}],
                     'batch_id': batch.id,
                     'batch_name': batch.name,
                 })
