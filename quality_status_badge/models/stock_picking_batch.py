@@ -23,7 +23,8 @@ class StockPickingBatch(models.Model):
             raise_if_not_found=False)
         if not template:
             raise UserError(_('Kalite bildirimi e-posta şablonu bulunamadı.'))
-        partners = self.env['stock.picking']._qsb_quality_partners(self)
+        partners = self.env['stock.picking']._qsb_quality_partners(
+            company=self.company_id)
         if not partners:
             raise UserError(_(
                 'Quality / User grubunda e-posta adresi tanımlı üye '

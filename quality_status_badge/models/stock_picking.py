@@ -6,13 +6,14 @@ from odoo.exceptions import UserError
 class StockPicking(models.Model):
     _inherit = 'stock.picking'
 
-    def _qsb_quality_partners(self):
+    def _qsb_quality_partners(self, company=None):
+        company = company or self.company_id
         group = self.env.ref('quality.group_quality_user',
                              raise_if_not_found=False)
         users = (group.all_user_ids if group else self.env['res.users'])
         users = users.filtered(
             lambda u: u.active and not u.share
-            and (not u.company_ids or self.company_id in u.company_ids))
+            and (not u.company_ids or company in u.company_ids))
         partners = self.env['res.partner']
         seen_emails = set()
         for partner in users.mapped('partner_id'):
