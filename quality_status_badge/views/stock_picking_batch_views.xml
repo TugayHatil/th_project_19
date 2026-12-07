@@ -26,10 +26,7 @@
         <field name="arch" type="xml">
             <xpath expr="//header//button[@name='action_done'][3]"
                    position="attributes">
-                <attribute name="invisible">not picking_ids
-                    or state != 'in_progress'
-                    or not show_check_availability
-                    or quality_check_todo</attribute>
+                <attribute name="invisible">not picking_ids or state != 'in_progress' or not show_check_availability or quality_check_todo</attribute>
             </xpath>
             <xpath expr="//header//field[@name='state' and @widget='statusbar']"
                    position="before">
