@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_batch_form_inherit_tolerance" model="ir.ui.view">
+        <field name="name">stock.picking.batch.form.inherit.purchase.tolerance</field>
+        <field name="model">stock.picking.batch</field>
+        <field name="inherit_id" ref="stock_picking_batch.stock_picking_batch_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_tolerance_requests" type="object"
+                        class="oe_stat_button" icon="fa-balance-scale"
+                        invisible="tolerance_request_count == 0">
+                    <field name="tolerance_request_count" widget="statinfo"
+                           string="Tolerans Talepleri"/>
+                </button>
+                <button name="action_view_tolerance_returns" type="object"
+                        class="oe_stat_button" icon="fa-rotate-left"
+                        invisible="tolerance_return_count == 0">
+                    <field name="tolerance_return_count" widget="statinfo"
+                           string="İade Transferi"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_move_tree_inherit_tolerance" model="ir.ui.view">
+        <field name="name">stock.picking.batch.move.list.inherit.purchase.tolerance</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock_picking_batch.view_picking_move_tree_inherited"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='quantity']" position="after">
+                <field name="tolerance_state" string="Tolerans" optional="show"
+                       widget="badge" readonly="1"
+                       decoration-warning="tolerance_state == 'pending'"
+                       decoration-success="tolerance_state == 'approved'"
+                       decoration-info="tolerance_state == 'conditional'"
+                       decoration-danger="tolerance_state == 'rejected'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
