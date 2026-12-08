@@ -36,10 +36,12 @@
                             <field name="line_ids">
                                 <list editable="bottom">
                                     <field name="sequence" widget="handle"/>
+                                    <field name="bank_account_id"
+                                           domain="[('quotation_ok', '=', True)]"
+                                           options="{'no_create': True}"/>
                                     <field name="bank_name"/>
                                     <field name="branch"/>
                                     <field name="account_name"/>
-                                    <field name="iban"/>
                                     <field name="swift_code"/>
                                 </list>
                             </field>

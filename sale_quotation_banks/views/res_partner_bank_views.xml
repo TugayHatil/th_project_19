@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_bank_form_inherit_quotation" model="ir.ui.view">
+        <field name="name">res.partner.bank.form.inherit.quotation</field>
+        <field name="model">res.partner.bank</field>
+        <field name="inherit_id" ref="base.view_partner_bank_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="quotation_ok"/>
+                <field name="branch"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

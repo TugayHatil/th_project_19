@@ -9,22 +9,36 @@ class TestSaleQuotationBanks(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.partner = cls.env['res.partner'].create({'name': 'Test Müşteri'})
+        holder = cls.env.company.partner_id
+        bank_a = cls.env['res.bank'].create({
+            'name': 'Banka A', 'bic': 'BANKTRAA'})
+        cls.account_a = cls.env['res.partner.bank'].create({
+            'acc_number': 'TR330001000000000000000001',
+            'partner_id': holder.id,
+            'bank_id': bank_a.id,
+            'branch': 'Merkez',
+            'currency_id': cls.env.ref('base.TRY').id,
+            'quotation_ok': True,
+        })
+        cls.account_b = cls.env['res.partner.bank'].create({
+            'acc_number': 'TR440002000000000000000002',
+            'partner_id': holder.id,
+            'quotation_ok': True,
+        })
         cls.template = cls.env['sale.bank.template'].create({
             'name': 'TL Hesapları',
             'line_ids': [
-                (0, 0, {
-                    'bank_name': 'Banka A',
-                    'branch': 'Merkez',
-                    'account_name': 'Firma TL',
-                    'iban': 'TR00 0000 0000 0000 0000 0000 00',
-                    'swift_code': 'BANKTRIS',
-                }),
-                (0, 0, {
-                    'bank_name': 'Banka B',
-                    'iban': 'TR11 1111 1111 1111 1111 1111 11',
-                }),
+                (0, 0, {'bank_account_id': cls.account_a.id}),
+                (0, 0, {'bank_account_id': cls.account_b.id}),
             ],
         })
+
+    def test_template_line_related_fields(self):
+        line = self.template.line_ids[0]
+        self.assertEqual(line.bank_name, 'Banka A')
+        self.assertEqual(line.branch, 'Merkez')
+        self.assertEqual(line.account_name, 'TRY')
+        self.assertEqual(line.swift_code, 'BANKTRAA')
 
     def test_default_template_constraint(self):
         self.template.is_default = True
@@ -38,7 +52,12 @@ class TestSaleQuotationBanks(TransactionCase):
         self.assertEqual(order.bank_template_id, self.template)
         self.assertEqual(len(order.bank_line_ids), 2)
         self.assertTrue(all(order.bank_line_ids.mapped('show_on_report')))
-        self.assertEqual(order.bank_line_ids[0].bank_name, 'Banka A')
+        line = order.bank_line_ids[0]
+        self.assertEqual(line.bank_name, 'Banka A')
+        self.assertEqual(line.branch, 'Merkez')
+        self.assertEqual(line.account_name, 'TRY')
+        self.assertEqual(line.swift_code, 'BANKTRAA')
+        self.assertEqual(line.iban, self.account_a.sanitized_acc_number)
 
     def test_onchange_template_fills_lines(self):
         with Form(self.env['sale.order']) as form:
@@ -47,7 +66,8 @@ class TestSaleQuotationBanks(TransactionCase):
             order = form.save()
         self.assertEqual(len(order.bank_line_ids), 2)
         self.assertEqual(
-            order.bank_line_ids[1].iban, 'TR11 1111 1111 1111 1111 1111 11')
+            order.bank_line_ids[1].iban,
+            self.account_b.sanitized_acc_number)
 
         with Form(order) as form:
             form.bank_template_id = self.env['sale.bank.template']

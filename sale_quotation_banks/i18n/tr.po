@@ -32,6 +32,26 @@ msgid "Sales Order Bank Info Line"
 msgstr "Satış Siparişi Banka Bilgi Satırı"
 
 #. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_res_partner_bank__quotation_ok
+msgid "Usable in Quotations"
+msgstr "Teklifte Kullanılabilir"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,help:sale_quotation_banks.field_res_partner_bank__quotation_ok
+msgid ""
+"When checked, this account can be picked in quotation bank templates."
+msgstr ""
+"İşaretliyse bu hesap teklif banka şablonlarında seçilebilir."
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_res_partner_bank__branch
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__branch
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__branch
+#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.report_saleorder_document_inherit_bank
+msgid "Branch"
+msgstr "Şube"
+
+#. module: sale_quotation_banks
 #: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template__name
 msgid "Template Name"
 msgstr "Şablon Adı"
@@ -72,6 +92,19 @@ msgid "Template"
 msgstr "Şablon"
 
 #. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__bank_account_id
+#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.report_saleorder_document_inherit_bank
+msgid "IBAN"
+msgstr "IBAN"
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,help:sale_quotation_banks.field_sale_bank_template_line__bank_account_id
+msgid ""
+"Only bank accounts marked \"Usable in Quotations\" can be selected."
+msgstr ""
+"Yalnızca \"Teklifte Kullanılabilir\" işaretli banka hesapları seçilebilir."
+
+#. module: sale_quotation_banks
 #: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__bank_name
 #: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__bank_name
 #: model_terms:ir.ui.view,arch_db:sale_quotation_banks.report_saleorder_document_inherit_bank
@@ -79,25 +112,11 @@ msgid "Bank Name"
 msgstr "Banka Adı"
 
 #. module: sale_quotation_banks
-#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__branch
-#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__branch
-#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.report_saleorder_document_inherit_bank
-msgid "Branch"
-msgstr "Şube"
-
-#. module: sale_quotation_banks
 #: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__account_name
 #: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__account_name
 #: model_terms:ir.ui.view,arch_db:sale_quotation_banks.report_saleorder_document_inherit_bank
 msgid "Account Name"
 msgstr "Hesap Adı"
-
-#. module: sale_quotation_banks
-#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__iban
-#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__iban
-#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.report_saleorder_document_inherit_bank
-msgid "IBAN"
-msgstr "IBAN"
 
 #. module: sale_quotation_banks
 #: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_bank_template_line__swift_code
@@ -137,6 +156,11 @@ msgid ""
 "reports."
 msgstr ""
 "İşaretliyse bu satır teklif ve proforma PDF çıktılarında görünür."
+
+#. module: sale_quotation_banks
+#: model:ir.model.fields,field_description:sale_quotation_banks.field_sale_order_bank_line__iban
+msgid "IBAN"
+msgstr "IBAN"
 
 #. module: sale_quotation_banks
 #: model_terms:ir.ui.view,arch_db:sale_quotation_banks.view_order_form_inherit_bank
