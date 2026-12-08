@@ -1,6 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_sale_bank_template_user,sale.bank.template user,model_sale_bank_template,sales_team.group_sale_salesman,1,0,0,0
-access_sale_bank_template_manager,sale.bank.template manager,model_sale_bank_template,sales_team.group_sale_manager,1,1,1,1
-access_sale_bank_template_line_user,sale.bank.template.line user,model_sale_bank_template_line,sales_team.group_sale_salesman,1,0,0,0
-access_sale_bank_template_line_manager,sale.bank.template.line manager,model_sale_bank_template_line,sales_team.group_sale_manager,1,1,1,1
 access_sale_order_bank_line_user,sale.order.bank.line user,model_sale_order_bank_line,sales_team.group_sale_salesman,1,1,1,1
+access_res_partner_bank_sale_read,res.partner.bank sale read,base.model_res_partner_bank,sales_team.group_sale_salesman,1,0,0,0

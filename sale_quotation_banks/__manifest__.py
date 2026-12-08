@@ -6,23 +6,22 @@
 
     'description': """Satış tekliflerine banka hesap bilgileri ekler.
 
-Satış > Yapılandırma > Satış Siparişleri altına "Teklif Bankaları" menüsü
-eklenir. Burada banka hesap satırlarından (Banka Adı, Şube, Hesap Adı,
-IBAN, SWIFT Kodu) oluşan tekrar kullanılabilir şablonlar tanımlanır.
-Şablondaki "Ön Tanımlı" işareti yeni tekliflere otomatik uygulanır;
-aynı anda yalnızca bir şablon ön tanımlı olabilir.
+Banka hesabı (res.partner.bank) formuna "Teklifte Kullanılabilir" onayı ve
+"Şube" alanı eklenir (Para Birimi'nin altında).
 
 Teklif formunda "Diğer Bilgiler" sekmesinden önce "Banka Bilgileri"
-sekmesi eklenir. Sekmedeki "Banka Bilgi Şablonu" alanı seçilen şablonun
-satırlarını tabloya otomatik doldurur. Her satırın başındaki "Çıktıda
+sekmesi bulunur. Sekme, "Teklifte Kullanılabilir" işaretli ve teklifin
+para birimiyle eşleşen banka hesaplarıyla otomatik dolar; para birimi
+değiştirilirse tablo yeniden filtrelenir. Her satırın başındaki "Çıktıda
 Göster" onay kutusu, ilgili banka satırının teklif ve proforma PDF
-çıktılarında sayfa altında yer alıp almayacağını belirler.""",
+çıktılarında sayfa altında yer alıp almayacağını belirler. Satır
+ekleyerek hesap seçimi manuel de yapılabilir.""",
 
     'author': "Projet Solutions",
     'website': "https://projet.solutions",
 
     'category': 'Sales/Sales',
-    'version': '19.0.1.5.0',
+    'version': '19.0.2.0.0',
 
     'depends': [
         'sale',
@@ -31,9 +30,7 @@ Göster" onay kutusu, ilgili banka satırının teklif ve proforma PDF
     'data': [
         'security/ir.model.access.csv',
         'views/res_partner_bank_views.xml',
-        'views/sale_bank_template_views.xml',
         'views/sale_order_views.xml',
-        'views/sale_bank_template_menus.xml',
         'report/sale_order_report_templates.xml',
     ],
     'license': 'LGPL-3',

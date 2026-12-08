@@ -7,20 +7,16 @@
         <field name="arch" type="xml">
             <xpath expr="//page[@name='other_information']" position="before">
                 <page string="Bank Information" name="bank_info">
-                    <group>
-                        <field name="bank_template_id"
-                               readonly="state in ['sale', 'cancel'] or locked"
-                               options="{'no_create': True}"/>
-                    </group>
                     <field name="bank_line_ids"
                            readonly="state in ['sale', 'cancel'] or locked">
                         <list editable="bottom">
                             <field name="sequence" widget="handle"/>
                             <field name="show_on_report"/>
-                            <field name="bank_name"/>
+                            <field name="bank_account_id"
+                                   domain="[('quotation_ok', '=', True), ('currency_id', '=', parent.currency_id)]"
+                                   options="{'no_create': True}"/>
                             <field name="branch"/>
                             <field name="account_name"/>
-                            <field name="iban"/>
                             <field name="swift_code"/>
                         </list>
                     </field>
