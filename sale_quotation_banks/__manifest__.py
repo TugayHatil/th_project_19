@@ -21,7 +21,7 @@ ekleyerek hesap seçimi manuel de yapılabilir.""",
     'website': "https://projet.solutions",
 
     'category': 'Sales/Sales',
-    'version': '19.0.2.0.0',
+    'version': '19.0.2.1.0',
 
     'depends': [
         'sale',

@@ -5,7 +5,9 @@
         <field name="model">res.partner.bank</field>
         <field name="inherit_id" ref="base.view_partner_bank_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='currency_id']" position="after">
+            <!-- formda iki currency_id var: HR'ın maaş bloğundaki gizli olan
+                 ve sağ gruptaki gerçek alan. @options ile doğru olanı hedefle -->
+            <xpath expr="//field[@name='currency_id' and @options]" position="after">
                 <field name="quotation_ok"/>
                 <field name="branch"/>
             </xpath>
