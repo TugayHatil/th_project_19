@@ -33,7 +33,8 @@
                     </group>
                     <notebook>
                         <page string="Bank Accounts" name="bank_lines">
-                            <field name="line_ids">
+                            <field name="line_ids"
+                                   context="{'partner_bank_iban_only': True}">
                                 <list editable="bottom">
                                     <field name="sequence" widget="handle"/>
                                     <field name="bank_account_id"
