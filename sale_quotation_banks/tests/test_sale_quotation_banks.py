@@ -35,7 +35,6 @@ class TestSaleQuotationBanks(TransactionCase):
 
     def test_template_line_related_fields(self):
         line = self.template.line_ids[0]
-        self.assertEqual(line.bank_name, 'Banka A')
         self.assertEqual(line.branch, 'Merkez')
         self.assertEqual(line.account_name, 'TRY')
         self.assertEqual(line.swift_code, 'BANKTRAA')

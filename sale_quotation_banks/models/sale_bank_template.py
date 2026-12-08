@@ -52,12 +52,10 @@ class SaleBankTemplateLine(models.Model):
     template_id = fields.Many2one(
         'sale.bank.template', 'Template', required=True, ondelete='cascade')
     bank_account_id = fields.Many2one(
-        'res.partner.bank', 'IBAN', required=True,
+        'res.partner.bank', 'IBAN - Banka', required=True,
         domain="[('quotation_ok', '=', True)]",
         help='Only bank accounts marked "Usable in Quotations" can be '
              'selected.')
-    bank_name = fields.Char(
-        'Bank Name', related='bank_account_id.bank_id.name')
     branch = fields.Char('Branch', related='bank_account_id.branch')
     account_name = fields.Char(
         'Account Name', related='bank_account_id.currency_id.name')
