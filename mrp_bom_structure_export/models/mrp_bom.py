@@ -84,7 +84,7 @@ class MrpBom(models.Model):
         product = self.product_id or self.product_tmpl_id.product_variant_id
         filename = 'bom_structure_%s.xlsx' % (
             product.default_code or product.display_name or self.id)
-        attachment = self.env['ir.attachment'].create({
+        attachment = self.env['ir.attachment'].sudo().create({
             'name': filename,
             'type': 'binary',
             'datas': base64.b64encode(output.read()),

@@ -17,7 +17,7 @@ kümülatif kullanım olarak hesaplanır.""",
     'website': "https://projet.solutions",
 
     'category': 'Manufacturing/Manufacturing',
-    'version': '19.0.1.0.4',
+    'version': '19.0.1.0.5',
 
     'depends': [
         'mrp',
