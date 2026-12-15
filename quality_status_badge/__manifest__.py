@@ -28,7 +28,7 @@ için transfer ve batch operasyonlarına kalite katmanı ekler:
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Quality',
-    'version': '19.0.1.24.0',
+    'version': '19.0.1.25.0',
 
     'depends': [
         'mail',
