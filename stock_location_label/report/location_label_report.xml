@@ -32,12 +32,12 @@
                 <div style="width:115mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;"
                      t-att-style="(o_last and 'page-break-after:auto;' or 'page-break-after:always;') + 'width:115mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;'">
                     <div style="height:32mm;overflow:hidden;">
-                        <div style="font-size:26pt;font-weight:bold;line-height:1.1;padding-top:10mm;" t-field="o.name"/>
+                        <div style="font-size:26pt;font-weight:bold;line-height:1.1;padding-top:14mm;" t-field="o.name"/>
                     </div>
-                    <div style="height:48mm;overflow:hidden;">
+                    <div style="height:46mm;overflow:hidden;">
                         <t t-if="o.barcode">
                             <span t-field="o.barcode" style="padding:0"
-                                t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1200, 'height': 360, 'humanreadable': 0, 'quiet': 1, 'img_style': 'width:112mm;height:42mm;'}"/>
+                                t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1200, 'height': 360, 'humanreadable': 0, 'quiet': 1, 'img_style': 'width:115mm;height:42mm;'}"/>
                         </t>
                         <t t-else="">
                             <em>Barkod tanımlı değil</em>
