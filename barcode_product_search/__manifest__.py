@@ -17,7 +17,7 @@ bırakılır.""",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Barcode',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
 
     'depends': ['stock_barcode'],
 
