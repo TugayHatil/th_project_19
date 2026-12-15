@@ -13,15 +13,15 @@
         <field name="orientation">Landscape</field>
         <field name="margin_top">5</field>
         <field name="margin_bottom">5</field>
-        <field name="margin_left">10</field>
-        <field name="margin_right">10</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
         <field name="header_line" eval="False"/>
         <field name="header_spacing">0</field>
         <field name="dpi">90</field>
         <field name="disable_shrinking" eval="True"/>
     </record>
 
-    <!-- İçerik alanı ~115mm x 80mm (container padding'i ~8mm yer).
+    <!-- İçerik alanı ~125mm x 80mm (container padding'i ~8mm yer).
          Üstte kısa konum adı, altında metinsiz Code128 barkod.
          wkhtmltopdf flexbox desteklemediği için sabit yükseklikli
          bloklar kullanılır; toplam >~82mm olursa barkod sonraki
@@ -29,15 +29,15 @@
     <template id="report_location_label_135x100">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
-                <div style="width:115mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;"
-                     t-att-style="(o_last and 'page-break-after:auto;' or 'page-break-after:always;') + 'width:115mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;'">
-                    <div style="height:32mm;overflow:hidden;">
-                        <div style="font-size:26pt;font-weight:bold;line-height:1.1;padding-top:14mm;" t-field="o.name"/>
+                <div style="width:125mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;"
+                     t-att-style="(o_last and 'page-break-after:auto;' or 'page-break-after:always;') + 'width:125mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;'">
+                    <div style="height:36mm;overflow:hidden;">
+                        <div style="font-size:34pt;font-weight:bold;line-height:1.05;padding-top:12mm;" t-field="o.name"/>
                     </div>
-                    <div style="height:46mm;overflow:hidden;">
+                    <div style="height:44mm;overflow:hidden;">
                         <t t-if="o.barcode">
                             <span t-field="o.barcode" style="padding:0"
-                                t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1200, 'height': 360, 'humanreadable': 0, 'quiet': 1, 'img_style': 'width:115mm;height:42mm;'}"/>
+                                t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1200, 'height': 360, 'humanreadable': 0, 'quiet': 1, 'img_style': 'width:123mm;height:40mm;'}"/>
                         </t>
                         <t t-else="">
                             <em>Barkod tanımlı değil</em>
