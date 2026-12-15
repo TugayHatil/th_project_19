@@ -16,5 +16,6 @@ class ProductTemplate(models.Model):
             'context': {
                 'default_product_tmpl_id': self.id,
                 'default_product_id': self.product_variant_id.id,
+                'dialog_size': 'medium',
             },
         }

@@ -10,8 +10,8 @@
                         <field name="product_id" readonly="1"/>
                     </group>
                     <group string="Etiket Ölçüsü">
-                        <field name="label_100x135" nolabel="1"/>
-                        <field name="label_40x80" nolabel="1"/>
+                        <field name="label_100x135"/>
+                        <field name="label_40x80"/>
                     </group>
                     <div class="mt-4">
                         <label for="qty" class="fs-4 fw-bold"/>
