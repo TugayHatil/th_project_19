@@ -13,15 +13,15 @@
         <field name="orientation">Landscape</field>
         <field name="margin_top">5</field>
         <field name="margin_bottom">5</field>
-        <field name="margin_left">2</field>
-        <field name="margin_right">2</field>
+        <field name="margin_left">1</field>
+        <field name="margin_right">1</field>
         <field name="header_line" eval="False"/>
         <field name="header_spacing">0</field>
         <field name="dpi">90</field>
         <field name="disable_shrinking" eval="True"/>
     </record>
 
-    <!-- İçerik alanı ~131mm x 80mm (container padding'i ~8mm yer).
+    <!-- İçerik alanı ~133mm x 80mm (container padding'i ~8mm yer).
          Üstte büyük kısa konum adı, altında metinsiz Code128 barkod.
          wkhtmltopdf flexbox desteklemediği için sabit yükseklikli
          bloklar kullanılır; toplam >~82mm olursa barkod sonraki
@@ -29,15 +29,15 @@
     <template id="report_location_label_135x100">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
-                <div style="width:131mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;"
-                     t-att-style="(o_last and 'page-break-after:auto;' or 'page-break-after:always;') + 'width:131mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;'">
+                <div style="width:133mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;"
+                     t-att-style="(o_last and 'page-break-after:auto;' or 'page-break-after:always;') + 'width:133mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;'">
                     <div style="height:48mm;overflow:hidden;">
                         <div style="font-size:130pt;font-weight:bold;line-height:1;padding-top:5mm;" t-field="o.name"/>
                     </div>
                     <div style="height:32mm;overflow:hidden;">
                         <t t-if="o.barcode">
                             <span t-field="o.barcode" style="padding:0"
-                                t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1400, 'height': 320, 'humanreadable': 0, 'quiet': 0, 'img_style': 'width:130mm;height:30mm;'}"/>
+                                t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1400, 'height': 320, 'humanreadable': 0, 'quiet': 0, 'img_style': 'width:132mm;height:30mm;'}"/>
                         </t>
                         <t t-else="">
                             <em>Barkod tanımlı değil</em>
