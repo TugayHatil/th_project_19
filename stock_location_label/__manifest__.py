@@ -14,7 +14,7 @@
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Inventory',
-    'version': '19.0.1.11.0',
+    'version': '19.0.1.12.0',
 
     'depends': [
         'stock',
