@@ -4,24 +4,16 @@
         <field name="name">luna.product.label.wizard.form</field>
         <field name="model">luna.product.label.wizard</field>
         <field name="arch" type="xml">
-            <form string="Luna Etiket">
-                <sheet>
-                    <group>
-                        <field name="product_id" readonly="1"/>
-                    </group>
-                    <group string="Etiket Ölçüsü">
-                        <field name="label_100x135"/>
-                        <field name="label_40x80"/>
-                    </group>
-                    <div class="mt-4">
-                        <label for="qty" class="fs-4 fw-bold"/>
-                        <div class="d-flex align-items-baseline gap-3">
-                            <field name="qty" nolabel="1" class="fs-1 fw-bold"
-                                   style="font-size:32pt;"/>
-                            <field name="uom_id" nolabel="1" readonly="1" class="fs-3"/>
-                        </div>
-                    </div>
-                </sheet>
+            <form>
+                <group>
+                    <field name="label_100x135" string="100 x 135"/>
+                    <field name="label_40x80" string="40 x 80"/>
+                </group>
+                <div class="d-flex align-items-baseline gap-3 mt-2">
+                    <field name="qty" nolabel="1" class="fs-1 fw-bold"
+                           style="font-size:32pt;"/>
+                    <field name="uom_id" nolabel="1" readonly="1" class="fs-3"/>
+                </div>
                 <footer>
                     <button name="action_print" type="object" string="Yazdır"
                             class="btn-primary"/>

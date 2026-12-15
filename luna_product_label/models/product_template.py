@@ -9,7 +9,7 @@ class ProductTemplate(models.Model):
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window',
-            'name': 'Luna Etiket',
+            'name': '',
             'res_model': 'luna.product.label.wizard',
             'view_mode': 'form',
             'target': 'new',
