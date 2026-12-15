@@ -116,7 +116,7 @@
                                       t-field="o.product_id.name"/>
                             </div>
                             <div style="height:10mm;overflow:hidden;white-space:nowrap;">
-                                <span t-attf-style="font-size:{{ '20' if len(str(int(o.qty))) <= 4 else ('14' if len(str(int(o.qty))) <= 7 else '11') }}pt;font-weight:bold;line-height:1.1;"
+                                <span t-attf-style="font-size:{{ '20' if len(str(int(o.qty))) &lt;= 4 else ('14' if len(str(int(o.qty))) &lt;= 7 else '11') }}pt;font-weight:bold;line-height:1.1;"
                                       t-field="o.qty"
                                       t-options="{'widget': 'float', 'decimal_precision': 'Product Unit'}"/>
                                 <span style="font-size:10pt;line-height:1.1;"
