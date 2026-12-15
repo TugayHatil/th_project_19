@@ -47,14 +47,15 @@
                     <!-- Miktar + ölçü birimi (büyük) -->
                     <div style="height:25mm;overflow:hidden;">
                         <span style="font-size:48pt;font-weight:bold;line-height:1.1;"
-                              t-esc="formatLang(env, o.qty, digits=o.env['decimal.precision'].precision_get('Product Unit'))"/>
+                              t-field="o.qty"
+                              t-options="{'widget': 'float', 'decimal_precision': 'Product Unit'}"/>
                         <span style="font-size:24pt;font-weight:bold;line-height:1.1;"
                               t-field="o.product_id.uom_id.name"/>
                     </div>
                     <!-- Tarih -->
                     <div style="height:13mm;overflow:hidden;">
                         <div style="font-size:16pt;line-height:1.2;"
-                             t-esc="format_date(env, o.print_date)"/>
+                             t-field="o.print_date"/>
                     </div>
                 </div>
             </t>
