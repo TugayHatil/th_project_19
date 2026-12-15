@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 135mm x 100mm yatay etiket: sol/sağ 10mm, üst/alt 5mm boşluk.
+         Landscape orientation ölçüleri döndürür; dikey ölçüler (100x135)
+         girilir, sayfa 135x100 yatay çıkar. disable_shrinking: wkhtmltopdf'in
+         özel boyutu ölçeklemesini engeller. -->
+    <record id="paperformat_location_label_135x100" model="report.paperformat">
+        <field name="name">Konum Etiketi 135x100</field>
+        <field name="default" eval="False"/>
+        <field name="format">custom</field>
+        <field name="page_width">100</field>
+        <field name="page_height">135</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <!-- İçerik alanı: 115mm x 90mm. Üst yarı konum adı, alt yarı barkod.
+         wkhtmltopdf flexbox desteklemediği için sabit yükseklikli tablo kullanılır. -->
+    <template id="report_location_label_135x100">
+        <t t-call="web.basic_layout">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" t-att-style="o_first and '' or 'page-break-before:always;'">
+                        <table style="width:115mm;height:90mm;margin:0 auto;border-collapse:collapse;table-layout:fixed;">
+                            <tr>
+                                <td style="height:45mm;vertical-align:middle;text-align:center;overflow:hidden;">
+                                    <div style="font-size:24pt;font-weight:bold;line-height:1.2;" t-field="o.complete_name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="height:45mm;vertical-align:middle;text-align:center;">
+                                    <t t-if="o.barcode">
+                                        <span t-field="o.barcode" style="padding:0"
+                                            t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1200, 'height': 300, 'humanreadable': 1, 'quiet': 1, 'img_style': 'width:110mm;height:36mm;'}"/>
+                                    </t>
+                                    <t t-else="">
+                                        <em>Barkod tanımlı değil</em>
+                                    </t>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_location_label_135x100" model="ir.actions.report">
+        <field name="name">Konum Barkod Etiketi (135x100)</field>
+        <field name="model">stock.location</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">stock_location_label.report_location_label_135x100</field>
+        <field name="report_file">stock_location_label.report_location_label_135x100</field>
+        <field name="binding_model_id" ref="stock.model_stock_location"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Konum Etiketi - %s' % (object.complete_name or '')</field>
+        <field name="paperformat_id" ref="stock_location_label.paperformat_location_label_135x100"/>
+    </record>
+</odoo>
