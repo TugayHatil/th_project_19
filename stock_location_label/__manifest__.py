@@ -1,20 +1,20 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "Stock Location Label 135x100",
+    'name': "Stock Location Label 100x135",
 
-    'summary': "Konumlar için 135x100mm yatay barkod etiketi",
+    'summary': "Konumlar için 100x135mm dikey QR etiketi",
 
-    'description': """Stok konumları için 135mm x 100mm yatay barkod etiketi.
+    'description': """Stok konumları için 100mm x 135mm dikey QR etiketi.
 
-- Üst yarıda tam konum adı, alt yarıda okunabilir metinli Code128 barkod.
-- Sol/sağ 10mm, üst/alt 5mm kenar boşluğu.
+- Üstte büyük konum adı (kısa ad), altında büyük QR kod
+  (konumun barkodunu kodlar, mobil taramaya uygun).
 - Konum listesi/form görünümünde Yazdır menüsüne eklenir.""",
 
     'author': "Projet Solutions",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Inventory',
-    'version': '19.0.1.15.0',
+    'version': '19.0.1.15.1',
 
     'depends': [
         'stock',

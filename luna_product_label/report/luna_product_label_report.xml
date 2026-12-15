@@ -23,8 +23,7 @@
     <template id="report_luna_product_label_100x135">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
-                <div style="width:100%;height:112mm;overflow:hidden;text-align:center;"
-                     t-att-style="(o_last and 'page-break-after:auto;' or 'page-break-after:always;') + 'width:100%;height:112mm;overflow:hidden;text-align:center;'">
+                <div t-att-style="(o_last and 'page-break-after:auto;' or 'page-break-after:always;') + 'width:100%;height:112mm;overflow:hidden;text-align:center;'">
                     <!-- Ürün kodu -->
                     <div style="height:15mm;overflow:hidden;">
                         <div style="font-size:30pt;font-weight:bold;line-height:1.1;padding-top:2mm;"
@@ -72,7 +71,7 @@
         <field name="paperformat_id" ref="luna_product_label.paperformat_luna_product_label_100x135"/>
     </record>
 
-    <!-- ==================== 40 x 80 mm YATAY ETİKET (şimdilik boş) ==================== -->
+    <!-- ==================== 40 x 80 mm YATAY ETİKET ==================== -->
     <!-- Landscape orientation ölçüleri döndürür; dikey ölçüler (40x80)
          girilir, sayfa 80x40 yatay çıkar. -->
     <record id="paperformat_luna_product_label_40x80" model="report.paperformat">
@@ -97,8 +96,7 @@
     <template id="report_luna_product_label_40x80">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
-                <table style="width:100%;height:31mm;table-layout:fixed;border-collapse:collapse;"
-                       t-att-style="(o_last and 'page-break-after:auto;' or 'page-break-after:always;') + 'width:100%;height:31mm;table-layout:fixed;border-collapse:collapse;'">
+                <table t-att-style="(o_last and 'page-break-after:auto;' or 'page-break-after:always;') + 'width:100%;height:31mm;table-layout:fixed;border-collapse:collapse;'">
                     <tr>
                         <td style="width:32mm;vertical-align:middle;text-align:center;">
                             <t t-if="o.product_id.barcode">

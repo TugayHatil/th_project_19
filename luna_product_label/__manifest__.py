@@ -10,12 +10,13 @@
   ölçü birimi yanında gösterilir.
 - Yazdır aksiyonu doğrudan rapor aksiyonu döndürür; yazıcı yapılandırılmışsa
   yazıcı seçim penceresi açılır, yoksa PDF indirilir.
-- 100x135 etiketi: ürün kodu, ürün adı, büyük çizgi barkod, miktar,
-  ölçü birimi ve günün tarihini içerir.""",
+- 100x135 etiketi: ürün kodu, ürün adı, büyük QR kod (ürün barkodunu
+  kodlar), miktar, ölçü birimi ve günün tarihini içerir.
+- 40x80 yatay etiket: solda QR, sağda kod/ad/miktar+UoM/tarih.""",
     'author': "Projet Solutions",
     'website': "https://projet.solutions",
     'category': 'Inventory/Inventory',
-    'version': '19.0.1.10.1',
+    'version': '19.0.1.10.2',
     'depends': [
         'stock',
     ],
