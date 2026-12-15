@@ -29,15 +29,15 @@
     <template id="report_location_label_135x100">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
-                <div style="width:130mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;"
-                     t-att-style="(o_last and 'page-break-after:auto;' or 'page-break-after:always;') + 'width:130mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;'">
+                <div style="width:100%;height:80mm;overflow:hidden;text-align:center;"
+                     t-att-style="(o_last and 'page-break-after:auto;' or 'page-break-after:always;') + 'width:100%;height:80mm;overflow:hidden;text-align:center;'">
                     <div style="height:44mm;overflow:hidden;">
                         <div style="font-size:130pt;font-weight:bold;line-height:1;padding-top:6mm;" t-field="o.name"/>
                     </div>
                     <div style="height:36mm;overflow:hidden;">
                         <t t-if="o.barcode">
                             <span t-field="o.barcode" style="padding:0"
-                                t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1400, 'height': 340, 'humanreadable': 0, 'quiet': 0, 'img_style': 'width:129mm;height:33mm;display:block;margin:0 auto;'}"/>
+                                t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1400, 'height': 340, 'humanreadable': 0, 'quiet': 0, 'img_style': 'width:100%;height:33mm;display:block;'}"/>
                         </t>
                         <t t-else="">
                             <em>Barkod tanımlı değil</em>
