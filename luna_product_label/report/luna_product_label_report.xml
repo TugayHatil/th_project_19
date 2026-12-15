@@ -35,10 +35,10 @@
                         <div style="font-size:16pt;line-height:1.2;" t-field="o.product_id.name"/>
                     </div>
                     <!-- Çizgi barkod (büyük) -->
-                    <div style="height:40mm;overflow:hidden;">
+                    <div style="height:38mm;overflow:hidden;">
                         <t t-if="o.product_id.barcode">
                             <span t-field="o.product_id.barcode" style="padding:0"
-                                t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1400, 'height': 400, 'humanreadable': 0, 'quiet': 0, 'img_style': 'width:100%;height:38mm;display:block;'}"/>
+                                t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1400, 'height': 400, 'humanreadable': 0, 'quiet': 0, 'img_style': 'width:100%;height:36mm;display:block;'}"/>
                         </t>
                         <t t-else="">
                             <em>Barkod tanımlı değil</em>
@@ -52,11 +52,21 @@
                         <span style="font-size:18pt;line-height:1.1;"
                               t-field="o.product_id.uom_id.name"/>
                     </div>
-                    <!-- Tarih -->
-                    <div style="height:13mm;overflow:hidden;">
-                        <div style="font-size:16pt;line-height:1.2;"
-                             t-field="o.print_date"/>
-                    </div>
+                    <!-- Tarih + QR kod -->
+                    <table style="width:100%;height:15mm;table-layout:fixed;border-collapse:collapse;">
+                        <tr>
+                            <td style="width:50%;vertical-align:middle;text-align:center;">
+                                <div style="font-size:14pt;line-height:1.2;"
+                                     t-field="o.print_date"/>
+                            </td>
+                            <td style="width:50%;vertical-align:middle;text-align:center;">
+                                <t t-if="o.product_id.barcode">
+                                    <span t-field="o.product_id.barcode" style="padding:0"
+                                        t-options="{'widget': 'barcode', 'symbology': 'QR', 'width': 120, 'height': 120, 'quiet': 1, 'img_style': 'width:12mm;height:12mm;'}"/>
+                                </t>
+                            </td>
+                        </tr>
+                    </table>
                 </div>
             </t>
         </t>
