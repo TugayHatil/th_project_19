@@ -28,13 +28,14 @@ için transfer ve batch operasyonlarına kalite katmanı ekler:
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Quality',
-    'version': '19.0.1.25.0',
+    'version': '19.0.1.26.0',
 
     'depends': [
         'mail',
         'quality',
         'quality_control',
         'stock',
+        'stock_barcode',
         'stock_picking_batch',
     ],
 
@@ -51,6 +52,8 @@ için transfer ve batch operasyonlarına kalite katmanı ekler:
         'web.assets_backend': [
             'quality_status_badge'
             '/static/src/services/qsb_notification_service.js',
+            'quality_status_badge'
+            '/static/src/barcode/qsb_barcode_demand.js',
             'quality_status_badge'
             '/static/src/scss/qsb_notification.scss',
         ],
