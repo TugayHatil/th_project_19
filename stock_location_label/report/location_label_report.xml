@@ -31,13 +31,13 @@
             <t t-foreach="docs" t-as="o">
                 <div style="width:131mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;"
                      t-att-style="(o_last and 'page-break-after:auto;' or 'page-break-after:always;') + 'width:131mm;height:80mm;overflow:hidden;text-align:center;margin:0 auto;'">
-                    <div style="height:42mm;overflow:hidden;">
-                        <div style="font-size:60pt;font-weight:bold;line-height:1;padding-top:12mm;" t-field="o.name"/>
+                    <div style="height:52mm;overflow:hidden;">
+                        <div style="font-size:120pt;font-weight:bold;line-height:1;padding-top:8mm;" t-field="o.name"/>
                     </div>
-                    <div style="height:38mm;overflow:hidden;">
+                    <div style="height:28mm;overflow:hidden;">
                         <t t-if="o.barcode">
                             <span t-field="o.barcode" style="padding:0"
-                                t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1200, 'height': 360, 'humanreadable': 0, 'quiet': 1, 'img_style': 'width:128mm;height:36mm;'}"/>
+                                t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 1400, 'height': 300, 'humanreadable': 0, 'quiet': 0, 'img_style': 'width:130mm;height:26mm;'}"/>
                         </t>
                         <t t-else="">
                             <em>Barkod tanımlı değil</em>
