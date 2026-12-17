@@ -23,6 +23,8 @@ class MrpBomComparisonLine(models.Model):
         string="Fark", digits="Product Unit")
     uom_id = fields.Many2one(
         related="product_id.uom_id", string="Birim")
+    component_type = fields.Selection(
+        [("raw", "H"), ("semi", "Y")], string="Tür")
     action = fields.Selection(
         [("add", "Eklenmeli"), ("remove", "Çıkarılacak")],
         string="Aksiyon")

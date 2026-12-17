@@ -151,9 +151,15 @@ class MrpBomComparison(models.Model):
                     "Karşılaştırma için iki reçete de seçilmelidir."))
             qty_1 = rec._collect_components(rec.bom_id_1, rec.qty_1)
             qty_2 = rec._collect_components(rec.bom_id_2, rec.qty_2)
+            products = qty_1.keys() | qty_2.keys()
+            product_boms = self.env["mrp.bom"]._bom_find(
+                self.env["product.product"].browse(
+                    p.id for p in products),
+                company_id=rec.company_id.id,
+                bom_type="normal") if products else {}
             commands = [Command.clear()]
             for product in sorted(
-                    qty_1.keys() | qty_2.keys(),
+                    products,
                     key=lambda p: (p.default_code or "", p.name or "")):
                 q1 = qty_1.get(product, 0.0)
                 q2 = qty_2.get(product, 0.0)
@@ -167,6 +173,8 @@ class MrpBomComparison(models.Model):
                     "qty_1": q1,
                     "qty_2": q2,
                     "diff_qty": diff,
+                    "component_type":
+                        "semi" if product_boms.get(product) else "raw",
                     "action": "add" if diff > 0 else "remove",
                 }))
             rec.line_ids = commands
@@ -209,26 +217,31 @@ class MrpBomComparison(models.Model):
         sheet.write(3, 1, _("Evet") if self.multi_level else _("Hayır"))
 
         for col, title in enumerate([
-            _("Bileşen Kodu"), _("Bileşen Adı"), _("1. Reçete"),
-            _("Birim"), _("2. Reçete"), _("Fark"), _("Aksiyon"),
+            _("Bileşen Kodu"), _("Bileşen Adı"), _("Tür"),
+            _("1. Reçete"), _("Birim"), _("2. Reçete"), _("Fark"),
+            _("Aksiyon"),
         ]):
             sheet.write(5, col, title, header_fmt)
         sheet.set_column(0, 0, 16)
         sheet.set_column(1, 1, 45)
-        sheet.set_column(2, 2, 12)
-        sheet.set_column(3, 3, 10)
-        sheet.set_column(4, 5, 12)
-        sheet.set_column(6, 6, 14)
+        sheet.set_column(2, 2, 6)
+        sheet.set_column(3, 3, 12)
+        sheet.set_column(4, 4, 10)
+        sheet.set_column(5, 6, 12)
+        sheet.set_column(7, 7, 14)
 
         for index, line in enumerate(self.line_ids, start=6):
             row_fmt = add_fmt if line.action == "add" else remove_fmt
             sheet.write(index, 0, line.product_code or "")
             sheet.write(index, 1, line.product_name or "")
-            sheet.write_number(index, 2, line.qty_1, qty_fmt)
-            sheet.write(index, 3, line.uom_id.display_name)
-            sheet.write_number(index, 4, line.qty_2, qty_fmt)
-            sheet.write_number(index, 5, line.diff_qty, row_fmt)
-            sheet.write(index, 6, dict(
+            sheet.write(index, 2, dict(
+                line._fields["component_type"].selection
+            )[line.component_type] if line.component_type else "")
+            sheet.write_number(index, 3, line.qty_1, qty_fmt)
+            sheet.write(index, 4, line.uom_id.display_name)
+            sheet.write_number(index, 5, line.qty_2, qty_fmt)
+            sheet.write_number(index, 6, line.diff_qty, row_fmt)
+            sheet.write(index, 7, dict(
                 line._fields["action"].selection)[line.action])
 
         workbook.close()

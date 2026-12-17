@@ -24,7 +24,7 @@ hammaddeler üzerinden toplam miktarlarla yapılır.""",
     'website': "https://projet.solutions",
 
     'category': 'Manufacturing/Manufacturing',
-    'version': '19.0.1.6.1',
+    'version': '19.0.1.7.0',
 
     'depends': [
         'mrp',

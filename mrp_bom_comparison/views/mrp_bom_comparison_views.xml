@@ -57,6 +57,8 @@
                                    column_invisible="True"/>
                             <field name="product_code" string="Bileşen Kodu"/>
                             <field name="product_name" string="Bileşen Adı"/>
+                            <field name="component_type" string="Tür"
+                                   width="40px"/>
                             <field name="qty_1" string="1. Reçete"/>
                             <field name="uom_id" string="Birim"
                                    options="{'no_open': True}"

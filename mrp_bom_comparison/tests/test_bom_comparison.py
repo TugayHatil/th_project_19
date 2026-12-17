@@ -93,6 +93,9 @@ class TestBomComparison(TransactionCase):
         # tek kademeli: yarı mamul satır olarak kalır (1 -> 2)
         self.assertEqual(lines[self.sub].action, "remove")
         self.assertAlmostEqual(lines[self.sub].diff_qty, -1.0)
+        # tür: kendi reçetesi olan yarı mamul -> Y, hammadde -> H
+        self.assertEqual(lines[self.sub].component_type, "semi")
+        self.assertEqual(lines[self.comp_more].component_type, "raw")
         self.assertNotIn(self.comp_raw, lines)
         self.assertEqual(rec.state, "done")
 
@@ -103,6 +106,7 @@ class TestBomComparison(TransactionCase):
         self.assertNotIn(self.sub, lines)
         self.assertEqual(lines[self.comp_raw].action, "remove")
         self.assertAlmostEqual(lines[self.comp_raw].diff_qty, -4.0)
+        self.assertEqual(lines[self.comp_raw].component_type, "raw")
 
     def test_quantities_scale(self):
         rec = self._compare(qty_2=2.0)
