@@ -23,8 +23,9 @@
                             <field name="product_id_1"
                                    invisible="not product_id_1"
                                    options="{'no_open': True}"/>
+                            <label for="product_qty_1"/>
                             <div class="o_row">
-                                <field name="product_qty_1"/>
+                                <field name="product_qty_1" nolabel="1"/>
                                 <field name="product_uom_id_1" nolabel="1"
                                        options="{'no_open': True}"/>
                             </div>
@@ -37,8 +38,9 @@
                             <field name="product_id_2"
                                    invisible="not product_id_2"
                                    options="{'no_open': True}"/>
+                            <label for="product_qty_2"/>
                             <div class="o_row">
-                                <field name="product_qty_2"/>
+                                <field name="product_qty_2" nolabel="1"/>
                                 <field name="product_uom_id_2" nolabel="1"
                                        options="{'no_open': True}"/>
                             </div>
