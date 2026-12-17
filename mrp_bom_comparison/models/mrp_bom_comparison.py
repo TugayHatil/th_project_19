@@ -229,7 +229,7 @@ class MrpBomComparison(models.Model):
             sheet.write_number(index, 4, line.qty_2, qty_fmt)
             sheet.write_number(index, 5, line.diff_qty, row_fmt)
             sheet.write(index, 6, dict(
-                self._fields["action"].selection)[line.action])
+                line._fields["action"].selection)[line.action])
 
         workbook.close()
         output.seek(0)
