@@ -47,20 +47,6 @@ class MrpBom(models.Model):
         _walk(self, 1.0, 0)
         return rows
 
-    def _export_sheet_name(self, bom, used_names):
-        product = bom.product_id or bom.product_tmpl_id.product_variant_id
-        base = (product.display_name or _('BoM %s') % bom.id)
-        for char in '[]:*?/\\':
-            base = base.replace(char, ' ')
-        base = base.strip() or ('BoM %s' % bom.id)
-        name, counter = base[:31], 2
-        while name in used_names:
-            suffix = ' (%s)' % counter
-            name = base[:31 - len(suffix)] + suffix
-            counter += 1
-        used_names.add(name)
-        return name
-
     def action_export_structure_excel(self):
         rows_per_bom = [(bom, bom._structure_rows()) for bom in self]
         if not any(rows for _, rows in rows_per_bom):
@@ -72,38 +58,32 @@ class MrpBom(models.Model):
             'bold': True, 'bg_color': '#E7E6E6', 'border': 1,
         })
         qty_fmt = workbook.add_format({'num_format': '#,##0.00'})
-        used_names = set()
 
+        sheet = workbook.add_worksheet(_('Bileşenler')[:31])
+        for col, title in enumerate([
+            _('Ana Ürün Kodu'), _('Ana Ürün Adı'),
+            _('Üst Ürün Kodu'), _('Üst Ürün Adı'),
+            _('Bileşen Kodu'), _('Bileşen Adı'), _('Tür'),
+            _('Kullanım Miktarı'), _('Ölçü Birimi'),
+        ]):
+            sheet.write(0, col, title, header_fmt)
+        sheet.set_column(0, 0, 16)
+        sheet.set_column(1, 1, 30)
+        sheet.set_column(2, 2, 16)
+        sheet.set_column(3, 3, 30)
+        sheet.set_column(4, 4, 16)
+        sheet.set_column(5, 5, 40)
+        sheet.set_column(6, 6, 6)
+        sheet.set_column(7, 7, 16)
+        sheet.set_column(8, 8, 14)
+
+        index = 1
         for bom, rows in rows_per_bom:
             if not rows:
                 continue
-            if len(self) == 1:
-                sheet_name = _('Bileşenler')
-            else:
-                sheet_name = self._export_sheet_name(bom, used_names)
-            sheet = workbook.add_worksheet(sheet_name[:31])
-
             root = (bom.product_id
                     or bom.product_tmpl_id.product_variant_id)
-            for col, title in enumerate([
-                _('Ana Ürün Kodu'), _('Ana Ürün Adı'),
-                _('Üst Ürün Kodu'), _('Üst Ürün Adı'),
-                _('Bileşen Kodu'), _('Bileşen Adı'), _('Tür'),
-                _('Kullanım Miktarı'), _('Ölçü Birimi'),
-            ]):
-                sheet.write(0, col, title, header_fmt)
-            sheet.set_column(0, 0, 16)
-            sheet.set_column(1, 1, 30)
-            sheet.set_column(2, 2, 16)
-            sheet.set_column(3, 3, 30)
-            sheet.set_column(4, 4, 16)
-            sheet.set_column(5, 5, 40)
-            sheet.set_column(6, 6, 6)
-            sheet.set_column(7, 7, 16)
-            sheet.set_column(8, 8, 14)
-
-            for index, (level, line, usage, is_semi, parent) \
-                    in enumerate(rows, start=1):
+            for level, line, usage, is_semi, parent in rows:
                 product = line.product_id
                 sheet.write(index, 0, root.default_code or '')
                 sheet.write(index, 1, root.name or '')
@@ -114,6 +94,7 @@ class MrpBom(models.Model):
                 sheet.write(index, 6, 'Y' if is_semi else 'H')
                 sheet.write_number(index, 7, usage, qty_fmt)
                 sheet.write(index, 8, line.product_uom_id.display_name)
+                index += 1
 
         workbook.close()
         output.seek(0)
