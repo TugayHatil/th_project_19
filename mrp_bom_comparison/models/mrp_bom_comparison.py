@@ -35,6 +35,8 @@ class MrpBomComparison(models.Model):
         related="bom_id_1.product_qty", string="Reçete Miktarı")
     product_uom_id_1 = fields.Many2one(
         related="bom_id_1.product_uom_id", string="Birim")
+    qty_display_1 = fields.Char(
+        compute="_compute_qty_display", string="Reçete Miktarı")
     product_tmpl_id_2 = fields.Many2one(
         related="bom_id_2.product_tmpl_id", string="Ürün")
     product_id_2 = fields.Many2one(
@@ -43,6 +45,8 @@ class MrpBomComparison(models.Model):
         related="bom_id_2.product_qty", string="Reçete Miktarı")
     product_uom_id_2 = fields.Many2one(
         related="bom_id_2.product_uom_id", string="Birim")
+    qty_display_2 = fields.Char(
+        compute="_compute_qty_display", string="Reçete Miktarı")
 
     qty_1 = fields.Float(
         string="Karşılaştırma Miktarı", default=1.0,
@@ -61,6 +65,17 @@ class MrpBomComparison(models.Model):
     def _compute_line_count(self):
         for rec in self:
             rec.line_count = len(rec.line_ids)
+
+    @api.depends(
+        "product_qty_1", "product_uom_id_1",
+        "product_qty_2", "product_uom_id_2")
+    def _compute_qty_display(self):
+        for rec in self:
+            for side in ("1", "2"):
+                qty = rec[f"product_qty_{side}"]
+                uom = rec[f"product_uom_id_{side}"]
+                rec[f"qty_display_{side}"] = (
+                    f"{qty:g} {uom.name or ''}".strip())
 
     @api.model_create_multi
     def create(self, vals_list):
