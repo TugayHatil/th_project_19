@@ -50,8 +50,10 @@
                             <list create="0" delete="0" edit="0"
                                   decoration-success="action == 'add'"
                                   decoration-danger="action == 'remove'">
-                                <field name="product_id" string="Bileşen"
-                                       options="{'no_open': True}"/>
+                                <field name="product_id"
+                                       column_invisible="True"/>
+                                <field name="product_code" string="Bileşen Kodu"/>
+                                <field name="product_name" string="Bileşen Adı"/>
                                 <field name="qty_1" string="1. Reçete"/>
                                 <field name="uom_id" string="Birim"
                                        options="{'no_open': True}"
