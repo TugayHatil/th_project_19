@@ -11,9 +11,9 @@ bileşenler listelenir:
 
 - Bir bileşen iki reçetede de aynı miktarla yer alıyorsa listede
   gösterilmez.
-- 2. (hedef) reçetede olup 1. (mevcut) reçetede olmayan ya da daha
-  yüksek miktarlı bileşenler "Eklenmeli" olarak işaretlenir.
 - 1. reçetede olup 2. reçetede olmayan ya da daha yüksek miktarlı
+  bileşenler "Eklenmeli" olarak işaretlenir.
+- 2. reçetede olup 1. reçetede olmayan ya da daha yüksek miktarlı
   bileşenler "Çıkarılacak" olarak işaretlenir.
 
 "Çok Kademeli" seçeneği işaretlendiğinde yarı mamul bileşenlerin
@@ -24,7 +24,7 @@ hammaddeler üzerinden toplam miktarlarla yapılır.""",
     'website': "https://projet.solutions",
 
     'category': 'Manufacturing/Manufacturing',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
 
     'depends': [
         'mrp',

@@ -138,7 +138,7 @@ class MrpBomComparison(models.Model):
                     key=lambda p: (p.default_code or "", p.name or "")):
                 q1 = qty_1.get(product, 0.0)
                 q2 = qty_2.get(product, 0.0)
-                diff = q2 - q1
+                diff = q1 - q2
                 if float_is_zero(
                         diff,
                         precision_rounding=product.uom_id.rounding):

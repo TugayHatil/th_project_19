@@ -73,10 +73,9 @@
                             </list>
                         </field>
                         <div class="text-muted mt-2" colspan="2">
-                            Eklenmeli: 2. reçeteyi üretebilmek için 1. reçeteye
-                            göre eklenmesi gereken bileşenler.
-                            Çıkarılacak: 1. reçetede olup 2. reçetede
-                            gerekmeyen bileşenler.
+                            Eklenmeli: 1. reçeteye göre 2. reçetede eksik olan
+                            bileşenler. Çıkarılacak: 1. reçeteye göre
+                            2. reçetede fazla olan bileşenler.
                         </div>
                     </group>
                 </sheet>

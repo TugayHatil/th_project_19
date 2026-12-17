@@ -81,35 +81,35 @@ class TestBomComparison(TransactionCase):
         rec = self._compare()
         lines = self._diff(rec)
         self.assertNotIn(self.comp_same, lines)
-        # 10 -> 6: hedef (2.) daha az -> 4 çıkarılacak
-        self.assertEqual(lines[self.comp_more].action, "remove")
-        self.assertAlmostEqual(lines[self.comp_more].diff_qty, -4.0)
-        # sadece 1.'de var -> çıkarılacak
-        self.assertEqual(lines[self.comp_only_1].action, "remove")
-        self.assertAlmostEqual(lines[self.comp_only_1].diff_qty, -5.0)
-        # sadece 2.'de var -> eklenmeli
-        self.assertEqual(lines[self.comp_only_2].action, "add")
-        self.assertAlmostEqual(lines[self.comp_only_2].diff_qty, 7.0)
+        # 10 -> 6: 1. reçetede fazla -> 4 eklenmeli
+        self.assertEqual(lines[self.comp_more].action, "add")
+        self.assertAlmostEqual(lines[self.comp_more].diff_qty, 4.0)
+        # sadece 1.'de var -> eklenmeli
+        self.assertEqual(lines[self.comp_only_1].action, "add")
+        self.assertAlmostEqual(lines[self.comp_only_1].diff_qty, 5.0)
+        # sadece 2.'de var -> çıkarılacak
+        self.assertEqual(lines[self.comp_only_2].action, "remove")
+        self.assertAlmostEqual(lines[self.comp_only_2].diff_qty, -7.0)
         # tek kademeli: yarı mamul satır olarak kalır (1 -> 2)
-        self.assertEqual(lines[self.sub].action, "add")
-        self.assertAlmostEqual(lines[self.sub].diff_qty, 1.0)
+        self.assertEqual(lines[self.sub].action, "remove")
+        self.assertAlmostEqual(lines[self.sub].diff_qty, -1.0)
         self.assertNotIn(self.comp_raw, lines)
         self.assertEqual(rec.state, "done")
 
     def test_multi_level_differences(self):
         rec = self._compare(multi_level=True)
         lines = self._diff(rec)
-        # sub patlatılır: 1x4=4 (1.) vs 2x4=8 (2.) -> +4 eklenmeli
+        # sub patlatılır: 1x4=4 (1.) vs 2x4=8 (2.) -> -4 çıkarılacak
         self.assertNotIn(self.sub, lines)
-        self.assertEqual(lines[self.comp_raw].action, "add")
-        self.assertAlmostEqual(lines[self.comp_raw].diff_qty, 4.0)
+        self.assertEqual(lines[self.comp_raw].action, "remove")
+        self.assertAlmostEqual(lines[self.comp_raw].diff_qty, -4.0)
 
     def test_quantities_scale(self):
         rec = self._compare(qty_2=2.0)
         lines = self._diff(rec)
-        # comp_same: 2 vs 4 -> 2 eklenmeli (miktar ölçeklenir)
-        self.assertEqual(lines[self.comp_same].action, "add")
-        self.assertAlmostEqual(lines[self.comp_same].diff_qty, 2.0)
+        # comp_same: 2 vs 4 -> 2 çıkarılacak (miktar ölçeklenir)
+        self.assertEqual(lines[self.comp_same].action, "remove")
+        self.assertAlmostEqual(lines[self.comp_same].diff_qty, -2.0)
 
     def test_identical_boms_no_lines(self):
         rec = self.Comparison.create({
