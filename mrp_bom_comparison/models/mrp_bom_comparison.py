@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
+import base64
+import io
 from collections import defaultdict
+
+import xlsxwriter
 
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
@@ -168,3 +172,81 @@ class MrpBomComparison(models.Model):
             rec.line_ids = commands
             rec.state = "done"
         return True
+
+    # ------------------------------------------------------------------
+    # Excel export
+    # ------------------------------------------------------------------
+    def action_export_excel(self):
+        self.ensure_one()
+        if not self.line_ids:
+            raise UserError(_(
+                "Dışa aktarılacak fark satırı yok. "
+                "Önce Karşılaştır butonu ile karşılaştırma yapın."))
+
+        output = io.BytesIO()
+        workbook = xlsxwriter.Workbook(output, {"in_memory": True})
+        bold = workbook.add_format({"bold": True})
+        header_fmt = workbook.add_format({
+            "bold": True, "bg_color": "#E7E6E6", "border": 1})
+        qty_fmt = workbook.add_format({"num_format": "#,##0.00"})
+        add_fmt = workbook.add_format({
+            "bg_color": "#D4EDDA", "num_format": "#,##0.00"})
+        remove_fmt = workbook.add_format({
+            "bg_color": "#F8D7DA", "num_format": "#,##0.00"})
+
+        sheet = workbook.add_worksheet(_("Farklar")[:31])
+        sheet.write(0, 0, _("Karşılaştırma"), bold)
+        sheet.write(0, 1, self.display_name)
+        sheet.write(1, 0, _("1. Reçete (Mevcut)"), bold)
+        sheet.write(1, 1, self.bom_id_1.display_name)
+        sheet.write(1, 2, _("Miktar:"))
+        sheet.write_number(1, 3, self.qty_1, qty_fmt)
+        sheet.write(2, 0, _("2. Reçete (Hedef)"), bold)
+        sheet.write(2, 1, self.bom_id_2.display_name)
+        sheet.write(2, 2, _("Miktar:"))
+        sheet.write_number(2, 3, self.qty_2, qty_fmt)
+        sheet.write(3, 0, _("Çok Kademeli"), bold)
+        sheet.write(3, 1, _("Evet") if self.multi_level else _("Hayır"))
+
+        for col, title in enumerate([
+            _("Bileşen Kodu"), _("Bileşen Adı"), _("1. Reçete"),
+            _("Birim"), _("2. Reçete"), _("Fark"), _("Aksiyon"),
+        ]):
+            sheet.write(5, col, title, header_fmt)
+        sheet.set_column(0, 0, 16)
+        sheet.set_column(1, 1, 45)
+        sheet.set_column(2, 2, 12)
+        sheet.set_column(3, 3, 10)
+        sheet.set_column(4, 5, 12)
+        sheet.set_column(6, 6, 14)
+
+        for index, line in enumerate(self.line_ids, start=6):
+            row_fmt = add_fmt if line.action == "add" else remove_fmt
+            sheet.write(index, 0, line.product_code or "")
+            sheet.write(index, 1, line.product_name or "")
+            sheet.write_number(index, 2, line.qty_1, qty_fmt)
+            sheet.write(index, 3, line.uom_id.display_name)
+            sheet.write_number(index, 4, line.qty_2, qty_fmt)
+            sheet.write_number(index, 5, line.diff_qty, row_fmt)
+            sheet.write(index, 6, dict(
+                self._fields["action"].selection)[line.action])
+
+        workbook.close()
+        output.seek(0)
+
+        filename = "recete_karsilastirma_%s.xlsx" % (
+            self.name.replace("/", "_"))
+        attachment = self.env["ir.attachment"].sudo().create({
+            "name": filename,
+            "type": "binary",
+            "datas": base64.b64encode(output.read()),
+            "res_model": self._name,
+            "res_id": self.id,
+            "mimetype": "application/vnd.openxmlformats-"
+                        "officedocument.spreadsheetml.sheet",
+        })
+        return {
+            "type": "ir.actions.act_url",
+            "url": "/web/content/%s?download=true" % attachment.id,
+            "target": "self",
+        }

@@ -9,6 +9,9 @@
                 <header>
                     <button name="action_compare" type="object"
                             string="Karşılaştır" class="btn-primary"/>
+                    <button name="action_export_excel" type="object"
+                            string="Excel'e Aktar" class="btn-secondary"
+                            invisible="state != 'done'"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
