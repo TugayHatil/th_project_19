@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_mrp_bom_comparison" model="ir.sequence">
+        <field name="name">BoM Comparison</field>
+        <field name="code">mrp.bom.comparison</field>
+        <field name="prefix">RK/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

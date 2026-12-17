@@ -1,0 +1,24 @@
+# -*- coding: utf-8 -*-
+from odoo import fields, models
+
+
+class MrpBomComparisonLine(models.Model):
+    _name = "mrp.bom.comparison.line"
+    _description = "BoM Comparison Line"
+    _order = "id"
+
+    comparison_id = fields.Many2one(
+        "mrp.bom.comparison", required=True, ondelete="cascade")
+    product_id = fields.Many2one(
+        "product.product", string="Bileşen", required=True)
+    qty_1 = fields.Float(
+        string="1. Reçete Miktarı", digits="Product Unit")
+    qty_2 = fields.Float(
+        string="2. Reçete Miktarı", digits="Product Unit")
+    diff_qty = fields.Float(
+        string="Fark", digits="Product Unit")
+    uom_id = fields.Many2one(
+        related="product_id.uom_id", string="Birim")
+    action = fields.Selection(
+        [("add", "Eklenmeli"), ("remove", "Çıkarılacak")],
+        string="Aksiyon")
