@@ -160,10 +160,8 @@ class MrpBomComparison(models.Model):
                     p.id for p in products),
                 company_id=rec.company_id.id,
                 bom_type="normal") if products else {}
-            commands = [Command.clear()]
-            for product in sorted(
-                    products,
-                    key=lambda p: (p.default_code or "", p.name or "")):
+            rows = []
+            for product in products:
                 q1 = qty_1.get(product, 0.0)
                 q2 = qty_2.get(product, 0.0)
                 diff = q1 - q2
@@ -171,6 +169,12 @@ class MrpBomComparison(models.Model):
                         diff,
                         precision_rounding=product.uom_id.rounding):
                     continue
+                rows.append((product, q1, q2, diff))
+            # Çıkarılacak satırlar önce, Eklenmeli satırlar sonra
+            rows.sort(key=lambda r: (
+                r[3] > 0, r[0].default_code or "", r[0].name or ""))
+            commands = [Command.clear()]
+            for product, q1, q2, diff in rows:
                 commands.append(Command.create({
                     "product_id": product.id,
                     "qty_1": q1,
