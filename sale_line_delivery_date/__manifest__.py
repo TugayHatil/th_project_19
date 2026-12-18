@@ -7,11 +7,13 @@
     'description': """Satış sipariş satırlarına düzenlenebilir Teslim Tarihi alanı ekler.
 
 Standartta satırda Teslim Süresi (Lead Time) gün cinsinden girilir.
-Bu modül sayesinde tarih seçilebilir; seçilen tarih ile sipariş
-tarihi arasındaki gün farkı teslim süresine otomatik yazılır.
+Bu modül sayesinde hem satır listesinde hem satır formunda tarih
+seçilebilir; seçilen tarih ile sipariş tarihi arasındaki gün farkı
+teslim süresine anında (onchange) yazılır.
 
-Ters yön de çalışır: teslim süresi (gün) değiştirildiğinde
-Teslim Tarihi, sipariş tarihi + gün olarak güncellenir.
+Ters yön de çalışır: teslim süresi (gün) veya sipariş tarihi
+değiştiğinde Teslim Tarihi, sipariş tarihi + gün olarak güncellenir.
+Gün farkı kullanıcı saat dilimine göre hesaplanır.
 
 Teslim tarihi, sipariş tarihinden önce seçilemez.""",
 
@@ -19,7 +21,7 @@ Teslim tarihi, sipariş tarihinden önce seçilemez.""",
     'website': "https://projet.solutions",
 
     'category': 'Sales/Sales',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.3.0',
 
     'depends': [
         'sale_stock',

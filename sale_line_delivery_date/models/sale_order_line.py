@@ -43,17 +43,11 @@ class SaleOrderLine(models.Model):
 
     @api.onchange('delivery_date')
     def _onchange_delivery_date(self):
-        for line in self:
-            if line.delivery_date:
-                line.customer_lead = (
-                    line.delivery_date - line._delivery_base_date()).days
+        self._inverse_delivery_date()
 
-    @api.onchange('customer_lead')
+    @api.onchange('customer_lead', 'order_id.date_order')
     def _onchange_customer_lead(self):
-        for line in self:
-            if line.order_id.date_order:
-                line.delivery_date = line._delivery_base_date() + timedelta(
-                    days=int(line.customer_lead))
+        self._compute_delivery_date()
 
     @api.constrains('delivery_date')
     def _check_delivery_date(self):
