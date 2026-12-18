@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_vendor_approval_wizard_form" model="ir.ui.view">
+        <field name="name">purchase.vendor.approval.wizard.form</field>
+        <field name="model">purchase.vendor.approval.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Tedarikçi Onaysız">
+                <div class="alert alert-warning" role="alert">
+                    Seçilen tedarikçi <strong>onaylı tedarikçi</strong>
+                    değil. Bu sipariş ancak tedarikçi onaylandıktan
+                    sonra onaylanabilir.
+                </div>
+                <group>
+                    <field name="order_id" widget="many2one"
+                           options="{'no_open': True}"/>
+                    <field name="partner_id" widget="many2one"
+                           options="{'no_open': True}"/>
+                </group>
+                <footer>
+                    <button name="action_send_approval_request"
+                            type="object" string="Onaya Gönder"
+                            class="oe_highlight" data-hotkey="q"/>
+                    <button string="Vazgeç" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

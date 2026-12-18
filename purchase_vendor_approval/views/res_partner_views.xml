@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_vendor_approval" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.vendor.approval</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='purchase']" position="inside">
+                <label for="vendor_approved"/>
+                <div name="vendor_approval_row">
+                    <field name="vendor_approved" readonly="1"
+                           class="oe_inline"/>
+                    <button name="action_approve_vendor" type="object"
+                            string="Onayla" class="oe_highlight"
+                            icon="fa-check" invisible="vendor_approved"
+                            groups="purchase_vendor_approval.group_vendor_approver"
+                            confirm="Bu tedarikçiyi onaylı olarak işaretlemek istiyor musunuz?"/>
+                    <field name="vendor_approval_requested" invisible="1"/>
+                    <span class="text-muted ms-2"
+                          invisible="vendor_approved or not vendor_approval_requested">
+                        (Onay talebi gönderildi)
+                    </span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

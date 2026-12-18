@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="vendor_approval_done"
+              name="Vendor Approval Done">
+        <t t-name="purchase_vendor_approval.vendor_approval_done">
+            <html>
+                <head>
+                    <meta charset="utf-8"/>
+                    <title>Tedarikçi Onayı</title>
+                </head>
+                <body style="font-family:sans-serif;max-width:560px;margin:60px auto;">
+                    <h2 style="color:#28a745;">Tedarikçi onaylandı</h2>
+                    <p><strong t-field="partner.display_name"/>
+                       onaylı tedarikçi olarak işaretlendi.</p>
+                    <p>
+                        <a t-attf-href="/web#id=#{partner.id}&amp;model=res.partner&amp;view_type=form">
+                            Tedarikçi kartını aç</a>
+                    </p>
+                </body>
+            </html>
+        </t>
+    </template>
+
+    <template id="vendor_approval_denied"
+              name="Vendor Approval Denied">
+        <t t-name="purchase_vendor_approval.vendor_approval_denied">
+            <html>
+                <head>
+                    <meta charset="utf-8"/>
+                    <title>Tedarikçi Onayı</title>
+                </head>
+                <body style="font-family:sans-serif;max-width:560px;margin:60px auto;">
+                    <h2 style="color:#dc3545;">Yetkiniz yok</h2>
+                    <p><strong t-field="partner.display_name"/>
+                       tedarikçisini onaylama yetkiniz bulunmuyor. Bu işlem
+                       yalnızca Tedarikçi Onay Yetkilisi grubundaki
+                       kullanıcılar tarafından yapılabilir.</p>
+                    <p>
+                        <a t-attf-href="/web#id=#{partner.id}&amp;model=res.partner&amp;view_type=form">
+                            Tedarikçi kartını aç</a>
+                    </p>
+                </body>
+            </html>
+        </t>
+    </template>
+</odoo>

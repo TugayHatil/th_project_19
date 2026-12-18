@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_vendor_approver" model="res.groups">
+        <field name="name">Tedarikçi Onay Yetkilisi</field>
+        <field name="category_id" ref="base.module_category_purchase"/>
+    </record>
+</odoo>
