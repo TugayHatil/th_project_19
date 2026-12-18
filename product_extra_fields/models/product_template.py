@@ -108,6 +108,9 @@ class ProductTemplate(models.Model):
     purchase_group = fields.Selection(
         [('direct', 'Direkt'), ('indirect', 'Endirekt')],
         string='Satınalma Grubu')
+    purchase_sub_group_id = fields.Many2one(
+        'purchase.sub.group', string='Satınalma Alt Grubu',
+        index=True, ondelete='restrict')
     moq = fields.Float(string='MOQ')
     spq = fields.Float(string='SPQ')
     leadtime = fields.Integer(string='Leadtime')

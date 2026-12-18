@@ -26,7 +26,7 @@ bütün ürün kartlarında otomatik olarak güncellenir.""",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Inventory',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.4.0',
 
     'depends': [
         'product',
@@ -43,6 +43,7 @@ bütün ürün kartlarında otomatik olarak güncellenir.""",
         'views/product_external_material_group_views.xml',
         'views/mip_definition_views.xml',
         'views/production_supervisor_views.xml',
+        'views/purchase_sub_group_views.xml',
         'views/product_template_views.xml',
         'views/product_extra_fields_menus.xml',
     ],
