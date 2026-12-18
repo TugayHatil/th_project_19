@@ -68,8 +68,9 @@ class PurchaseVendorApprovalWizard(models.TransientModel):
                       'grubundaki kullanıcılar için çalışır.'),
         }
 
+        subject = _('Tedarikçi Onay Talebi: %s', partner.display_name)
         self.env['mail.mail'].sudo().create({
-            'subject': _('Tedarikçi Onay Talebi: %s', partner.display_name),
+            'subject': subject,
             'body_html': body,
             'email_to': ','.join(recipients.mapped('email')),
             'auto_delete': True,
@@ -82,8 +83,6 @@ class PurchaseVendorApprovalWizard(models.TransientModel):
             '<strong>İlgili Sipariş:</strong> %(order)s')) % {
             'user': self.env.user.display_name,
             'order': self.order_id.display_name})
-        self.order_id.message_post(body=Markup(_(
-            '%(vendor)s tedarikçisi onaylı olmadığı için sipariş '
-            'onaylanamadı; onay talebi yetkililere gönderildi.',
-            vendor=partner.display_name)))
+        # gönderilen mailin tam içeriği sipariş chatter'ında da görünsün
+        self.order_id.message_post(body=body, subject=subject)
         return {'type': 'ir.actions.act_window_close'}
