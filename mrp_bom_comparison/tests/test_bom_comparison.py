@@ -130,3 +130,12 @@ class TestBomComparison(TransactionCase):
         rec = self.Comparison.new({"bom_id_1": self.bom_1.id})
         with self.assertRaises(UserError):
             rec.action_compare()
+
+    def test_zero_qty_raises(self):
+        rec = self.Comparison.new({
+            "bom_id_1": self.bom_1.id,
+            "bom_id_2": self.bom_2.id,
+            "qty_1": 0.0,
+        })
+        with self.assertRaises(UserError):
+            rec.action_compare()

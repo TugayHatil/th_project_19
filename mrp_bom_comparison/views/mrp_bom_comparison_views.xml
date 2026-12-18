@@ -88,7 +88,7 @@
                 <field name="bom_id_1" string="1. Reçete"/>
                 <field name="bom_id_2" string="2. Reçete"/>
                 <field name="multi_level" string="Çok Kademeli"
-                       widget="boolean_toggle"/>
+                       readonly="1" widget="boolean_toggle"/>
                 <field name="line_count" string="Fark Sayısı"/>
                 <field name="state" widget="badge"
                        decoration-info="state == 'draft'"

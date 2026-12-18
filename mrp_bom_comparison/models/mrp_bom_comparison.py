@@ -17,7 +17,8 @@ class MrpBomComparison(models.Model):
     _order = "id desc"
 
     name = fields.Char(
-        string="Referans", copy=False, readonly=True, default=_("Yeni"))
+        string="Referans", copy=False, readonly=True,
+        default=lambda self: _("Yeni"))
     state = fields.Selection(
         [("draft", "Taslak"), ("done", "Karşılaştırıldı")],
         default="draft", readonly=True, copy=False)
@@ -152,6 +153,9 @@ class MrpBomComparison(models.Model):
             if not rec.bom_id_1 or not rec.bom_id_2:
                 raise UserError(_(
                     "Karşılaştırma için iki reçete de seçilmelidir."))
+            if rec.qty_1 <= 0 or rec.qty_2 <= 0:
+                raise UserError(_(
+                    "Karşılaştırma miktarları sıfırdan büyük olmalıdır."))
             qty_1 = rec._collect_components(rec.bom_id_1, rec.qty_1)
             qty_2 = rec._collect_components(rec.bom_id_2, rec.qty_2)
             products = qty_1.keys() | qty_2.keys()
