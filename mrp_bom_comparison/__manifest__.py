@@ -17,14 +17,15 @@ bileşenler listelenir:
   bileşenler "Çıkarılacak" olarak işaretlenir.
 
 "Çok Kademeli" seçeneği işaretlendiğinde yarı mamul bileşenlerin
-alt reçeteleri de patlatılır ve karşılaştırma en alt seviye
-hammaddeler üzerinden toplam miktarlarla yapılır.""",
+alt reçeteleri de patlatılır; yarı mamuller kendi satırlarıyla
+görünmeye devam ederken içerikleri de hammadde seviyesinde
+karşılaştırılır (SAP çok kademeli karşılaştırma mantığı).""",
 
     'author': "Projet Solutions",
     'website': "https://projet.solutions",
 
     'category': 'Manufacturing/Manufacturing',
-    'version': '19.0.1.7.0',
+    'version': '19.0.1.8.0',
 
     'depends': [
         'mrp',

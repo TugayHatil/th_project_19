@@ -125,13 +125,18 @@ class MrpBomComparison(models.Model):
         return result
 
     def _explode(self, bom, qty, uom, result, path):
-        """Recursively explode `bom`; `qty` is expressed in `uom`."""
+        """Recursively explode `bom`; `qty` is expressed in `uom`.
+
+        Every component line is added to the result AND further exploded
+        when it has its own BoM, so semi-finished items appear as lines
+        while their contents are compared at leaf level as well."""
         factor = uom._compute_quantity(
             qty, bom.product_uom_id) / (bom.product_qty or 1.0)
         for line in bom.bom_line_ids:
             comp = line.product_id
             comp_qty = line.product_uom_id._compute_quantity(
                 line.product_qty * factor, comp.uom_id)
+            result[comp] += comp_qty
             child = line.child_bom_id
             if child:
                 if child.id in path:
@@ -141,8 +146,6 @@ class MrpBomComparison(models.Model):
                         bom=child.display_name))
                 self._explode(
                     child, comp_qty, comp.uom_id, result, path + (child.id,))
-            else:
-                result[comp] += comp_qty
 
     def action_compare(self):
         for rec in self:

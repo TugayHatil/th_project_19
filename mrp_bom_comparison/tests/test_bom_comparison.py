@@ -102,8 +102,11 @@ class TestBomComparison(TransactionCase):
     def test_multi_level_differences(self):
         rec = self._compare(multi_level=True)
         lines = self._diff(rec)
+        # yarı mamul kendi satırıyla görünür (1 -> 2) VE patlatılır
+        self.assertEqual(lines[self.sub].component_type, "semi")
+        self.assertEqual(lines[self.sub].action, "remove")
+        self.assertAlmostEqual(lines[self.sub].diff_qty, -1.0)
         # sub patlatılır: 1x4=4 (1.) vs 2x4=8 (2.) -> -4 çıkarılacak
-        self.assertNotIn(self.sub, lines)
         self.assertEqual(lines[self.comp_raw].action, "remove")
         self.assertAlmostEqual(lines[self.comp_raw].diff_qty, -4.0)
         self.assertEqual(lines[self.comp_raw].component_type, "raw")
