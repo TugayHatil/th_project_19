@@ -170,7 +170,7 @@ class MrpBomComparison(models.Model):
                         precision_rounding=product.uom_id.rounding):
                     continue
                 rows.append((product, q1, q2, diff))
-            # Çıkarılacak satırlar önce, Eklenmeli satırlar sonra
+            # Çıkacak satırlar önce, Girecek satırlar sonra
             rows.sort(key=lambda r: (
                 r[3] > 0, r[0].default_code or "", r[0].name or ""))
             commands = [Command.clear()]

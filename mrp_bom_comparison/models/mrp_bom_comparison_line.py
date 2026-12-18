@@ -26,7 +26,7 @@ class MrpBomComparisonLine(models.Model):
     component_type = fields.Selection(
         [("raw", "H"), ("semi", "Y")], string="Tür")
     action = fields.Selection(
-        [("add", "Eklenmeli"), ("remove", "Çıkarılacak")],
+        [("add", "Girecek"), ("remove", "Çıkacak")],
         string="Aksiyon")
 
     def action_open_product(self):

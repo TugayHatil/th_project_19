@@ -70,8 +70,8 @@
                         </list>
                     </field>
                     <div class="text-muted mt-2">
-                        Eklenmeli: 1. reçeteye göre 2. reçetede eksik olan
-                        bileşenler. Çıkarılacak: 1. reçeteye göre
+                        Girecek: 1. reçeteye göre 2. reçetede eksik olan
+                        bileşenler. Çıkacak: 1. reçeteye göre
                         2. reçetede fazla olan bileşenler.
                     </div>
                 </sheet>

@@ -12,9 +12,9 @@ bileşenler listelenir:
 - Bir bileşen iki reçetede de aynı miktarla yer alıyorsa listede
   gösterilmez.
 - 1. reçetede olup 2. reçetede olmayan ya da daha yüksek miktarlı
-  bileşenler "Eklenmeli" olarak işaretlenir.
+  bileşenler "Girecek" olarak işaretlenir.
 - 2. reçetede olup 1. reçetede olmayan ya da daha yüksek miktarlı
-  bileşenler "Çıkarılacak" olarak işaretlenir.
+  bileşenler "Çıkacak" olarak işaretlenir.
 
 "Çok Kademeli" seçeneği işaretlendiğinde yarı mamul bileşenlerin
 alt reçeteleri de patlatılır; yarı mamuller kendi satırlarıyla
@@ -25,7 +25,7 @@ karşılaştırılır (SAP çok kademeli karşılaştırma mantığı).""",
     'website': "https://projet.solutions",
 
     'category': 'Manufacturing/Manufacturing',
-    'version': '19.0.1.9.1',
+    'version': '19.0.1.10.0',
 
     'depends': [
         'mrp',
