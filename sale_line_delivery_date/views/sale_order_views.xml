@@ -8,6 +8,10 @@
             <xpath expr="//field[@name='order_line']/form//div[@name='lead']" position="after">
                 <field name="delivery_date" readonly="product_type != 'consu'"/>
             </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='customer_lead']" position="after">
+                <field name="delivery_date" optional="hide" width="80px"
+                       readonly="parent.state not in ['draft', 'sent', 'sale'] or is_downpayment or product_type != 'consu'"/>
+            </xpath>
         </field>
     </record>
 </odoo>
