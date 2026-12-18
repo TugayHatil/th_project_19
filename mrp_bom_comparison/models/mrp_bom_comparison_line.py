@@ -28,3 +28,13 @@ class MrpBomComparisonLine(models.Model):
     action = fields.Selection(
         [("add", "Eklenmeli"), ("remove", "Çıkarılacak")],
         string="Aksiyon")
+
+    def action_open_product(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "product.product",
+            "res_id": self.product_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }

@@ -20,22 +20,18 @@
                     </div>
                     <group>
                         <group string="1. Reçete (Mevcut)">
-                            <field name="bom_id_1" options="{'no_open': True}"/>
-                            <field name="product_tmpl_id_1"
-                                   options="{'no_open': True}"/>
+                            <field name="bom_id_1"/>
+                            <field name="product_tmpl_id_1"/>
                             <field name="product_id_1"
-                                   invisible="not product_id_1"
-                                   options="{'no_open': True}"/>
+                                   invisible="not product_id_1"/>
                             <field name="qty_display_1" string="Reçete Miktarı"/>
                             <field name="qty_1"/>
                         </group>
                         <group string="2. Reçete (Hedef)">
-                            <field name="bom_id_2" options="{'no_open': True}"/>
-                            <field name="product_tmpl_id_2"
-                                   options="{'no_open': True}"/>
+                            <field name="bom_id_2"/>
+                            <field name="product_tmpl_id_2"/>
                             <field name="product_id_2"
-                                   invisible="not product_id_2"
-                                   options="{'no_open': True}"/>
+                                   invisible="not product_id_2"/>
                             <field name="qty_display_2" string="Reçete Miktarı"/>
                             <field name="qty_2"/>
                         </group>
@@ -57,6 +53,8 @@
                                    column_invisible="True"/>
                             <field name="product_code" string="Bileşen Kodu"/>
                             <field name="product_name" string="Bileşen Adı"/>
+                            <button name="action_open_product" type="object"
+                                    icon="fa-external-link" title="Ürünü Aç"/>
                             <field name="component_type" string="Tür"
                                    width="40px"/>
                             <field name="qty_1" string="1. Reçete"/>
