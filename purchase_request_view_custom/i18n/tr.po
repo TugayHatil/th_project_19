@@ -45,3 +45,8 @@ msgstr "Sipariş Oluştur"
 #: model_terms:ir.ui.view,arch_db:purchase_request.view_purchase_request_line_make_purchase_order
 msgid "Create RFQ"
 msgstr "Sipariş Oluştur"
+
+#. module: purchase_request_view_custom
+#: model:ir.model.fields,field_description:purchase_request_view_custom.field_purchase_request_line__remaining_qty
+msgid "Remaining Quantity"
+msgstr "Kalan Miktar"

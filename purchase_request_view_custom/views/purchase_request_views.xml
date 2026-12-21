@@ -75,6 +75,9 @@
             <xpath expr="//list/field[@name='name']" position="attributes">
                 <attribute name="optional">hide</attribute>
             </xpath>
+            <xpath expr="//list/field[@name='product_qty']" position="after">
+                <field name="remaining_qty" optional="hide"/>
+            </xpath>
         </field>
     </record>
 </odoo>
