@@ -103,7 +103,7 @@ class MrpProduction(models.Model):
                 'picking_id': False,
                 'production_id': False,
                 'raw_material_production_id': False,
-                'reference_ids': [Command.clear()],
+                'reference_ids': [Command.set(self.reference_ids.ids)],
                 'reverted_production_id': self.id,
                 'procure_method': 'make_to_stock',
                 'state': 'draft',
