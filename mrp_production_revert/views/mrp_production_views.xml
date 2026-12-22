@@ -11,7 +11,7 @@
                         invisible="state != 'done' or reverted_by_id"
                         confirm="Üretim geri alınacak: stok hareketleri ters kayıtlarla dengelenecek ve aynı üretim grubunda yeni bir emir açılacak. Devam edilsin mi?"/>
             </xpath>
-            <xpath expr="//sheet//field[@name='origin']" position="after">
+            <xpath expr="//page[@name='miscellaneous']//field[@name='origin']" position="after">
                 <field name="reverted_from_id" invisible="not reverted_from_id"/>
                 <field name="reverted_by_id" invisible="not reverted_by_id"/>
             </xpath>
