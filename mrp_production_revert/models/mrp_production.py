@@ -49,7 +49,7 @@ class MrpProduction(models.Model):
         MoveLine = self.env['stock.move.line']
         for move in (self.move_finished_ids | self.move_raw_ids).filtered(lambda m: m.state == 'done'):
             reversal = move.copy({
-                'name': _('%s - Geri Alım') % move.name,
+                'name': _('%s - Geri Alım') % (move.name or move.product_id.display_name),
                 'origin': self.name,
                 'location_id': move.location_dest_id.id,
                 'location_dest_id': move.location_id.id,
@@ -92,6 +92,10 @@ class MrpProduction(models.Model):
         qty_to_redo = self.qty_produced or self.product_qty
 
         vals = self._get_backorder_mo_vals()
+        # move alanları None geçilirse stored compute tetiklenmez ve emir
+        # hareketsiz kalır; vals'tan çıkarınca BoM'dan yeniden üretilir
+        vals.pop('move_raw_ids', None)
+        vals.pop('move_finished_ids', None)
         vals.update({
             'production_group_id': group.id if group else False,
             'product_qty': qty_to_redo,
