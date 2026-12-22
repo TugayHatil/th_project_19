@@ -98,6 +98,7 @@ class MrpProduction(models.Model):
             reversal = move.copy({
                 'name': _('%s - Geri Alım') % (move.name or move.product_id.display_name),
                 'origin': self.name,
+                'reference': self.name,
                 'location_id': move.location_dest_id.id,
                 'location_dest_id': move.location_id.id,
                 'picking_id': False,
