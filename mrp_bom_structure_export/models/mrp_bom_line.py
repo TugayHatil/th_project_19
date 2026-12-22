@@ -19,7 +19,7 @@ class MrpBomLine(models.Model):
                 bom = bom_model._bom_find(
                     line.product_id,
                     company_id=line.company_id.id or self.env.company.id,
-                    bom_type='normal',
+                    bom_type=False,
                 ).get(line.product_id)
                 if bom:
                     line.component_type = 'semi'

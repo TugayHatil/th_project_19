@@ -14,7 +14,7 @@ class MrpBom(models.Model):
         return self.env['mrp.bom']._bom_find(
             product,
             company_id=self.company_id.id or self.env.company.id,
-            bom_type='normal',
+            bom_type=False,
         ).get(product)
 
     def _structure_rows(self):
