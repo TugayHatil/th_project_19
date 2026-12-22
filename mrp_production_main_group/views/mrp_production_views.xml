@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Üretim emri listesi: Ana Üretim sütunu + üretilen miktar toplamı -->
+    <record id="mrp_production_tree_view_main_group" model="ir.ui.view">
+        <field name="name">mrp.production.list.main.group</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="main_production" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='product_qty']" position="after">
+                <field name="qty_producing" string="Üretilen Miktar"
+                       sum="Toplam Üretilen" readonly="1" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Arama görünümüne "Ana Üretim" grup filtresi -->
+    <record id="view_mrp_production_filter_main_group" model="ir.ui.view">
+        <field name="name">mrp.production.select.main.group</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group/filter[@name='product']" position="before">
+                <filter string="Ana Üretim" name="groupby_main_production"
+                        domain="[]" context="{'group_by': 'main_production'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
