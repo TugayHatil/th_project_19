@@ -21,10 +21,26 @@ class TestRequestLineCancel(TransactionCase):
         self.request.button_to_approve()
         self.request.button_approved()
 
-    def test_cancel_and_delete_approved(self):
+    def _link_purchase_order(self):
+        partner = self.env['res.partner'].search([], limit=1)
+        if not partner:
+            partner = self.env['res.partner'].create({'name': 'Vendor'})
+        order = self.env['purchase.order'].create({
+            'partner_id': partner.id,
+            'order_line': [(0, 0, {
+                'product_id': self.product.id,
+                'name': self.product.display_name,
+                'product_qty': 1.0,
+                'product_uom': self.product.uom_id.id,
+                'price_unit': 1.0,
+                'date_planned': '2026-12-31 00:00:00',
+                'purchase_request_lines': [(4, self.line.id)],
+            })],
+        })
+        return order
+
+    def test_delete_approved_line(self):
         self._approve()
-        self.line.action_cancel_line()
-        self.assertTrue(self.line.cancelled)
         product_name = self.line.product_id.display_name
         self.line.action_delete_line()
         self.assertFalse(self.request.line_ids)
@@ -32,14 +48,17 @@ class TestRequestLineCancel(TransactionCase):
             product_name,
             self.request.message_ids[0].body or '')
 
-    def test_delete_requires_cancel_first(self):
+    def test_approved_line_unlink_allowed(self):
         self._approve()
+        self.line.unlink()
+        self.assertFalse(self.request.line_ids)
+
+    def test_delete_with_purchase_order_blocked(self):
+        self._approve()
+        self._link_purchase_order()
         with self.assertRaises(UserError):
             self.line.action_delete_line()
         self.assertTrue(self.line.exists())
-
-    def test_uncancelled_approved_line_not_deletable(self):
-        self._approve()
         with self.assertRaises(UserError):
             self.line.unlink()
 
@@ -55,14 +74,14 @@ class TestRequestLineCancel(TransactionCase):
             'product_id': self.product.id,
             'product_qty': 2.0,
         })
-        self.line.action_cancel_line()
+        self.line.cancelled = True
         wiz_model = self.env['purchase.request.line.make.purchase.order']
         items = wiz_model.get_items(self.request.line_ids.ids)
         self.assertEqual([item[2]['line_id'] for item in items], [other.id])
 
     def test_all_cancelled_selection_raises(self):
         self._approve()
-        self.line.action_cancel_line()
+        self.line.cancelled = True
         wiz_model = self.env['purchase.request.line.make.purchase.order']
         with self.assertRaises(UserError):
             wiz_model.get_items(self.request.line_ids.ids)

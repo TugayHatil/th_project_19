@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Satır detay formuna İptal Et / Sil butonları -->
+    <!-- Satır detay formuna Sil butonu -->
     <record id="view_purchase_request_line_details_cancel" model="ir.ui.view">
         <field name="name">purchase.request.line.details.form.cancel</field>
         <field name="model">purchase.request.line</field>
@@ -9,9 +9,6 @@
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="before">
                 <header>
-                    <button name="action_cancel_line" type="object"
-                            string="Satırı İptal Et"
-                            invisible="not can_cancel" class="btn-secondary"/>
                     <button name="action_delete_line" type="object"
                             string="Satırı Sil"
                             invisible="not can_delete" class="btn-secondary"
@@ -19,13 +16,12 @@
                 </header>
             </xpath>
             <xpath expr="//field[@name='cancelled']" position="before">
-                <field name="can_cancel" invisible="1"/>
                 <field name="can_delete" invisible="1"/>
             </xpath>
         </field>
     </record>
 
-    <!-- Talep formundaki gomulu satir listesine satir basina iptal butonu -->
+    <!-- Talep formundaki gomulu satir listesine satir basina silme butonu -->
     <record id="view_purchase_request_form_line_cancel" model="ir.ui.view">
         <field name="name">purchase.request.form.line.cancel</field>
         <field name="model">purchase.request</field>
@@ -33,10 +29,11 @@
                ref="purchase_request.view_purchase_request_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='line_ids']/list" position="inside">
-                <field name="can_cancel" column_invisible="1"/>
-                <button name="action_cancel_line" type="object"
-                        icon="fa-ban" title="Satırı İptal Et"
-                        invisible="not can_cancel"/>
+                <field name="can_delete" column_invisible="1"/>
+                <button name="action_delete_line" type="object"
+                        icon="fa-trash" title="Satırı Sil"
+                        invisible="not can_delete"
+                        confirm="Satır kalıcı olarak silinecek. Emin misiniz?"/>
             </xpath>
         </field>
     </record>
@@ -57,13 +54,13 @@
         </field>
     </record>
 
-    <!-- Liste görünümünden çoklu satır iptali -->
+    <!-- Liste görünümünden çoklu satır silme -->
     <record id="action_cancel_request_lines" model="ir.actions.server">
-        <field name="name">Satırları İptal Et</field>
+        <field name="name">Satırları Sil</field>
         <field name="model_id" ref="purchase_request.model_purchase_request_line"/>
         <field name="binding_model_id" ref="purchase_request.model_purchase_request_line"/>
         <field name="binding_view_types">list</field>
         <field name="state">code</field>
-        <field name="code">records.action_cancel_line()</field>
+        <field name="code">records.action_delete_line()</field>
     </record>
 </odoo>
