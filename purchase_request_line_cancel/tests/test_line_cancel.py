@@ -47,3 +47,22 @@ class TestRequestLineCancel(TransactionCase):
         self.assertEqual(self.request.state, 'draft')
         self.line.unlink()
         self.assertFalse(self.request.line_ids)
+
+    def test_cancelled_line_excluded_from_order_wizard(self):
+        self._approve()
+        other = self.env['purchase.request.line'].create({
+            'request_id': self.request.id,
+            'product_id': self.product.id,
+            'product_qty': 2.0,
+        })
+        self.line.action_cancel_line()
+        wiz_model = self.env['purchase.request.line.make.purchase.order']
+        items = wiz_model.get_items(self.request.line_ids.ids)
+        self.assertEqual([item[2]['line_id'] for item in items], [other.id])
+
+    def test_all_cancelled_selection_raises(self):
+        self._approve()
+        self.line.action_cancel_line()
+        wiz_model = self.env['purchase.request.line.make.purchase.order']
+        with self.assertRaises(UserError):
+            wiz_model.get_items(self.request.line_ids.ids)
