@@ -37,6 +37,31 @@ class MrpProduction(models.Model):
             raise UserError(_('%(name)s zaten geri alınmış: %(mo)s', name=self.name, mo=self.reverted_by_id.name))
         if not (self.move_finished_ids | self.move_raw_ids).filtered(lambda m: m.state == 'done'):
             raise UserError(_('%(name)s: Geri alınacak tamamlanmış stok hareketi bulunamadı.', name=self.name))
+        # Mamulün ters kaydı stoğu eksiye düşürmemeli: üretilen adedin
+        # hedef lokasyonda (genelde WH/Stock) hâlâ mevcut olması gerekir.
+        Quant = self.env['stock.quant']
+        missing = []
+        for move in self.move_finished_ids.filtered(
+                lambda m: m.state == 'done' and m.location_dest_id.usage == 'internal'):
+            if move.move_line_ids:
+                for line in move.move_line_ids:
+                    available = Quant._get_available_quantity(
+                        move.product_id, move.location_dest_id, lot_id=line.lot_id)
+                    if available < line.quantity:
+                        missing.append(_(
+                            '%(product)s: gereken %(qty)s, stokta %(avail)s',
+                            product=move.product_id.display_name, qty=line.quantity, avail=available))
+            else:
+                available = Quant._get_available_quantity(move.product_id, move.location_dest_id)
+                if available < move.quantity:
+                    missing.append(_(
+                        '%(product)s: gereken %(qty)s, stokta %(avail)s',
+                        product=move.product_id.display_name, qty=move.quantity, avail=available))
+        if missing:
+            raise UserError(_(
+                '%(name)s: Geri alınacak ürün stokta yetersiz (tüketilmiş veya transfer edilmiş):\n%(lines)s\n'
+                'Önce ürünü stoğa iade edin.',
+                name=self.name, lines='\n'.join(missing)))
 
     def _create_reversal_moves(self):
         """Done stok hareketlerinin tersini oluşturur.
