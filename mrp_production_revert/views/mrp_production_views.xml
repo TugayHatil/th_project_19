@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view_revert" model="ir.ui.view">
+        <field name="name">mrp.production.form.revert</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_revert_production" string="Üretimi Geri Al" type="object"
+                        class="btn-secondary"
+                        invisible="state != 'done' or reverted_by_id"
+                        confirm="Üretim geri alınacak: stok hareketleri ters kayıtlarla dengelenecek ve aynı üretim grubunda yeni bir emir açılacak. Devam edilsin mi?"/>
+            </xpath>
+            <xpath expr="//sheet//field[@name='origin']" position="after">
+                <field name="reverted_from_id" invisible="not reverted_from_id"/>
+                <field name="reverted_by_id" invisible="not reverted_by_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_revert_production_server" model="ir.actions.server">
+        <field name="name">Üretimi Geri Al</field>
+        <field name="model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_revert_production()</field>
+    </record>
+</odoo>

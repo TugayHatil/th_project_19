@@ -1,0 +1,118 @@
+from odoo import Command, _, fields, models
+from odoo.exceptions import UserError
+
+
+class MrpProduction(models.Model):
+    _inherit = 'mrp.production'
+
+    reverted_by_id = fields.Many2one(
+        'mrp.production', string='Geri Alım Emri', readonly=True, copy=False,
+        help='Bu emrin geri alınmasıyla oluşturulan yeni üretim emri.')
+    reverted_from_id = fields.Many2one(
+        'mrp.production', string='Geri Alınan Emir', readonly=True, copy=False,
+        help='Bu emrin geri aldığı orijinal üretim emri.')
+
+    def action_revert_production(self):
+        for mo in self:
+            mo._check_can_revert()
+        new_productions = self.env['mrp.production']
+        for mo in self:
+            mo._create_reversal_moves()
+            new_productions |= mo._create_replacement_production()
+        if len(new_productions) == 1:
+            return {
+                'type': 'ir.actions.act_window',
+                'res_model': 'mrp.production',
+                'res_id': new_productions.id,
+                'view_mode': 'form',
+                'target': 'current',
+            }
+        return True
+
+    def _check_can_revert(self):
+        self.ensure_one()
+        if self.state != 'done':
+            raise UserError(_('%(name)s: Yalnızca tamamlanmış üretim emirleri geri alınabilir.', name=self.name))
+        if self.reverted_by_id:
+            raise UserError(_('%(name)s zaten geri alınmış: %(mo)s', name=self.name, mo=self.reverted_by_id.name))
+        if not (self.move_finished_ids | self.move_raw_ids).filtered(lambda m: m.state == 'done'):
+            raise UserError(_('%(name)s: Geri alınacak tamamlanmış stok hareketi bulunamadı.', name=self.name))
+
+    def _create_reversal_moves(self):
+        """Done stok hareketlerinin tersini oluşturur.
+
+        Hareketler emrin move_raw_ids / move_finished_ids'ine BAĞLANMAZ;
+        bağlanırlarsa qty_produced hesabına dahil olup üretileni iki katına
+        çıkarırlar. Standalone move'lar olarak (origin = emir no) oluşturulur.
+        """
+        self.ensure_one()
+        MoveLine = self.env['stock.move.line']
+        for move in (self.move_finished_ids | self.move_raw_ids).filtered(lambda m: m.state == 'done'):
+            reversal = move.copy({
+                'name': _('%s - Geri Alım') % move.name,
+                'origin': self.name,
+                'location_id': move.location_dest_id.id,
+                'location_dest_id': move.location_id.id,
+                'picking_id': False,
+                'production_id': False,
+                'raw_material_production_id': False,
+                'reference_ids': [Command.clear()],
+                'procure_method': 'make_to_stock',
+                'state': 'draft',
+            })
+            if reversal.move_line_ids:
+                reversal.move_line_ids.write({
+                    'location_id': move.location_dest_id.id,
+                    'location_dest_id': move.location_id.id,
+                })
+            elif move.move_line_ids:
+                MoveLine.create([{
+                    'move_id': reversal.id,
+                    'product_id': move.product_id.id,
+                    'product_uom_id': move.product_uom.id,
+                    'lot_id': line.lot_id.id,
+                    'quantity': line.quantity,
+                    'location_id': move.location_dest_id.id,
+                    'location_dest_id': move.location_id.id,
+                } for line in move.move_line_ids])
+            else:
+                reversal.quantity = move.quantity
+            reversal._action_confirm(merge=False)
+            reversal.picked = True
+            reversal._action_done()
+
+    def _create_replacement_production(self):
+        """Aynı üretim grubunda, geri alınan miktar kadar yeni emir açar.
+
+        Orijinal emir "<grup> (Geri Alındı)" grubuna taşınır; böylece Ana
+        Üretim gruplaması yapılacak işi (planlanan / üretilen 0) gösterir.
+        """
+        self.ensure_one()
+        group = self.production_group_id
+        qty_to_redo = self.qty_produced or self.product_qty
+
+        vals = self._get_backorder_mo_vals()
+        vals.update({
+            'production_group_id': group.id if group else False,
+            'product_qty': qty_to_redo,
+            'origin': _('%s (Geri Alım)') % self.name,
+        })
+        new_mo = self.env['mrp.production'].sudo().create(self.copy_data(default=vals)[0])
+        if new_mo.state == 'draft':
+            new_mo.action_confirm()
+        new_mo.move_raw_ids.filtered(lambda m: m.state == 'draft')._action_confirm()
+        new_mo.action_assign()
+
+        group_name = group.name if group else self.name
+        self.production_group_id = self.env['procurement.group'].sudo().create({
+            'name': _('%s (Geri Alındı)') % group_name,
+        })
+        self.reverted_by_id = new_mo
+        new_mo.reverted_from_id = self
+
+        self.message_post(body=_(
+            'Üretim geri alındı: stok hareketleri ters kayıtlarla dengelendi ve '
+            'yerine %(name)s açıldı.', name=new_mo.name))
+        new_mo.message_post(body=_(
+            '%(name)s emrinin geri alınmasıyla oluşturuldu.', name=self.name))
+        return new_mo
