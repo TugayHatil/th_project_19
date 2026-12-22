@@ -12,6 +12,8 @@
             <xpath expr="//field[@name='product_qty']" position="after">
                 <field name="qty_producing" string="Üretilen Miktar"
                        sum="Toplam Üretilen" readonly="1" optional="show"/>
+                <field name="qty_remaining" string="Kalan Miktar"
+                       sum="Toplam Kalan" readonly="1" optional="show"/>
             </xpath>
         </field>
     </record>
