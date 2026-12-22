@@ -11,6 +11,18 @@
                         invisible="state != 'done' or reverted_by_id"
                         confirm="Üretim geri alınacak: stok hareketleri ters kayıtlarla dengelenecek ve aynı üretim grubunda yeni bir emir açılacak. Devam edilsin mi?"/>
             </xpath>
+            <xpath expr="//button[@name='action_view_mo_delivery']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[.//span[@class='o_stat_text' and text()='Product Moves']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_product_moves" type="object" class="oe_stat_button" icon="fa-exchange"
+                        invisible="product_move_count == 0">
+                    <field name="product_move_count" widget="statinfo" string="Ürün Hareketleri"/>
+                </button>
+            </xpath>
             <xpath expr="//page[@name='miscellaneous']//field[@name='origin']" position="after">
                 <field name="reverted_from_id" invisible="not reverted_from_id"/>
                 <field name="reverted_by_id" invisible="not reverted_by_id"/>

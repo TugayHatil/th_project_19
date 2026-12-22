@@ -1,4 +1,4 @@
-from odoo import Command, _, fields, models
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -11,6 +11,28 @@ class MrpProduction(models.Model):
     reverted_from_id = fields.Many2one(
         'mrp.production', string='Geri Alınan Emir', readonly=True, copy=False,
         help='Bu emrin geri aldığı orijinal üretim emri.')
+    reversal_move_ids = fields.One2many(
+        'stock.move', 'reverted_production_id', string='Ters Hareketler',
+        help='Geri alma sırasında oluşturulan ters stok hareketleri.')
+    product_move_count = fields.Integer(compute='_compute_product_move_count')
+
+    @api.depends('move_raw_ids', 'move_finished_ids', 'reversal_move_ids')
+    def _compute_product_move_count(self):
+        for production in self:
+            production.product_move_count = len(
+                production.move_raw_ids | production.move_finished_ids | production.reversal_move_ids)
+
+    def action_view_product_moves(self):
+        """Ürün Hareketleri smart butonu: normal + ters hareketler birlikte."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Ürün Hareketleri'),
+            'res_model': 'stock.move',
+            'view_mode': 'list,form',
+            'domain': [('id', 'in', (
+                self.move_raw_ids | self.move_finished_ids | self.reversal_move_ids).ids)],
+        }
 
     def action_revert_production(self):
         for mo in self:
@@ -82,6 +104,7 @@ class MrpProduction(models.Model):
                 'production_id': False,
                 'raw_material_production_id': False,
                 'reference_ids': [Command.clear()],
+                'reverted_production_id': self.id,
                 'procure_method': 'make_to_stock',
                 'state': 'draft',
             })
