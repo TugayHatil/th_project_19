@@ -59,7 +59,9 @@ class MrpBom(models.Model):
         })
         qty_fmt = workbook.add_format({'num_format': '#,##0.00'})
 
-        has_mip = 'mip_no' in self.env['product.template']._fields
+        product_fields = self.env['product.template']._fields
+        has_mip = 'mip_no' in product_fields
+        has_psv = 'production_supervisor_no' in product_fields
         headers = [
             _('Ana Ürün Kodu'), _('Ana Ürün Adı'),
             _('Üst Ürün Kodu'), _('Üst Ürün Adı'),
@@ -68,6 +70,8 @@ class MrpBom(models.Model):
         ]
         if has_mip:
             headers.append(_('MİP No'))
+        if has_psv:
+            headers.append(_('Üretim Sorumlusu No'))
 
         sheet = workbook.add_worksheet(_('Bileşenler')[:31])
         for col, title in enumerate(headers):
@@ -83,6 +87,8 @@ class MrpBom(models.Model):
         sheet.set_column(8, 8, 14)
         if has_mip:
             sheet.set_column(9, 9, 14)
+        if has_psv:
+            sheet.set_column(10 if has_mip else 9, 10 if has_mip else 9, 14)
 
         index = 1
         for bom, rows in rows_per_bom:
@@ -101,9 +107,14 @@ class MrpBom(models.Model):
                 sheet.write(index, 6, 'Y' if is_semi else 'H')
                 sheet.write_number(index, 7, usage, qty_fmt)
                 sheet.write(index, 8, line.product_uom_id.display_name)
+                col = 9
                 if has_mip:
                     mip = product.product_tmpl_id.mip_no
-                    sheet.write(index, 9, mip.display_name if mip else '')
+                    sheet.write(index, col, mip.display_name if mip else '')
+                    col += 1
+                if has_psv:
+                    psv = product.product_tmpl_id.production_supervisor_no
+                    sheet.write(index, col, psv.display_name if psv else '')
                 index += 1
 
         workbook.close()
