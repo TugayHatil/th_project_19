@@ -8,10 +8,12 @@ Tamamlanmış (done) bir üretim emrini geri alır:
 
 - Yapılan stok hareketlerinin ters kayıtları oluşturulur (mamul çıkış, bileşen iade).
   Orijinal ve ters hareketler silinmez, izlenebilirlik korunur.
-- Aynı üretim grubunda (production_group) yeni bir üretim emri açılır; böylece
-  Ana Üretim gruplamasında planlanan miktar "yapılacak iş" olarak görünmeye devam eder.
-- Geri alınan orijinal emir "<grup> (Geri Alındı)" adlı ayrı bir gruba taşınır ve
-  yeni emirle çapraz bağlanır (reverted_by_id / reverted_from_id).
+- Aynı üretim grubunda (production_group), "-NNN" backorder suffix'li yeni bir
+  üretim emri açılır; Ana Üretim gruplamasında planlanan miktar "yapılacak iş"
+  olarak görünmeye devam eder.
+- Geri alınan orijinal emir aynı grupta 'cancel' durumuna çekilir (stok
+  hareketleri korunur) ve yeni emirle çapraz bağlanır
+  (reverted_by_id / reverted_from_id).
 """,
     'depends': ['mrp'],
     'data': [

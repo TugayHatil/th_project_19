@@ -84,12 +84,14 @@ class MrpProduction(models.Model):
     def _create_replacement_production(self):
         """Aynı üretim grubunda, geri alınan miktar kadar yeni emir açar.
 
-        Orijinal emir "<grup> (Geri Alındı)" grubuna taşınır; böylece Ana
-        Üretim gruplaması yapılacak işi (planlanan / üretilen 0) gösterir.
+        Yeni emir orijinal adı "-NNN" backorder suffix'iyle alır
+        (WH/MO/00212 -> WH/MO/00212-001). Orijinal emir aynı grupta
+        'cancel' durumuna çekilir; computed 'state' bu değeri korur.
         """
         self.ensure_one()
         group = self.production_group_id
         qty_to_redo = self.qty_produced or self.product_qty
+        next_seq = (max(group.production_ids.mapped('backorder_sequence'), default=0) + 1) if group else 1
 
         vals = self._get_backorder_mo_vals()
         # move alanları None geçilirse stored compute tetiklenmez ve emir
@@ -100,6 +102,8 @@ class MrpProduction(models.Model):
             'production_group_id': group.id if group else False,
             'product_qty': qty_to_redo,
             'origin': _('%s (Geri Alım)') % self.name,
+            'name': self._get_name_backorder(self.name, next_seq),
+            'backorder_sequence': next_seq,
         })
         new_mo = self.env['mrp.production'].sudo().create(self.copy_data(default=vals)[0])
         if new_mo.state == 'draft':
@@ -108,12 +112,9 @@ class MrpProduction(models.Model):
             lambda m: m.state == 'draft')._action_confirm()
         new_mo.action_assign()
 
-        group_name = group.name if group else self.name
-        self.production_group_id = self.env['mrp.production.group'].sudo().create({
-            'name': _('%s (Geri Alındı)') % group_name,
-        })
         self.reverted_by_id = new_mo
         new_mo.reverted_from_id = self
+        self.write({'state': 'cancel'})
 
         self.message_post(body=_(
             'Üretim geri alındı: stok hareketleri ters kayıtlarla dengelendi ve '
