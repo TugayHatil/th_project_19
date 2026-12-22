@@ -26,7 +26,8 @@
         <field name="arch" type="xml">
             <xpath expr="//group/filter[@name='product']" position="before">
                 <filter string="Ana Üretim" name="groupby_main_production"
-                        domain="[]" context="{'group_by': 'main_production'}"/>
+                        domain="[]"
+                        context="{'group_by': 'main_production_group'}"/>
             </xpath>
         </field>
     </record>
