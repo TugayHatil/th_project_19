@@ -9,22 +9,17 @@ class MrpProduction(models.Model):
         string='Ana Üretim', compute='_compute_main_production',
         store=True, index=True,
         help='Parçalı işlemle bölünen üretim emrinin ait olduğu kök '
-             'üretim emri referansı ve ürün (örn. WH/MO/00039 - Ürün).')
+             'üretim emri referansı (örn. WH/MO/00039).')
     qty_remaining = fields.Float(
         string='Kalan Miktar', compute='_compute_qty_remaining',
         store=True, digits='Product Unit',
         help='Planlanan miktardan üretilen miktar düşüldükten sonra kalan.')
 
-    @api.depends('name', 'production_group_id', 'production_group_id.name',
-                 'product_id', 'product_id.display_name')
+    @api.depends('name', 'production_group_id', 'production_group_id.name')
     def _compute_main_production(self):
         for production in self:
             production.main_production = (
                 production.production_group_id.name or production.name)
-            product = production.product_id.display_name or ''
-            if product:
-                production.main_production = '%s - %s' % (
-                    production.main_production, product)
 
     @api.depends('product_qty', 'qty_producing')
     def _compute_qty_remaining(self):
