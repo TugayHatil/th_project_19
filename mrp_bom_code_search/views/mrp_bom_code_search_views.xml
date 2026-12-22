@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard formu -->
+    <record id="mrp_bom_code_search_form" model="ir.ui.view">
+        <field name="name">mrp.bom.code.search.form</field>
+        <field name="model">mrp.bom.code.search</field>
+        <field name="arch" type="xml">
+            <form string="Toplu Kod Ara">
+                <sheet>
+                    <group>
+                        <field name="input_text" nolabel="1"
+                               placeholder="012300036&#10;040000292&#10;03-633&#10;..."
+                               attrs="{'readonly': [('has_lines', '=', True)]}"/>
+                    </group>
+                    <field name="summary" nolabel="1" readonly="1"
+                           class="text-muted" invisible="not has_lines"/>
+                    <field name="line_ids" nolabel="1" readonly="1"
+                           invisible="not has_lines">
+                        <list>
+                            <field name="code"/>
+                            <field name="product_id"/>
+                            <field name="bom_count"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'ok'"
+                                   decoration-warning="state == 'nobom'"
+                                   decoration-danger="state == 'notfound'"/>
+                            <field name="message"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_parse" type="object"
+                            string="Kodları Oku" class="btn-secondary"
+                            invisible="has_lines"/>
+                    <button name="action_apply" type="object"
+                            string="Listele" class="btn-primary"
+                            invisible="not has_lines"/>
+                    <button string="Vazgeç" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Reçete listesinde işlem menüsüne buton -->
+    <record id="action_mrp_bom_code_search" model="ir.actions.server">
+        <field name="name">Toplu Kod Ara</field>
+        <field name="model_id" ref="mrp.model_mrp_bom"/>
+        <field name="binding_model_id" ref="mrp.model_mrp_bom"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'name': 'Toplu Kod Ara',
+    'type': 'ir.actions.act_window',
+    'res_model': 'mrp.bom.code.search',
+    'view_mode': 'form',
+    'target': 'new',
+}
+        </field>
+    </record>
+</odoo>

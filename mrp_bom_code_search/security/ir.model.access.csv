@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mrp_bom_code_search,mrp.bom.code.search user,model_mrp_bom_code_search,base.group_user,1,1,1,1
+access_mrp_bom_code_search_line,mrp.bom.code.search.line user,model_mrp_bom_code_search_line,base.group_user,1,1,1,1
