@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Purchase Request Line Cancel',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.3.0',
     'category': 'Purchases',
     'summary': 'Onaylı talep satırını iptal etme ve silme',
     'description': """
