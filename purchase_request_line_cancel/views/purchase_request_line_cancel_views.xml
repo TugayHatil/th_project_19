@@ -41,6 +41,22 @@
         </field>
     </record>
 
+    <!-- Bagimsiz satir listesi: iptal satir "Iptal Edildi" rozeti gostersin -->
+    <record id="view_purchase_request_line_tree_state" model="ir.ui.view">
+        <field name="name">purchase.request.line.list.state</field>
+        <field name="model">purchase.request.line</field>
+        <field name="inherit_id"
+               ref="purchase_request.purchase_request_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='request_state']" position="replace">
+                <field name="display_state" widget="badge"
+                       decoration-success="display_state in ('done', 'approved', 'in_progress')"
+                       decoration-info="display_state in ('draft', 'to_approve')"
+                       decoration-danger="display_state in ('rejected', 'cancelled')"/>
+            </xpath>
+        </field>
+    </record>
+
     <!-- Liste görünümünden çoklu satır iptali -->
     <record id="action_cancel_request_lines" model="ir.actions.server">
         <field name="name">Satırları İptal Et</field>

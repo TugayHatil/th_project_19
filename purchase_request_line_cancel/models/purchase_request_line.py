@@ -10,6 +10,22 @@ class PurchaseRequestLine(models.Model):
         compute='_compute_line_permissions', compute_sudo=True)
     can_delete = fields.Boolean(
         compute='_compute_line_permissions', compute_sudo=True)
+    display_state = fields.Selection(
+        selection='_selection_display_state', compute='_compute_display_state',
+        string='Talep Durumu')
+
+    @api.model
+    def _selection_display_state(self):
+        states = list(
+            self.env['purchase.request']._fields['state']
+            .get_description(self.env)['selection'])
+        return states + [('cancelled', 'İptal Edildi')]
+
+    @api.depends('cancelled', 'request_state')
+    def _compute_display_state(self):
+        for line in self:
+            line.display_state = (
+                'cancelled' if line.cancelled else line.request_state)
 
     @api.depends('cancelled', 'purchase_lines', 'request_state')
     def _compute_line_permissions(self):
