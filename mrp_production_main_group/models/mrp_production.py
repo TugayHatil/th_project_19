@@ -12,6 +12,7 @@ class MrpProduction(models.Model):
              'üretim emri referansı (örn. WH/MO/00039).')
     product_label = fields.Char(
         string='Ürün', compute='_compute_product_label', store=True,
+        aggregator='min',
         help='Grup satırlarında da görünmesi için ürün görünen adı.')
     qty_remaining = fields.Float(
         string='Kalan Miktar', compute='_compute_qty_remaining',
