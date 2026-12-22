@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'MRP Ana Üretim Gruplama',
-    'version': '19.0.1.5.0',
+    'version': '19.0.1.6.0',
     'category': 'Manufacturing/Manufacturing',
     'summary': 'Bölünmüş üretim emirlerini ana üretim emrine göre gruplama',
     'description': """
