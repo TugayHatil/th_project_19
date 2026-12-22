@@ -136,43 +136,66 @@ class MrpProduction(models.Model):
             reversal.reference = self.name
 
     def _create_replacement_production(self):
-        """Aynı üretim grubunda, geri alınan miktar kadar yeni emir açar.
+        """Geri alınan miktarı açık emre ekler; yoksa yeni emir açar.
 
-        Yeni emir orijinal adı "-NNN" backorder suffix'iyle alır
-        (WH/MO/00212 -> WH/MO/00212-001). Orijinal emir aynı grupta
-        'cancel' durumuna çekilir; computed 'state' bu değeri korur.
+        Aynı üretim grubunda açık (draft/confirmed/progress/to_close) bir
+        backorder varsa geri alınan adet onun miktarına eklenir
+        (örn. 70'lik ön teslimat -> 100). Yoksa orijinal adın "-NNN"
+        backorder suffix'iyle yeni emir açılır (WH/MO/00212 ->
+        WH/MO/00212-001). Orijinal emir aynı grupta 'cancel' durumuna
+        çekilir; computed 'state' bu değeri korur.
         """
         self.ensure_one()
         group = self.production_group_id
         qty_to_redo = self.qty_produced or self.product_qty
-        next_seq = (max(group.production_ids.mapped('backorder_sequence'), default=0) + 1) if group else 1
 
-        vals = self._get_backorder_mo_vals()
-        # move alanları None geçilirse stored compute tetiklenmez ve emir
-        # hareketsiz kalır; vals'tan çıkarınca BoM'dan yeniden üretilir
-        vals.pop('move_raw_ids', None)
-        vals.pop('move_finished_ids', None)
-        vals.update({
-            'production_group_id': group.id if group else False,
-            'product_qty': qty_to_redo,
-            'origin': _('%s (Geri Alım)') % self.name,
-            'name': self._get_name_backorder(self.name, next_seq),
-            'backorder_sequence': next_seq,
-        })
-        new_mo = self.env['mrp.production'].sudo().create(self.copy_data(default=vals)[0])
-        if new_mo.state == 'draft':
-            new_mo.action_confirm()
-        (new_mo.move_raw_ids | new_mo.move_finished_ids).filtered(
-            lambda m: m.state == 'draft')._action_confirm()
-        new_mo.action_assign()
+        open_mo = self.env['mrp.production']
+        if group:
+            open_mo = group.production_ids.filtered(
+                lambda p: p != self and p.state in ('draft', 'confirmed', 'progress', 'to_close')
+            ).sorted(key='backorder_sequence')[:1]
+
+        if open_mo:
+            new_mo = open_mo
+            new_mo.product_qty += qty_to_redo
+            new_mo.action_assign()
+            body_orig = _(
+                'Üretim geri alındı: stok hareketleri ters kayıtlarla dengelendi ve '
+                '%(qty)s adet açık emir %(name)s üzerine eklendi.',
+                qty=qty_to_redo, name=new_mo.name)
+            body_new = _(
+                '%(name)s emrinin geri alınan %(qty)s adedi bu emre eklendi.',
+                name=self.name, qty=qty_to_redo)
+        else:
+            next_seq = (max(group.production_ids.mapped('backorder_sequence'), default=0) + 1) if group else 1
+            vals = self._get_backorder_mo_vals()
+            # move alanları None geçilirse stored compute tetiklenmez ve emir
+            # hareketsiz kalır; vals'tan çıkarınca BoM'dan yeniden üretilir
+            vals.pop('move_raw_ids', None)
+            vals.pop('move_finished_ids', None)
+            vals.update({
+                'production_group_id': group.id if group else False,
+                'product_qty': qty_to_redo,
+                'origin': _('%s (Geri Alım)') % self.name,
+                'name': self._get_name_backorder(self.name, next_seq),
+                'backorder_sequence': next_seq,
+            })
+            new_mo = self.env['mrp.production'].sudo().create(self.copy_data(default=vals)[0])
+            if new_mo.state == 'draft':
+                new_mo.action_confirm()
+            (new_mo.move_raw_ids | new_mo.move_finished_ids).filtered(
+                lambda m: m.state == 'draft')._action_confirm()
+            new_mo.action_assign()
+            body_orig = _(
+                'Üretim geri alındı: stok hareketleri ters kayıtlarla dengelendi ve '
+                'yerine %(name)s açıldı.', name=new_mo.name)
+            body_new = _(
+                '%(name)s emrinin geri alınmasıyla oluşturuldu.', name=self.name)
 
         self.reverted_by_id = new_mo
         new_mo.reverted_from_id = self
         self.write({'state': 'cancel'})
 
-        self.message_post(body=_(
-            'Üretim geri alındı: stok hareketleri ters kayıtlarla dengelendi ve '
-            'yerine %(name)s açıldı.', name=new_mo.name))
-        new_mo.message_post(body=_(
-            '%(name)s emrinin geri alınmasıyla oluşturuldu.', name=self.name))
+        self.message_post(body=body_orig)
+        new_mo.message_post(body=body_new)
         return new_mo
