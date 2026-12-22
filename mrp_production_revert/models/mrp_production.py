@@ -104,7 +104,7 @@ class MrpProduction(models.Model):
         new_mo.action_assign()
 
         group_name = group.name if group else self.name
-        self.production_group_id = self.env['procurement.group'].sudo().create({
+        self.production_group_id = self.env['mrp.production.group'].sudo().create({
             'name': _('%s (Geri Alındı)') % group_name,
         })
         self.reverted_by_id = new_mo
