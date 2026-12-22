@@ -35,7 +35,7 @@ tablosunu içeren bir xlsx dosyası indirir.""",
     'website': "https://projet.solutions",
 
     'category': 'Manufacturing/Manufacturing',
-    'version': '19.0.1.11.0',
+    'version': '19.0.1.12.0',
 
     'depends': [
         'mrp',

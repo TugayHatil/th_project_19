@@ -176,7 +176,7 @@ class MrpBomComparison(models.Model):
                 rows.append((product, q1, q2, diff))
             # Çıkacak satırlar önce, Girecek satırlar sonra
             rows.sort(key=lambda r: (
-                r[3] > 0, r[0].default_code or "", r[0].name or ""))
+                r[3] < 0, r[0].default_code or "", r[0].name or ""))
             commands = [Command.clear()]
             for product, q1, q2, diff in rows:
                 commands.append(Command.create({
@@ -242,7 +242,7 @@ class MrpBomComparison(models.Model):
         sheet.set_column(7, 7, 14)
 
         for index, line in enumerate(self.line_ids, start=6):
-            row_fmt = add_fmt if line.action == "add" else remove_fmt
+            row_fmt = remove_fmt if line.action == "add" else add_fmt
             sheet.write(index, 0, line.product_code or "")
             sheet.write(index, 1, line.product_name or "")
             sheet.write(index, 2, dict(

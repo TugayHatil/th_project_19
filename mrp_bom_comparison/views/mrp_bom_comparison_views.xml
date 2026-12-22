@@ -47,8 +47,8 @@
                     </div>
                     <field name="line_ids" nolabel="1">
                         <list create="0" delete="0" edit="0"
-                              decoration-success="action == 'add'"
-                              decoration-danger="action == 'remove'">
+                              decoration-danger="action == 'add'"
+                              decoration-success="action == 'remove'">
                             <field name="product_id"
                                    column_invisible="True"/>
                             <field name="product_code" string="Bileşen Kodu"/>
@@ -65,13 +65,13 @@
                             <field name="diff_qty" string="Fark"/>
                             <field name="action" string="Aksiyon"
                                    widget="badge"
-                                   decoration-success="action == 'add'"
-                                   decoration-danger="action == 'remove'"/>
+                                   decoration-danger="action == 'add'"
+                                   decoration-success="action == 'remove'"/>
                         </list>
                     </field>
                     <div class="text-muted mt-2">
-                        Girecek: 1. reçeteye göre 2. reçetede eksik olan
-                        bileşenler. Çıkacak: 1. reçeteye göre
+                        Çıkacak: 1. reçeteye göre 2. reçetede eksik olan
+                        bileşenler. Girecek: 1. reçeteye göre
                         2. reçetede fazla olan bileşenler.
                     </div>
                 </sheet>
