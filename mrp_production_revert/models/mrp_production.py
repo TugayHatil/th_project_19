@@ -104,7 +104,8 @@ class MrpProduction(models.Model):
         new_mo = self.env['mrp.production'].sudo().create(self.copy_data(default=vals)[0])
         if new_mo.state == 'draft':
             new_mo.action_confirm()
-        new_mo.move_raw_ids.filtered(lambda m: m.state == 'draft')._action_confirm()
+        (new_mo.move_raw_ids | new_mo.move_finished_ids).filtered(
+            lambda m: m.state == 'draft')._action_confirm()
         new_mo.action_assign()
 
         group_name = group.name if group else self.name
