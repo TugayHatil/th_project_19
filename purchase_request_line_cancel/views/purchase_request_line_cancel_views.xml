@@ -25,6 +25,22 @@
         </field>
     </record>
 
+    <!-- Talep formundaki gomulu satir listesine satir basina iptal butonu -->
+    <record id="view_purchase_request_form_line_cancel" model="ir.ui.view">
+        <field name="name">purchase.request.form.line.cancel</field>
+        <field name="model">purchase.request</field>
+        <field name="inherit_id"
+               ref="purchase_request.view_purchase_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']/list" position="inside">
+                <field name="can_cancel" column_invisible="1"/>
+                <button name="action_cancel_line" type="object"
+                        icon="fa-ban" title="Satırı İptal Et"
+                        invisible="not can_cancel"/>
+            </xpath>
+        </field>
+    </record>
+
     <!-- Liste görünümünden çoklu satır iptali -->
     <record id="action_cancel_request_lines" model="ir.actions.server">
         <field name="name">Satırları İptal Et</field>
