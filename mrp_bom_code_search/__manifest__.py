@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'MRP BoM Bulk Code Search',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Manufacturing/Manufacturing',
     'summary': 'Excel\'den ürün kodlarını toplu yapıştırıp reçete listesini filtrele',
     'description': """

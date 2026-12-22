@@ -10,7 +10,7 @@
                     <group>
                         <field name="input_text" nolabel="1"
                                placeholder="012300036&#10;040000292&#10;03-633&#10;..."
-                               attrs="{'readonly': [('has_lines', '=', True)]}"/>
+                               readonly="has_lines"/>
                     </group>
                     <field name="summary" nolabel="1" readonly="1"
                            class="text-muted" invisible="not has_lines"/>
