@@ -38,17 +38,16 @@ class PurchaseRequestLine(models.Model):
             return True
         return super()._can_be_deleted()
 
+    def unlink(self):
+        deleted = [
+            (line.product_id.display_name, line.request_id) for line in self]
+        result = super().unlink()
+        for product, request in deleted:
+            if request.exists():
+                request.message_post(
+                    body=_('"%s" talep satırı silindi.', product))
+        return result
+
     def action_delete_line(self):
-        for line in self:
-            if line.purchase_lines:
-                raise UserError(_(
-                    '"%(product)s" talep satırına bağlı satınalma siparişi '
-                    'satırı bulunduğu için silinemez.',
-                    product=line.product_id.display_name))
-        for line in self:
-            product = line.product_id.display_name
-            request = line.request_id
-            line.unlink()
-            request.message_post(
-                body=_('"%s" talep satırı silindi.', product))
+        self.unlink()
         return {'type': 'ir.actions.act_window_close'}
