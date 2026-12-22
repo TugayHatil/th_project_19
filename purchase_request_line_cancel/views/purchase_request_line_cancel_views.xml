@@ -61,6 +61,7 @@
         <field name="binding_model_id" ref="purchase_request.model_purchase_request_line"/>
         <field name="binding_view_types">list</field>
         <field name="state">code</field>
-        <field name="code">records.action_delete_line()</field>
+        <field name="code">wizard = env['purchase.request.line.delete.wizard'].create({'line_ids': [(6, 0, records.ids)]})
+action = wizard.action_open()</field>
     </record>
 </odoo>

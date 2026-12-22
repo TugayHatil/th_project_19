@@ -79,6 +79,13 @@ class TestRequestLineCancel(TransactionCase):
         items = wiz_model.get_items(self.request.line_ids.ids)
         self.assertEqual([item[2]['line_id'] for item in items], [other.id])
 
+    def test_delete_wizard_confirm(self):
+        self._approve()
+        wizard = self.env['purchase.request.line.delete.wizard'].create({
+            'line_ids': [(6, 0, self.line.ids)]})
+        wizard.action_confirm()
+        self.assertFalse(self.request.line_ids)
+
     def test_all_cancelled_selection_raises(self):
         self._approve()
         self.line.cancelled = True
