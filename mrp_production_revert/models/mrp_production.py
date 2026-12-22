@@ -102,6 +102,7 @@ class MrpProduction(models.Model):
                 'location_id': move.location_dest_id.id,
                 'location_dest_id': move.location_id.id,
                 'picking_id': False,
+                'picking_type_id': False,
                 'production_id': False,
                 'raw_material_production_id': False,
                 'reference_ids': [Command.set(self.reference_ids.ids)],
@@ -126,9 +127,13 @@ class MrpProduction(models.Model):
                 } for line in move.move_line_ids])
             else:
                 reversal.quantity = move.quantity
+            # picking_type_id=False verildiği için _action_confirm hareketi
+            # otomatik bir picking'e bağlamaz; 'reference' emir adını korur
+            # (aksi halde yeni picking'in sıra no'su -WH/MO/00xxx- basılırdı)
             reversal._action_confirm(merge=False)
             reversal.picked = True
             reversal._action_done()
+            reversal.reference = self.name
 
     def _create_replacement_production(self):
         """Aynı üretim grubunda, geri alınan miktar kadar yeni emir açar.
