@@ -53,6 +53,19 @@ class SaleTender(models.Model):
         context={'active_test': False})
     sale_order_count = fields.Integer(
         string='Teklif Sayısı', compute='_compute_sale_order_count')
+    won_total = fields.Monetary(
+        string='Kazanılan Toplam', compute='_compute_amount_ratios',
+        currency_field='currency_id')
+    lost_total = fields.Monetary(
+        string='Kaybedilen Toplam', compute='_compute_amount_ratios',
+        currency_field='currency_id')
+    agreed_total = fields.Monetary(
+        string='Anlaşılan Toplam', compute='_compute_amount_ratios',
+        currency_field='currency_id')
+    won_ratio = fields.Float(
+        string='Kazanılan Oran', compute='_compute_amount_ratios')
+    lost_ratio = fields.Float(
+        string='Kaybedilen Oran', compute='_compute_amount_ratios')
 
     @api.depends('tender_no', 'name')
     def _compute_display_name(self):
@@ -64,6 +77,23 @@ class SaleTender(models.Model):
     def _compute_sale_order_count(self):
         for tender in self:
             tender.sale_order_count = len(tender.sale_order_ids)
+
+    @api.depends('line_ids.result', 'line_ids.won_amount',
+                 'line_ids.amount_total')
+    def _compute_amount_ratios(self):
+        for tender in self:
+            won = sum(
+                l.won_amount for l in tender.line_ids
+                if l.result == 'won')
+            lost = sum(
+                l.amount_total for l in tender.line_ids
+                if l.result == 'lost')
+            total = won + lost
+            tender.won_total = won
+            tender.lost_total = lost
+            tender.agreed_total = total
+            tender.won_ratio = won / total if total else 0.0
+            tender.lost_ratio = lost / total if total else 0.0
 
     @api.constrains('state', 'lost_reason_id')
     def _check_lost_reason(self):

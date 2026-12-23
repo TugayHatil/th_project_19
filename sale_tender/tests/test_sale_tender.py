@@ -171,6 +171,37 @@ class TestSaleTender(TransactionCase):
         self._create_order(tender_id=self.tender.id)
         self.assertEqual(self.tender.state, "won")
 
+    def test_won_lost_amount_ratios(self):
+        product = self.env["product.product"].create({
+            "name": "Kazanılan Ürün", "sale_ok": True, "list_price": 100.0})
+        lost_line = self.env["sale.tender.line"].create({
+            "tender_id": self.tender.id,
+            "product_id": self.env["product.product"].create({
+                "name": "Kaybedilen Ürün", "sale_ok": True}).id,
+            "product_uom_qty": 10,
+            "lost_price": 40.0,
+        })
+        won_line = self.env["sale.tender.line"].create({
+            "tender_id": self.tender.id,
+            "product_id": product.id,
+            "product_uom_qty": 10,
+        })
+        order = self._create_order(
+            tender_id=self.tender.id,
+            order_line=[(0, 0, {
+                "product_id": product.id,
+                "product_uom_qty": 10,
+                "price_unit": 100.0,
+            })])
+        order.action_confirm()
+        self.assertEqual(lost_line.result, "lost")
+        self.assertEqual(won_line.result, "won")
+        self.assertEqual(won_line.won_amount, 1000.0)
+        self.assertEqual(self.tender.agreed_total, 1400.0)
+        self.assertAlmostEqual(self.tender.won_ratio, 1000 / 1400, places=4)
+        self.assertAlmostEqual(self.tender.lost_ratio, 400 / 1400, places=4)
+        self.assertAlmostEqual(won_line.amount_share, 1000 / 1400, places=4)
+
     def test_quotation_pricelist_from_tender_currency(self):
         usd = self.env["res.currency"].search([("name", "=", "USD")])
         pricelist = self.env["product.pricelist"].create({

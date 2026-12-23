@@ -83,6 +83,10 @@
                                    invisible="state != 'lost'"
                                    required="state == 'lost'"
                                    options="{'no_create': True}"/>
+                            <field name="won_ratio" widget="percentage"
+                                   readonly="1"/>
+                            <field name="lost_ratio" widget="percentage"
+                                   readonly="1"/>
                             <field name="company_id"
                                    groups="base.group_multi_company"
                                    options="{'no_create': True}"/>
@@ -106,6 +110,12 @@
                                     <field name="lost_price"/>
                                     <field name="currency_id" column_invisible="1"/>
                                     <field name="amount_total" widget="monetary"/>
+                                    <field name="won_amount" widget="monetary"/>
+                                    <field name="amount_share" widget="percentage"/>
+                                    <field name="result" widget="badge"
+                                           decoration-success="result == 'won'"
+                                           decoration-danger="result == 'lost'"
+                                           decoration-muted="result == 'pending'"/>
                                 </list>
                             </field>
                         </page>

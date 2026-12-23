@@ -344,3 +344,51 @@ msgstr "Tutar"
 #: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
 msgid "Para Birimi"
 msgstr "Para Birimi"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender_line__won_amount
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Kazanılan Tutar"
+msgstr "Kazanılan Tutar"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender_line__result
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Sonuç"
+msgstr "Sonuç"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender_line__amount_share
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Oran"
+msgstr "Oran"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender__won_ratio
+msgid "Kazanılan Oran"
+msgstr "Kazanılan Oran"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender__lost_ratio
+msgid "Kaybedilen Oran"
+msgstr "Kaybedilen Oran"
+
+#. module: sale_tender
+#: model:ir.model.fields.selection,name:sale_tender.selection__sale_tender_line__result__won
+msgid "Kazanıldı"
+msgstr "Kazanıldı"
+
+#. module: sale_tender
+#: model:ir.model.fields.selection,name:sale_tender.selection__sale_tender_line__result__lost
+msgid "Kaybedildi"
+msgstr "Kaybedildi"
+
+#. module: sale_tender
+#: model:ir.model.fields.selection,name:sale_tender.selection__sale_tender_line__result__pending
+msgid "Beklemede"
+msgstr "Beklemede"
+
+#. module: sale_tender
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Kazanılan / Kaybedilen Oran"
+msgstr "Kazanılan / Kaybedilen Oran"

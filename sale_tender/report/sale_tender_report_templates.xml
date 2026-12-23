@@ -53,6 +53,13 @@
                                 <strong>Kayıt Nedeni</strong>
                                 <div t-field="o.lost_reason_id"/>
                             </div>
+                            <div class="col" t-if="o.agreed_total">
+                                <strong>Kazanılan / Kaybedilen Oran</strong>
+                                <div>
+                                    <span t-out="'%.1f' % (o.won_ratio * 100)"/>% /
+                                    <span t-out="'%.1f' % (o.lost_ratio * 100)"/>%
+                                </div>
+                            </div>
                         </div>
 
                         <t t-if="o.description">
@@ -73,6 +80,9 @@
                                         <th>Kayıp Nedeni</th>
                                         <th class="text-end">Kaybedilen Fiyat</th>
                                         <th class="text-end">Toplam Tutar</th>
+                                        <th class="text-end">Kazanılan Tutar</th>
+                                        <th class="text-end">Oran</th>
+                                        <th>Sonuç</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -84,6 +94,9 @@
                                         <td><span t-field="tl.lost_reason_id"/></td>
                                         <td class="text-end"><span t-field="tl.lost_price" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
                                         <td class="text-end"><span t-field="tl.amount_total" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                        <td class="text-end"><span t-field="tl.won_amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                        <td class="text-end"><span t-out="'%.1f' % (tl.amount_share * 100)"/>%</td>
+                                        <td><span t-field="tl.result"/></td>
                                     </tr>
                                 </tbody>
                             </table>
