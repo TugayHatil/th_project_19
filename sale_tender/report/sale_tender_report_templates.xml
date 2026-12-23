@@ -88,7 +88,7 @@
                                 <tbody>
                                     <tr t-foreach="tlines" t-as="tl">
                                         <td><span t-field="tl.product_id"/></td>
-                                        <td class="text-end"><span t-field="tl.product_uom_qty"/></td>
+                                        <td class="text-end"><span t-field="tl.product_uom_qty" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 0}"/></td>
                                         <td><span t-field="tl.product_uom_id"/></td>
                                         <td><span t-field="tl.competitor_id"/></td>
                                         <td><span t-field="tl.lost_reason_id"/></td>
@@ -126,7 +126,7 @@
                                     <tbody>
                                         <tr t-foreach="order.order_line.filtered(lambda l: not l.display_type)" t-as="ol">
                                             <td><span t-field="ol.product_id"/></td>
-                                            <td class="text-end"><span t-field="ol.product_uom_qty"/></td>
+                                            <td class="text-end"><span t-field="ol.product_uom_qty" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 0}"/></td>
                                             <td><span t-field="ol.product_uom_id"/></td>
                                             <td class="text-end"><span t-field="ol.price_unit" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
                                             <td class="text-end"><span t-field="ol.price_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
