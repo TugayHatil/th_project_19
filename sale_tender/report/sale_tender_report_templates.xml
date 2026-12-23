@@ -57,7 +57,7 @@
 
                         <t t-if="o.description">
                             <h4>Açıklama</h4>
-                            <p t-field="o.description" style="white-space: pre-wrap;"/>
+                            <p t-field="o.description"/>
                         </t>
 
                         <t t-set="tlines" t-value="o.line_ids.sorted('sequence')"/>
