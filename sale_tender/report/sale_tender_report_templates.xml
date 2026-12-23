@@ -56,31 +56,67 @@
                             <p t-field="o.description" style="white-space: pre-wrap;"/>
                         </t>
 
-                        <t t-set="orders" t-value="o.sale_order_ids.sorted('date_order')"/>
-                        <t t-if="orders">
-                            <h4>Teklifler</h4>
+                        <t t-set="tlines" t-value="o.line_ids.sorted('sequence')"/>
+                        <t t-if="tlines">
+                            <h4>İhale Satırları</h4>
                             <table class="table table-sm o_main_table">
                                 <thead>
                                     <tr>
-                                        <th>Teklif No</th>
-                                        <th>Müşteri</th>
-                                        <th>Tarih</th>
-                                        <th>Satış Türü</th>
-                                        <th class="text-end">Tutar</th>
-                                        <th>Durum</th>
+                                        <th>Ürün</th>
+                                        <th class="text-end">Miktar</th>
+                                        <th>Birim</th>
+                                        <th>Rakip</th>
+                                        <th>Kayıp Nedeni</th>
+                                        <th class="text-end">Kaybedilen Fiyat</th>
+                                        <th class="text-end">Toplam Tutar</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr t-foreach="orders" t-as="order">
-                                        <td><span t-field="order.name"/></td>
-                                        <td><span t-field="order.partner_id"/></td>
-                                        <td><span t-field="order.date_order"/></td>
-                                        <td><span t-field="order.so_type_id"/></td>
-                                        <td class="text-end"><span t-field="order.amount_total"/></td>
-                                        <td><span t-field="order.state"/></td>
+                                    <tr t-foreach="tlines" t-as="tl">
+                                        <td><span t-field="tl.product_id"/></td>
+                                        <td class="text-end"><span t-field="tl.product_uom_qty"/></td>
+                                        <td><span t-field="tl.product_uom_id"/></td>
+                                        <td><span t-field="tl.competitor_id"/></td>
+                                        <td><span t-field="tl.lost_reason_id"/></td>
+                                        <td class="text-end"><span t-field="tl.lost_price"/></td>
+                                        <td class="text-end"><span t-field="tl.amount_total"/></td>
                                     </tr>
                                 </tbody>
                             </table>
+                        </t>
+
+                        <t t-set="orders" t-value="o.sale_order_ids.sorted('date_order')"/>
+                        <t t-if="orders">
+                            <h4>Teklifler</h4>
+                            <div t-foreach="orders" t-as="order" class="mb-3">
+                                <h5>
+                                    <span t-field="order.name"/>
+                                    <small class="text-muted">
+                                        — <span t-field="order.state"/>,
+                                        <span t-field="order.date_order"/>
+                                    </small>
+                                </h5>
+                                <table class="table table-sm o_main_table">
+                                    <thead>
+                                        <tr>
+                                            <th>Ürün</th>
+                                            <th class="text-end">Miktar</th>
+                                            <th>Birim</th>
+                                            <th class="text-end">Birim Fiyat</th>
+                                            <th class="text-end">Tutar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="order.order_line.filtered(lambda l: not l.display_type)" t-as="ol">
+                                            <td><span t-field="ol.product_id"/></td>
+                                            <td class="text-end"><span t-field="ol.product_uom_qty"/></td>
+                                            <td><span t-field="ol.product_uom_id"/></td>
+                                            <td class="text-end"><span t-field="ol.price_unit"/></td>
+                                            <td class="text-end"><span t-field="ol.price_total"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </t>
                     </div>
                 </t>

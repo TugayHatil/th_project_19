@@ -280,3 +280,61 @@ msgstr "Renk"
 #: model_terms:ir.ui.view,arch_db:sale_tender.sale_tender_tag_list
 msgid "İhale Etiketleri"
 msgstr "İhale Etiketleri"
+
+#. module: sale_tender
+#: model:ir.model,name:sale_tender.model_sale_tender_line
+msgid "İhale Satırı"
+msgstr "İhale Satırı"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender__line_ids
+#: model_terms:ir.ui.view,arch_db:sale_tender.sale_tender_form
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "İhale Satırları"
+msgstr "İhale Satırları"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender_line__competitor_id
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Rakip"
+msgstr "Rakip"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender_line__lost_reason_id
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Kayıp Nedeni"
+msgstr "Kayıp Nedeni"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender_line__lost_price
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Kaybedilen Fiyat"
+msgstr "Kaybedilen Fiyat"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender_line__amount_total
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Toplam Tutar"
+msgstr "Toplam Tutar"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender_line__product_uom_qty
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Miktar"
+msgstr "Miktar"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender_line__product_uom_id
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Birim"
+msgstr "Birim"
+
+#. module: sale_tender
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Birim Fiyat"
+msgstr "Birim Fiyat"
+
+#. module: sale_tender
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Tutar"
+msgstr "Tutar"

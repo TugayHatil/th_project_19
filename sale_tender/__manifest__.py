@@ -15,6 +15,12 @@ Satış > Yapılandırma > İhale Etiketleri altında yönetilir. Kaybedildi
 durumunda kayıt nedeni seçimi zorunludur; nedenler yine Yapılandırma
 altındadır.
 
+İhale Satırları sekmesinde ürün, miktar, rakip, kayıp nedeni, kaybedilen
+fiyat ve toplam tutar tutulur. "Teklif Oluştur" butonu satırlardaki
+ürün ve miktarları yeni teklifin sipariş satırlarına otomatik taşır.
+İhale PDF çıktısında her teklifin ürün satırları teklif bazında gruplu
+olarak listelenir.
+
 İhale formundaki Teklifler smart button'u bağlı satış tekliflerini
 (arşivli revizyonlar dahil) listeler; Teklif Oluştur butonu müşteri,
 satış türü (İhale), ihale bağlantısı ve sorumlu bilgileri önceden dolu
@@ -34,7 +40,7 @@ grubu salt okunur erişim, İhale Yöneticisi grubu tam yetki sağlar.""",
     'website': "https://projet.solutions",
 
     'category': 'Sales/Sales',
-    'version': '19.0.1.6.0',
+    'version': '19.0.1.7.0',
 
     'depends': [
         'sale',

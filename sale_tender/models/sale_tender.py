@@ -43,6 +43,8 @@ class SaleTender(models.Model):
         'res.company', string='Şirket', required=True, index=True,
         default=lambda self: self.env.company)
     active = fields.Boolean(string='Aktif', default=True)
+    line_ids = fields.One2many(
+        'sale.tender.line', 'tender_id', string='İhale Satırları')
     sale_order_ids = fields.One2many(
         'sale.order', 'tender_id', string='Teklifler',
         context={'active_test': False})
@@ -103,12 +105,20 @@ class SaleTender(models.Model):
 
     def _get_quotation_context(self):
         tender_type = self._get_tender_order_type()
-        return {
+        ctx = {
             'default_partner_id': self.partner_id.id,
             'default_so_type_id': tender_type.id if tender_type else False,
             'default_tender_id': self.id,
             'default_user_id': self.user_id.id,
         }
+        if self.line_ids:
+            ctx['default_order_line'] = [
+                (0, 0, {
+                    'product_id': line.product_id.id,
+                    'product_uom_qty': line.product_uom_qty,
+                    'product_uom_id': line.product_uom_id.id,
+                }) for line in self.line_ids]
+        return ctx
 
     def action_create_quotation(self):
         self.ensure_one()

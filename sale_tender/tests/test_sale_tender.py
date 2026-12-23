@@ -139,6 +139,29 @@ class TestSaleTender(TransactionCase):
         self.assertIn(tag1, self.tender.tag_ids)
         self.assertIn(tag2, self.tender.tag_ids)
 
+    def test_tender_lines_and_quotation_context(self):
+        product = self.env["product.product"].create({
+            "name": "İhale Ürünü", "sale_ok": True})
+        tag = self.env["sale.tender.tag"].create({"name": "Rakip X"})
+        reason = self.env["sale.tender.lost.reason"].create({
+            "name": "Fiyat"})
+        line = self.env["sale.tender.line"].create({
+            "tender_id": self.tender.id,
+            "product_id": product.id,
+            "product_uom_qty": 5,
+            "competitor_id": tag.id,
+            "lost_reason_id": reason.id,
+            "lost_price": 100.0,
+        })
+        self.assertIn(line, self.tender.line_ids)
+        self.assertEqual(line.product_uom_id, product.uom_id)
+        self.assertEqual(line.amount_total, 500.0)
+        ctx = self.tender._get_quotation_context()
+        defaults = ctx.get("default_order_line")
+        self.assertEqual(len(defaults), 1)
+        self.assertEqual(defaults[0][2]["product_id"], product.id)
+        self.assertEqual(defaults[0][2]["product_uom_qty"], 5)
+
     def test_tender_manager_full_access(self):
         user = self.env["res.users"].create({
             "name": "İhale Yönetici",
