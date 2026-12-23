@@ -93,9 +93,9 @@ msgid "Sorumlu"
 msgstr "Sorumlu"
 
 #. module: sale_tender
-#: model:ir.model.fields,field_description:sale_tender.field_sale_tender__competitor_ids
-msgid "Rakipler"
-msgstr "Rakipler"
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender__tag_ids
+msgid "Etiketler"
+msgstr "Etiketler"
 
 #. module: sale_tender
 #: model:ir.model.fields,field_description:sale_tender.field_sale_tender__lost_reason_id
@@ -259,3 +259,24 @@ msgstr "Seçilen ihale (%(tender)s), teklif müşterisiyle eşleşmiyor. Yalnız
 #: model:ir.actions.report,name:sale_tender.action_report_sale_tender
 msgid "İhale"
 msgstr "İhale"
+
+#. module: sale_tender
+#: model:ir.model,name:sale_tender.model_sale_tender_tag
+msgid "İhale Etiketi"
+msgstr "İhale Etiketi"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender_tag__name
+msgid "Etiket"
+msgstr "Etiket"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender_tag__color
+msgid "Renk"
+msgstr "Renk"
+
+#. module: sale_tender
+#: model:ir.ui.menu,name:sale_tender.menu_sale_tender_tag
+#: model_terms:ir.ui.view,arch_db:sale_tender.sale_tender_tag_list
+msgid "İhale Etiketleri"
+msgstr "İhale Etiketleri"

@@ -37,11 +37,11 @@
                                 <strong>Durum</strong>
                                 <div t-field="o.state"/>
                             </div>
-                            <div class="col" t-if="o.competitor_ids">
-                                <strong>Rakipler</strong>
+                            <div class="col" t-if="o.tag_ids">
+                                <strong>Etiketler</strong>
                                 <div>
-                                    <t t-foreach="o.competitor_ids" t-as="comp">
-                                        <span t-field="comp.name"/><t t-if="not comp_last">, </t>
+                                    <t t-foreach="o.tag_ids" t-as="tag">
+                                        <span t-field="tag.name"/><t t-if="not tag_last">, </t>
                                     </t>
                                 </div>
                             </div>

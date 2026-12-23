@@ -8,10 +8,12 @@
 
 Satış > Siparişler altında İhaleler menüsü ekler. Her ihale için ihale
 numarası, adı, müşteri, tarihler, tıklanabilir aşamalar (Hazırlık /
-Teklif Verildi / Kazanıldı / Kaybedildi / İptal), sorumlu, rakipler
-(kontak etiketleri), açıklama ve chatter ekleri içeren bağımsız bir
-ihale kaydı tutulur. Kaybedildi durumunda kayıt nedeni seçimi zorunludur;
-nedenler Satış > Yapılandırma altında yönetilir.
+Teklif Verildi / Kazanıldı / Kaybedildi / İptal), sorumlu, çoklu etiket
+seçimi, açıklama ve chatter ekleri içeren bağımsız bir
+ihale kaydı tutulur. İhalelere renkli etiketler atanabilir; etiketler
+Satış > Yapılandırma > İhale Etiketleri altında yönetilir. Kaybedildi
+durumunda kayıt nedeni seçimi zorunludur; nedenler yine Yapılandırma
+altındadır.
 
 İhale formundaki Teklifler smart button'u bağlı satış tekliflerini
 (arşivli revizyonlar dahil) listeler; Teklif Oluştur butonu müşteri,
@@ -32,7 +34,7 @@ grubu salt okunur erişim, İhale Yöneticisi grubu tam yetki sağlar.""",
     'website': "https://projet.solutions",
 
     'category': 'Sales/Sales',
-    'version': '19.0.1.5.0',
+    'version': '19.0.1.6.0',
 
     'depends': [
         'sale',
@@ -47,6 +49,7 @@ grubu salt okunur erişim, İhale Yöneticisi grubu tam yetki sağlar.""",
         'views/sale_tender_views.xml',
         'views/sale_order_views.xml',
         'views/sale_tender_lost_reason_views.xml',
+        'views/sale_tender_tag_views.xml',
         'views/sale_tender_menus.xml',
         'report/sale_tender_report_templates.xml',
         'report/sale_tender_report.xml',

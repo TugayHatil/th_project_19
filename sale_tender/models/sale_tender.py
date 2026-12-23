@@ -32,9 +32,9 @@ class SaleTender(models.Model):
     user_id = fields.Many2one(
         'res.users', string='Sorumlu', index=True, tracking=True,
         default=lambda self: self.env.user)
-    competitor_ids = fields.Many2many(
-        'res.partner', 'sale_tender_competitor_partner_rel', 'tender_id',
-        'partner_id', string='Rakipler', check_company=True)
+    tag_ids = fields.Many2many(
+        'sale.tender.tag', 'sale_tender_tag_rel', 'tender_id', 'tag_id',
+        string='Etiketler')
     lost_reason_id = fields.Many2one(
         'sale.tender.lost.reason', string='Kayıt Nedeni', tracking=True,
         ondelete='restrict', copy=False)

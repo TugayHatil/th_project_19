@@ -14,7 +14,8 @@
                 <field name="tender_date"/>
                 <field name="bid_deadline" optional="show"/>
                 <field name="user_id" widget="many2one_avatar_user"/>
-                <field name="competitor_ids" widget="many2many_tags"
+                <field name="tag_ids" widget="many2many_tags"
+                       options="{'color_field': 'color'}"
                        optional="hide"/>
                 <field name="sale_order_count" string="Teklifler"
                        optional="show"/>
@@ -73,9 +74,9 @@
                         </group>
                         <group string="Ek Bilgiler">
                             <field name="user_id"/>
-                            <field name="competitor_ids" widget="many2many_tags"
-                                   context="{'default_is_company': True}"
-                                   placeholder="Rakip ekle"/>
+                            <field name="tag_ids" widget="many2many_tags"
+                                   options="{'color_field': 'color'}"
+                                   placeholder="Etiket ekle"/>
                             <field name="lost_reason_id"
                                    invisible="state != 'lost'"
                                    required="state == 'lost'"

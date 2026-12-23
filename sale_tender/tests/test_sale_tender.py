@@ -132,11 +132,12 @@ class TestSaleTender(TransactionCase):
         self.tender.write({"state": "draft"})
         self.assertFalse(self.tender.lost_reason_id)
 
-    def test_competitors_tags(self):
-        competitor = self.env["res.partner"].create({
-            "name": "Rakip A.Ş.", "is_company": True})
-        self.tender.competitor_ids = [(4, competitor.id)]
-        self.assertIn(competitor, self.tender.competitor_ids)
+    def test_tender_tags(self):
+        tag1 = self.env["sale.tender.tag"].create({"name": "Kamu"})
+        tag2 = self.env["sale.tender.tag"].create({"name": "Özel"})
+        self.tender.tag_ids = [(4, tag1.id), (4, tag2.id)]
+        self.assertIn(tag1, self.tender.tag_ids)
+        self.assertIn(tag2, self.tender.tag_ids)
 
     def test_tender_manager_full_access(self):
         user = self.env["res.users"].create({

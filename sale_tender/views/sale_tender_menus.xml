@@ -7,6 +7,12 @@
               action="action_sale_tender"
               groups="sale_tender.group_tender_user"
               sequence="25"/>
+    <!-- İhale Etiketleri: Satış > Yapılandırma altında -->
+    <menuitem id="menu_sale_tender_tag"
+              name="İhale Etiketleri"
+              parent="sale.menu_sale_config"
+              action="action_sale_tender_tag"
+              sequence="34"/>
     <!-- İhale Kayıt Nedenleri: Satış > Yapılandırma altında -->
     <menuitem id="menu_sale_tender_lost_reason"
               name="İhale Kayıt Nedenleri"
