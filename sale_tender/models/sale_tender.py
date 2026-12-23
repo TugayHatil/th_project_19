@@ -114,6 +114,11 @@ class SaleTender(models.Model):
             'default_tender_id': self.id,
             'default_user_id': self.user_id.id,
         }
+        if self.currency_id != self.company_id.currency_id:
+            pricelist = self.env['product.pricelist'].search(
+                [('currency_id', '=', self.currency_id.id)], limit=1)
+            if pricelist:
+                ctx['default_pricelist_id'] = pricelist.id
         if self.line_ids:
             ctx['default_order_line'] = [
                 (0, 0, {

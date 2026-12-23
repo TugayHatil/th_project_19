@@ -162,6 +162,17 @@ class TestSaleTender(TransactionCase):
         self.assertEqual(defaults[0][2]["product_id"], product.id)
         self.assertEqual(defaults[0][2]["product_uom_qty"], 5)
 
+    def test_quotation_pricelist_from_tender_currency(self):
+        usd = self.env["res.currency"].search([("name", "=", "USD")])
+        pricelist = self.env["product.pricelist"].create({
+            "name": "USD Test", "currency_id": usd.id})
+        self.tender.currency_id = usd
+        ctx = self.tender._get_quotation_context()
+        self.assertEqual(ctx.get("default_pricelist_id"), pricelist.id)
+        self.tender.currency_id = self.env.company.currency_id
+        ctx = self.tender._get_quotation_context()
+        self.assertNotIn("default_pricelist_id", ctx)
+
     def test_tender_manager_full_access(self):
         user = self.env["res.users"].create({
             "name": "İhale Yönetici",
