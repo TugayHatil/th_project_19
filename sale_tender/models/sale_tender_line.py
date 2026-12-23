@@ -29,8 +29,7 @@ class SaleTenderLine(models.Model):
     amount_total = fields.Monetary(
         string='Toplam Tutar', compute='_compute_amount_total')
     currency_id = fields.Many2one(
-        'res.currency', related='tender_id.company_id.currency_id',
-        store=True)
+        'res.currency', related='tender_id.currency_id', store=True)
 
     @api.depends('product_id')
     def _compute_product_uom(self):

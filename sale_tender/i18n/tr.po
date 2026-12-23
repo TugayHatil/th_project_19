@@ -338,3 +338,9 @@ msgstr "Birim Fiyat"
 #: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
 msgid "Tutar"
 msgstr "Tutar"
+
+#. module: sale_tender
+#: model:ir.model.fields,field_description:sale_tender.field_sale_tender__currency_id
+#: model_terms:ir.ui.view,arch_db:sale_tender.report_sale_tender_document
+msgid "Para Birimi"
+msgstr "Para Birimi"

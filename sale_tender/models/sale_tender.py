@@ -38,7 +38,10 @@ class SaleTender(models.Model):
     lost_reason_id = fields.Many2one(
         'sale.tender.lost.reason', string='Kayıt Nedeni', tracking=True,
         ondelete='restrict', copy=False)
-    description = fields.Text(string='Açıklama')
+    currency_id = fields.Many2one(
+        'res.currency', string='Para Birimi', required=True, index=True,
+        default=lambda self: self.env.company.currency_id)
+    description = fields.Html(string='Açıklama')
     company_id = fields.Many2one(
         'res.company', string='Şirket', required=True, index=True,
         default=lambda self: self.env.company)

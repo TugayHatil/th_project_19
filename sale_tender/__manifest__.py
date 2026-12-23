@@ -40,7 +40,7 @@ grubu salt okunur erişim, İhale Yöneticisi grubu tam yetki sağlar.""",
     'website': "https://projet.solutions",
 
     'category': 'Sales/Sales',
-    'version': '19.0.1.7.0',
+    'version': '19.0.1.8.0',
 
     'depends': [
         'sale',

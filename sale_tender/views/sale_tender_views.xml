@@ -71,6 +71,8 @@
                             <field name="partner_id"/>
                             <field name="tender_date"/>
                             <field name="bid_deadline"/>
+                            <field name="currency_id"
+                                   options="{'no_create': True}"/>
                         </group>
                         <group string="Ek Bilgiler">
                             <field name="user_id"/>
@@ -86,10 +88,8 @@
                                    options="{'no_create': True}"/>
                         </group>
                     </group>
-                    <group string="Açıklama">
-                        <field name="description" nolabel="1"
-                               placeholder="İhale hakkında genel açıklamalar"/>
-                    </group>
+                    <field name="description" widget="html"
+                           placeholder="İhale hakkında genel açıklamalar"/>
                     <notebook>
                         <page string="İhale Satırları" name="tender_lines">
                             <field name="line_ids">
