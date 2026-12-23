@@ -4,6 +4,25 @@
          bu inherit hem teklif hem proforma çıktısını kapsar -->
     <template id="report_saleorder_document_inherit_bank"
               inherit_id="sale.report_saleorder_document">
+        <!-- Teslim Tarihi kolonu: sale_line_delivery_date kuruluysa
+             (delivery_date alanı varsa) satırlarda tarih gösterilir -->
+        <xpath expr="//t[@t-set='display_taxes']" position="after">
+            <t t-set="show_delivery_date" t-value="'delivery_date' in lines_to_report._fields"/>
+        </xpath>
+        <xpath expr="//th[@name='th_subtotal']" position="before">
+            <th t-if="show_delivery_date" name="th_delivery_date" class="text-end text-nowrap">
+                <t t-set="colspan_count" t-value="colspan_count + 1"/>
+                <span>Delivery Date</span>
+            </th>
+        </xpath>
+        <xpath expr="//td[@name='td_product_subtotal']" position="before">
+            <td t-if="show_delivery_date" name="td_product_delivery_date" class="text-end text-nowrap">
+                <span t-field="line.delivery_date"/>
+            </td>
+        </xpath>
+        <xpath expr="//td[@name='td_section_group_total']" position="before">
+            <td t-if="show_delivery_date" name="td_section_group_delivery_date"/>
+        </xpath>
         <xpath expr="//span[@name='order_note']/parent::div" position="after">
             <t t-set="bank_lines" t-value="doc.bank_line_ids.filtered('show_on_report')"/>
             <t t-if="bank_lines">

@@ -113,3 +113,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_quotation_banks.view_order_form_inherit_bank
 msgid "Bank Information"
 msgstr "Banka Bilgileri"
+
+#. module: sale_quotation_banks
+#: model_terms:ir.ui.view,arch_db:sale_quotation_banks.report_saleorder_document_inherit_bank
+msgid "Delivery Date"
+msgstr "Teslim Tarihi"
