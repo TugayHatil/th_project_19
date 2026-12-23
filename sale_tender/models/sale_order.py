@@ -22,6 +22,14 @@ class SaleOrder(models.Model):
         return self.env.ref(
             'sale_tender.sale_order_type_tender', raise_if_not_found=False)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        orders = super().create(vals_list)
+        # İhaleye teklif oluşturulunca aşamayı "Teklif Verildi"ye çek
+        orders.tender_id.filtered(
+            lambda t: t.state == 'draft').state = 'bid_submitted'
+        return orders
+
     @api.constrains('so_type_id', 'tender_id', 'partner_id')
     def _check_tender_required(self):
         tender_type = self._get_tender_order_type()

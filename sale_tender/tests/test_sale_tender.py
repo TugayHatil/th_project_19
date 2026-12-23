@@ -162,6 +162,15 @@ class TestSaleTender(TransactionCase):
         self.assertEqual(defaults[0][2]["product_id"], product.id)
         self.assertEqual(defaults[0][2]["product_uom_qty"], 5)
 
+    def test_quotation_creation_advances_tender_state(self):
+        self.assertEqual(self.tender.state, "draft")
+        self._create_order(tender_id=self.tender.id)
+        self.assertEqual(self.tender.state, "bid_submitted")
+        # tamamlanmış/iptal ihalenin aşaması değişmez
+        self.tender.write({"state": "won"})
+        self._create_order(tender_id=self.tender.id)
+        self.assertEqual(self.tender.state, "won")
+
     def test_quotation_pricelist_from_tender_currency(self):
         usd = self.env["res.currency"].search([("name", "=", "USD")])
         pricelist = self.env["product.pricelist"].create({

@@ -8,7 +8,7 @@
 
 Satış > Siparişler altında İhaleler menüsü ekler. Her ihale için ihale
 numarası, adı, müşteri, tarihler, tıklanabilir aşamalar (Hazırlık /
-Teklif Verildi / Kazanıldı / Kaybedildi / İptal), sorumlu, çoklu etiket
+Teklif Verildi / Tamamlandı / Kaybedildi / İptal), sorumlu, çoklu etiket
 seçimi, açıklama ve chatter ekleri içeren bağımsız bir
 ihale kaydı tutulur. İhalelere renkli etiketler atanabilir; etiketler
 Satış > Yapılandırma > İhale Etiketleri altında yönetilir. Kaybedildi
@@ -40,7 +40,7 @@ grubu salt okunur erişim, İhale Yöneticisi grubu tam yetki sağlar.""",
     'website': "https://projet.solutions",
 
     'category': 'Sales/Sales',
-    'version': '19.0.1.9.0',
+    'version': '19.0.1.10.0',
 
     'depends': [
         'sale',

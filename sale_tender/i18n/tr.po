@@ -74,8 +74,8 @@ msgstr "Teklif Verildi"
 
 #. module: sale_tender
 #: model:ir.model.fields.selection,name:sale_tender.selection__sale_tender__state__won
-msgid "Kazanıldı"
-msgstr "Kazanıldı"
+msgid "Tamamlandı"
+msgstr "Tamamlandı"
 
 #. module: sale_tender
 #: model:ir.model.fields.selection,name:sale_tender.selection__sale_tender__state__lost

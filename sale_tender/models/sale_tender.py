@@ -24,7 +24,7 @@ class SaleTender(models.Model):
     state = fields.Selection([
         ('draft', 'Hazırlık'),
         ('bid_submitted', 'Teklif Verildi'),
-        ('won', 'Kazanıldı'),
+        ('won', 'Tamamlandı'),
         ('lost', 'Kaybedildi'),
         ('cancel', 'İptal'),
     ], string='Durum', default='draft', required=True, tracking=True,

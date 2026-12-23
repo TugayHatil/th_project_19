@@ -129,7 +129,7 @@
                         domain="[('state', '=', 'draft')]"/>
                 <filter name="bid_submitted" string="Teklif Verildi"
                         domain="[('state', '=', 'bid_submitted')]"/>
-                <filter name="won" string="Kazanıldı"
+                <filter name="won" string="Tamamlandı"
                         domain="[('state', '=', 'won')]"/>
                 <filter name="lost" string="Kaybedildi"
                         domain="[('state', '=', 'lost')]"/>
