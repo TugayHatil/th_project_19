@@ -50,3 +50,18 @@ msgstr "Sipariş Oluştur"
 #: model:ir.model.fields,field_description:purchase_request_view_custom.field_purchase_request_line__remaining_qty
 msgid "Remaining Quantity"
 msgstr "Kalan Miktar"
+
+#. module: purchase_request_view_custom
+#: model:ir.model.fields,field_description:purchase_request_view_custom.field_purchase_request_line__production_supervisor_no
+msgid "Production Supervisor No"
+msgstr "Üretim Sorumlusu No"
+
+#. module: purchase_request_view_custom
+#: model:ir.model.fields,field_description:purchase_request_view_custom.field_purchase_request_line__default_code
+msgid "Internal Reference"
+msgstr "İç Referans"
+
+#. module: purchase_request_view_custom
+#: model:ir.model.fields,field_description:purchase_request_view_custom.field_purchase_request_line__product_name
+msgid "Product Name"
+msgstr "Ürün Adı"

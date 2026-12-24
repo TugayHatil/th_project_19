@@ -61,7 +61,13 @@
         <field name="inherit_id" ref="purchase_request.purchase_request_line_tree"/>
         <field name="arch" type="xml">
             <xpath expr="//list/field[@name='estimated_cost']" position="attributes">
-                <attribute name="column_invisible">1</attribute>
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='assigned_to']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='product_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
             </xpath>
             <xpath expr="//list/field[@name='purchased_qty']" position="attributes">
                 <attribute name="column_invisible">1</attribute>
@@ -78,6 +84,14 @@
             <xpath expr="//list/field[@name='requested_by']" position="after">
                 <field name="purchase_group" optional="show"/>
                 <field name="mip_no" optional="show"/>
+            </xpath>
+            <xpath expr="//list/field[@name='product_id']" position="after">
+                <field name="default_code" optional="show"/>
+                <field name="product_name" optional="show"/>
+                <field name="production_supervisor_no" optional="hide"/>
+            </xpath>
+            <xpath expr="//list/field[@name='date_required']" position="after">
+                <field name="create_date" optional="hide"/>
             </xpath>
             <xpath expr="//list/field[@name='product_qty']" position="after">
                 <field name="remaining_qty" optional="hide"/>
