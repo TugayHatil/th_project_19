@@ -5,7 +5,8 @@
         <field name="name">product.field.authorization.list</field>
         <field name="model">product.field.authorization</field>
         <field name="arch" type="xml">
-            <list string="Ürün Kartı Alan Yetkilendirmeleri">
+            <list string="Kart Alan Yetkilendirmeleri">
+                <field name="card_target"/>
                 <field name="group_id"/>
                 <field name="field_ids" widget="many2many_tags"/>
                 <field name="active" widget="boolean_toggle"/>
@@ -17,10 +18,11 @@
         <field name="name">product.field.authorization.form</field>
         <field name="model">product.field.authorization</field>
         <field name="arch" type="xml">
-            <form string="Ürün Kartı Alan Yetkilendirmesi">
+            <form string="Kart Alan Yetkilendirmesi">
                 <sheet>
                     <group>
                         <group>
+                            <field name="card_target"/>
                             <field name="group_id"/>
                         </group>
                         <group>
@@ -40,8 +42,9 @@
         <field name="name">product.field.authorization.search</field>
         <field name="model">product.field.authorization</field>
         <field name="arch" type="xml">
-            <search string="Ürün Kartı Alan Yetkilendirmeleri">
+            <search string="Kart Alan Yetkilendirmeleri">
                 <field name="group_id"/>
+                <field name="card_target"/>
                 <filter name="inactive" string="Pasif"
                         domain="[('active', '=', False)]"/>
                 <separator/>

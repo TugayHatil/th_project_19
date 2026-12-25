@@ -2,14 +2,22 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
 
-MANAGED_MODELS = ('product.template', 'product.product')
+TARGET_MODELS = {
+    'product': ('product.template', 'product.product'),
+    'bom': ('mrp.bom',),
+}
+MANAGED_MODELS = tuple(m for models_ in TARGET_MODELS.values()
+                       for m in models_)
 
 
 class ProductFieldAuthorization(models.Model):
     _name = 'product.field.authorization'
-    _description = 'Ürün Kartı Alan Yetkilendirmesi'
-    _order = 'group_id, id'
+    _description = 'Kart Alan Yetkilendirmesi'
+    _order = 'card_target, group_id, id'
 
+    card_target = fields.Selection(
+        [('product', 'Ürün Kartı'), ('bom', 'Reçete Kartı')],
+        string='Kart Tipi', required=True, default='product')
     group_id = fields.Many2one(
         'res.groups', string='Yetkili Grup', required=True,
         ondelete='cascade')
@@ -20,6 +28,19 @@ class ProductFieldAuthorization(models.Model):
             ('ttype', 'not in', ['one2many', 'binary']),
         ])
     active = fields.Boolean(string='Aktif', default=True)
+
+    @api.constrains('field_ids', 'card_target')
+    def _check_target_models(self):
+        for rec in self:
+            allowed = TARGET_MODELS[rec.card_target]
+            wrong = rec.field_ids.filtered(
+                lambda f: f.model not in allowed)
+            if wrong:
+                raise ValidationError(_(
+                    'Seçilen kart tipi ile uyumsuz alanlar: %s',
+                    ', '.join(
+                        '%s (%s)' % (f.field_description, f.model)
+                        for f in wrong)))
 
     @api.constrains('field_ids', 'active')
     def _check_field_uniqueness(self):

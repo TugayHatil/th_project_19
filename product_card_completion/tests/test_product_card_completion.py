@@ -312,3 +312,51 @@ class TestProductCardCompletion(TransactionCase):
                 'product_id': self.variant.id,
                 'product_qty': 1,
             })
+
+    # ------------------------------------------------- bom card ----------
+
+    def test_40_bom_target_field_constraint(self):
+        bom_field = self.env['ir.model.fields'].search(
+            [('model', '=', 'mrp.bom'), ('name', '=', 'code')])
+        with self.assertRaises(ValidationError):
+            self.env['product.field.authorization'].create({
+                'group_id': self.group_a.id,
+                'card_target': 'product',
+                'field_ids': [(6, 0, [bom_field.id])],
+            })
+
+    def test_41_bom_completion_and_mo_block(self):
+        bom_field = self.env['ir.model.fields'].search(
+            [('model', '=', 'mrp.bom'), ('name', '=', 'code')])
+        definition = self.env['product.field.authorization'].create({
+            'group_id': self.group_b.id,
+            'card_target': 'bom',
+            'field_ids': [(6, 0, [bom_field.id])],
+        })
+        product = self.env['product.template'].create({
+            'name': 'PCC Bom Product', 'type': 'consu',
+            'weight': 1.0, 'volume': 1.0})
+        product.product_variant_id.write({'barcode': 'PCC-BOM-P'})
+        bom = self.env['mrp.bom'].create({
+            'product_tmpl_id': product.id,
+            'product_qty': 1,
+        })
+        self.assertEqual(bom.auth_status, 'not_started')
+        self.assertFalse(bom.auth_is_complete)
+        self.assertTrue(bom.auth_missing_fields)
+        # eksik reçeteyle üretim emri açılamaz
+        with self.assertRaises(UserError):
+            self.env['mrp.production'].create({
+                'product_id': product.product_variant_id.id,
+                'product_qty': 1,
+                'bom_id': bom.id,
+            })
+        bom.write({'code': 'PCC-BOM-1'})
+        self.assertTrue(bom.auth_is_complete)
+        mo = self.env['mrp.production'].create({
+            'product_id': product.product_variant_id.id,
+            'product_qty': 1,
+            'bom_id': bom.id,
+        })
+        self.assertTrue(mo)
+        definition.unlink()

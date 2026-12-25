@@ -7,8 +7,14 @@
               action="product_card_tracking_action"
               sequence="10"/>
 
+    <menuitem id="menu_bom_card_tracking_root"
+              name="Reçete Kartı Takip"
+              parent="mrp.menu_mrp_bom"
+              action="bom_card_tracking_action"
+              sequence="10"/>
+
     <menuitem id="menu_product_field_authorization"
-              name="Ürün Kartı Alan Yetkilendirmeleri"
+              name="Kart Alan Yetkilendirmeleri"
               parent="stock.menu_stock_config_settings"
               action="product_field_authorization_action"
               sequence="30"/>

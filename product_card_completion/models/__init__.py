@@ -12,3 +12,5 @@ from . import purchase_request_line
 from . import stock_picking
 from . import stock_move
 from . import mrp_production
+from . import mrp_bom
+from . import mrp_unbuild

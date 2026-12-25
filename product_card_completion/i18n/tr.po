@@ -170,3 +170,55 @@ msgstr "Grup"
 #: code:addons/product_card_completion/models/product_card_mixin.py:0
 msgid "Durum"
 msgstr "Durum"
+
+#. module: product_card_completion
+msgid "Kart Tipi"
+msgstr "Kart Tipi"
+
+#. module: product_card_completion
+msgid "Ürün Kartı"
+msgstr "Ürün Kartı"
+
+#. module: product_card_completion
+msgid "Reçete Kartı"
+msgstr "Reçete Kartı"
+
+#. module: product_card_completion
+msgid "Seçilen kart tipi ile uyumsuz alanlar: %s"
+msgstr "Seçilen kart tipi ile uyumsuz alanlar: %s"
+
+#. module: product_card_completion
+msgid "- %s reçetesi operasyonel kullanıma uygun değildir. Eksik bilgiler: %s."
+msgstr "- %s reçetesi operasyonel kullanıma uygun değildir. Eksik bilgiler: %s."
+
+#. module: product_card_completion
+msgid "Eksik reçete kartları:\n%s"
+msgstr "Eksik reçete kartları:\n%s"
+
+#. module: product_card_completion
+msgid "Eksik reçete kartı"
+msgstr "Eksik reçete kartı"
+
+#. module: product_card_completion
+msgid "%s reçetesi operasyonel kullanıma uygun değildir. Eksik bilgiler: %s."
+msgstr "%s reçetesi operasyonel kullanıma uygun değildir. Eksik bilgiler: %s."
+
+#. module: product_card_completion
+msgid "Reçete Kartı Tamamlanma"
+msgstr "Reçete Kartı Tamamlanma"
+
+#. module: product_card_completion
+msgid "Reçete Kartı Takip"
+msgstr "Reçete Kartı Takip"
+
+#. module: product_card_completion
+msgid "Kart Alan Yetkilendirmeleri"
+msgstr "Kart Alan Yetkilendirmeleri"
+
+#. module: product_card_completion
+msgid "Kart tamamlanmadı"
+msgstr "Kart tamamlanmadı"
+
+#. module: product_card_completion
+msgid "Kart tamamlandı"
+msgstr "Kart tamamlandı"
