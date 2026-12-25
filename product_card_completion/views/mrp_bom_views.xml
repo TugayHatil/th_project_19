@@ -14,12 +14,12 @@
                 <label for="product_tmpl_id"/>
                 <div class="o_row">
                     <button name="action_card_completion" type="object"
-                            icon="fa-flag text-danger"
+                            icon="fa-flag fa-lg text-danger"
                             title="Kart tamamlanmadı"
                             invisible="not auth_managed or auth_is_complete"
                             class="btn btn-link p-0 border-0"/>
                     <button name="action_card_completion" type="object"
-                            icon="fa-flag text-success"
+                            icon="fa-flag fa-lg text-success"
                             title="Kart tamamlandı"
                             invisible="not auth_managed or not auth_is_complete"
                             class="btn btn-link p-0 border-0"/>
@@ -39,10 +39,10 @@
                 <field name="auth_managed" column_invisible="True"/>
                 <field name="auth_is_complete" column_invisible="True"/>
                 <button name="action_card_completion" type="object" width="24px"
-                        icon="fa-flag text-danger" title="Kart tamamlanmadı"
+                        icon="fa-flag fa-lg text-danger" title="Kart tamamlanmadı"
                         invisible="not auth_managed or auth_is_complete"/>
                 <button name="action_card_completion" type="object" width="24px"
-                        icon="fa-flag text-success" title="Kart tamamlandı"
+                        icon="fa-flag fa-lg text-success" title="Kart tamamlandı"
                         invisible="not auth_managed or not auth_is_complete"/>
             </field>
         </field>
