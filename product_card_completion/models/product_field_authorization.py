@@ -27,6 +27,11 @@ class ProductFieldAuthorization(models.Model):
             ('model', 'in', list(MANAGED_MODELS)),
             ('ttype', 'not in', ['one2many', 'binary']),
         ])
+    product_type_ids = fields.Many2many(
+        'pcc.product.type', string='Ürün Tipleri',
+        help='Boş bırakılırsa tanım tüm ürün tiplerinde geçerlidir. '
+             'Seçim yapılırsa yalnızca seçilen tiplerdeki ürünlere '
+             'uygulanır.')
     active = fields.Boolean(string='Aktif', default=True)
 
     @api.constrains('field_ids', 'card_target')
@@ -57,3 +62,10 @@ class ProductFieldAuthorization(models.Model):
     @api.model
     def _active_definitions(self):
         return self.sudo().search([('active', '=', True)])
+
+    def _applies_to_type(self, product_type):
+        """Tanımın verilen ürün tipine uygulanıp uygulanmadığı.
+        Ürün tipi seçilmemişse her tip için geçerlidir."""
+        self.ensure_one()
+        types = self.product_type_ids
+        return not types or product_type in types.mapped('code')

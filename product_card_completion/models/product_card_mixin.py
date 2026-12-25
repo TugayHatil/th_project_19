@@ -68,6 +68,9 @@ class ProductCardMixin(models.AbstractModel):
         self.ensure_one()
         items = []
         for definition in self._card_definitions():
+            if (self._name in ('product.template', 'product.product')
+                    and not definition._applies_to_type(self.type)):
+                continue
             for field_rec in definition.field_ids:
                 if field_rec.model == self._name:
                     items.append((definition, field_rec, self))
@@ -99,7 +102,7 @@ class ProductCardMixin(models.AbstractModel):
             missing = rec._card_missing_items()
             total = len(rec._card_items())
             done = total - len(missing)
-            rec.auth_managed = bool(definitions)
+            rec.auth_managed = bool(total)
             rec.auth_total_count = total
             rec.auth_done_count = done
             rec.auth_completion = (done / total * 100) if total else 100.0
@@ -177,35 +180,59 @@ class ProductCardMixin(models.AbstractModel):
     # ------------------------------------------------------- permissions --
 
     @api.model
-    def _card_managed_field_records(self):
-        return self._card_definitions().field_ids.filtered(
+    def _card_definitions_for_types(self, types):
+        """types: ürün tipi kodları kümesi; None = tüm tanımlar."""
+        definitions = self._card_definitions()
+        if types is None or self._name not in (
+                'product.template', 'product.product'):
+            return definitions
+        return definitions.filtered(
+            lambda d: not d.product_type_ids
+            or bool(set(d.product_type_ids.mapped('code')) & set(types)))
+
+    @api.model
+    def _card_managed_field_records(self, definitions=None):
+        if definitions is None:
+            definitions = self._card_definitions()
+        return definitions.field_ids.filtered(
             lambda f: f.model == self._name)
 
     @api.model
-    def _card_user_allowed_names(self):
+    def _card_user_allowed_names(self, definitions=None):
         """None = kısıtlama yok (admin/superuser), değilse kullanıcının
         düzenleyebileceği alan adları kümesi."""
         if self.env.su or self.env.uid == 1 or self.env.user.has_group(
                 'base.group_system'):
             return None
+        if definitions is None:
+            definitions = self._card_definitions()
         user_groups = self.env.user.group_ids
-        return set(self._card_definitions().filtered(
+        return set(definitions.filtered(
             lambda d: d.group_id in user_groups).field_ids
             .filtered(lambda f: f.model == self._name).mapped('name'))
 
     @api.model
     def _card_check_write_permission(self, vals):
-        touched = set(vals) & set(
-            self._card_managed_field_records().mapped('name'))
+        if self._name in ('product.template', 'product.product'):
+            if self:
+                types = set(self.mapped('type'))
+            elif 'type' in vals:
+                types = {vals['type']}
+            else:
+                types = None
+        else:
+            types = None
+        definitions = self._card_definitions_for_types(types)
+        managed = self._card_managed_field_records(definitions)
+        touched = set(vals) & set(managed.mapped('name'))
         if not touched:
             return
-        allowed = self._card_user_allowed_names()
+        allowed = self._card_user_allowed_names(definitions)
         if allowed is None:
             return
         denied = sorted(touched - allowed)
         if denied:
-            labels = {f.name: f.field_description
-                      for f in self._card_managed_field_records()}
+            labels = {f.name: f.field_description for f in managed}
             raise AccessError(_(
                 'Bu ürün kartı alanlarını değiştirme yetkiniz yok: %s',
                 ', '.join(labels[n] for n in denied)))

@@ -39,6 +39,7 @@ Dinamik ürün kartı alan yönetimi.
 
     'data': [
         'security/ir.model.access.csv',
+        'data/pcc_product_type_data.xml',
         'views/product_field_authorization_views.xml',
         'views/product_card_tracking_views.xml',
         'views/product_template_views.xml',

@@ -222,3 +222,23 @@ msgstr "Kart tamamlanmadı"
 #. module: product_card_completion
 msgid "Kart tamamlandı"
 msgstr "Kart tamamlandı"
+
+#. module: product_card_completion
+msgid "Ürün Tipleri"
+msgstr "Ürün Tipleri"
+
+#. module: product_card_completion
+msgid "Mal"
+msgstr "Mal"
+
+#. module: product_card_completion
+msgid "Hizmet"
+msgstr "Hizmet"
+
+#. module: product_card_completion
+msgid "Kombo"
+msgstr "Kombo"
+
+#. module: product_card_completion
+msgid "Boş bırakılırsa tanım tüm ürün tiplerinde geçerlidir. Seçim yapılırsa yalnızca seçilen tiplerdeki ürünlere uygulanır."
+msgstr "Boş bırakılırsa tanım tüm ürün tiplerinde geçerlidir. Seçim yapılırsa yalnızca seçilen tiplerdeki ürünlere uygulanır."
