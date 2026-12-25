@@ -29,8 +29,8 @@ class ProductFieldAuthorization(models.Model):
             ('ttype', 'not in', ['binary']),
         ])
     filter_model = fields.Char(compute='_compute_filter_model')
-    filter_domain = fields.Domain(
-        'filter_model', string='Filtre', default='[]',
+    filter_domain = fields.Text(
+        string='Filtre', default='[]',
         help='Bu tanımın uygulanacağı kayıtları belirler. '
              'Boş bırakılırsa tüm kayıtlara uygulanır.')
     active = fields.Boolean(string='Aktif', default=True)
