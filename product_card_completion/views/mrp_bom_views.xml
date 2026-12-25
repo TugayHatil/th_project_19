@@ -75,6 +75,7 @@
 
     <record id="mrp_bom_card_completion_dialog" model="ir.ui.view">
         <field name="name">mrp.bom.card.completion.dialog</field>
+        <field name="priority">99</field>
         <field name="model">mrp.bom</field>
         <field name="arch" type="xml">
             <form string="Reçete Kartı Tamamlanma" create="false"
