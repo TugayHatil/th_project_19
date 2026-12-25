@@ -360,3 +360,33 @@ class TestProductCardCompletion(TransactionCase):
         })
         self.assertTrue(mo)
         definition.unlink()
+
+    def test_42_bom_operation_fields(self):
+        op_field = self.env['ir.model.fields'].search(
+            [('model', '=', 'mrp.bom'), ('name', '=', 'operation_ids')])
+        wc_field = self.env['ir.model.fields'].search(
+            [('model', '=', 'mrp.routing.workcenter'),
+             ('name', '=', 'workcenter_id')])
+        definition = self.env['product.field.authorization'].create({
+            'group_id': self.group_b.id,
+            'card_target': 'bom',
+            'field_ids': [(6, 0, [op_field.id, wc_field.id])],
+        })
+        product = self.env['product.template'].create({
+            'name': 'PCC Op Product', 'type': 'consu',
+            'weight': 1.0, 'volume': 1.0})
+        product.product_variant_id.write({'barcode': 'PCC-OP-P'})
+        bom = self.env['mrp.bom'].create({
+            'product_tmpl_id': product.id, 'product_qty': 1})
+        # operasyon yok -> operation_ids eksik
+        missing = bom._card_missing_descriptions()
+        self.assertTrue(missing)
+        self.assertFalse(bom.auth_is_complete)
+        workcenter = self.env['mrp.workcenter'].search([], limit=1)
+        bom.write({'operation_ids': [(0, 0, {
+            'name': 'PCC Op', 'workcenter_id': workcenter.id})]})
+        self.assertTrue(bom.auth_is_complete)
+        # operasyonda iş merkezi boşaltılırsa tekrar eksik
+        bom.operation_ids[0].write({'workcenter_id': False})
+        self.assertFalse(bom.auth_is_complete)
+        definition.unlink()

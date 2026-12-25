@@ -4,7 +4,7 @@ from odoo.exceptions import ValidationError
 
 TARGET_MODELS = {
     'product': ('product.template', 'product.product'),
-    'bom': ('mrp.bom',),
+    'bom': ('mrp.bom', 'mrp.routing.workcenter'),
 }
 MANAGED_MODELS = tuple(m for models_ in TARGET_MODELS.values()
                        for m in models_)
@@ -25,7 +25,7 @@ class ProductFieldAuthorization(models.Model):
         'ir.model.fields', string='Zorunlu Alanlar', required=True,
         domain=[
             ('model', 'in', list(MANAGED_MODELS)),
-            ('ttype', 'not in', ['one2many', 'binary']),
+            ('ttype', 'not in', ['binary']),
         ])
     product_type_ids = fields.Many2many(
         'pcc.product.type', string='Ürün Tipleri',

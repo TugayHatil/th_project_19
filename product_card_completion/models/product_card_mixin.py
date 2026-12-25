@@ -82,6 +82,11 @@ class ProductCardMixin(models.AbstractModel):
                         and field_rec.model == 'product.template'):
                     items.append(
                         (definition, field_rec, self.product_tmpl_id))
+                elif (self._name == 'mrp.bom'
+                        and field_rec.model == 'mrp.routing.workcenter'):
+                    for operation in self.operation_ids:
+                        items.append(
+                            (definition, field_rec, operation))
         return items
 
     def _card_missing_items(self):
