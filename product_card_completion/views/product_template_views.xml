@@ -1,36 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <delete model="ir.ui.view" id="product_product_form_completion"/>
+
     <record id="product_template_form_completion" model="ir.ui.view">
         <field name="name">product.template.form.completion</field>
         <field name="model">product.template</field>
         <field name="inherit_id" ref="product.product_template_form_view"/>
-        <field name="arch" type="xml">
-            <xpath expr="//div[@name='button_box']" position="inside">
-                <field name="auth_managed" invisible="1"/>
-            </xpath>
-            <xpath expr="//div[hasclass('oe_title')]/h1" position="after">
-                <field name="auth_status" invisible="1"/>
-                <button name="action_card_completion" type="object"
-                        class="btn btn-danger btn-sm" icon="fa-flag"
-                        string="Başlanmadı"
-                        invisible="not auth_managed or auth_status != 'not_started'"/>
-                <button name="action_card_completion" type="object"
-                        class="btn btn-warning btn-sm" icon="fa-flag"
-                        string="Devam Ediyor"
-                        invisible="not auth_managed or auth_status != 'in_progress'"/>
-                <button name="action_card_completion" type="object"
-                        class="btn btn-success btn-sm" icon="fa-flag"
-                        string="Tamamlandı"
-                        invisible="not auth_managed or auth_status != 'done'"/>
-            </xpath>
-        </field>
-    </record>
-
-    <record id="product_product_form_completion" model="ir.ui.view">
-        <field name="name">product.product.form.completion</field>
-        <field name="model">product.product</field>
-        <field name="inherit_id" ref="product.product_normal_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <field name="auth_managed" invisible="1"/>
