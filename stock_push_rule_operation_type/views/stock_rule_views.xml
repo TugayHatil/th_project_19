@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_rule_form_trigger_type" model="ir.ui.view">
+        <field name="name">stock.rule.form.trigger.type</field>
+        <field name="model">stock.rule</field>
+        <field name="inherit_id" ref="stock.view_stock_rule_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='location_dest_id']" position="after">
+                <field name="trigger_picking_type_id"
+                       options="{'no_create': True}"
+                       invisible="action not in ['push', 'pull_push']"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
