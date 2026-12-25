@@ -75,7 +75,7 @@
 
     <record id="mrp_bom_card_completion_dialog" model="ir.ui.view">
         <field name="name">mrp.bom.card.completion.dialog</field>
-        <field name="priority">99</field>
+        <field name="priority">1000</field>
         <field name="model">mrp.bom</field>
         <field name="arch" type="xml">
             <form string="Reçete Kartı Tamamlanma" create="false"
@@ -106,7 +106,7 @@
     <record id="bom_card_tracking_list" model="ir.ui.view">
         <field name="name">bom.card.tracking.list</field>
         <field name="model">mrp.bom</field>
-        <field name="priority">99</field>
+        <field name="priority">1000</field>
         <field name="arch" type="xml">
             <list string="Reçete Kartı Takip"
                   decoration-success="auth_status == 'done'"
@@ -130,7 +130,7 @@
     <record id="bom_card_tracking_search" model="ir.ui.view">
         <field name="name">bom.card.tracking.search</field>
         <field name="model">mrp.bom</field>
-        <field name="priority">99</field>
+        <field name="priority">1000</field>
         <field name="arch" type="xml">
             <search string="Reçete Kartı Takip">
                 <field name="product_tmpl_id"/>
