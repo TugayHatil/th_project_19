@@ -34,10 +34,10 @@
         <field name="arch" type="xml">
             <xpath expr="//progressbar" position="before">
                 <field name="auth_managed"/>
-                <field name="auth_status"/>
+                <field name="auth_is_complete"/>
             </xpath>
             <xpath expr="//t[@t-name='card']//field[@name='is_favorite']" position="after">
-                <a t-if="record.auth_managed.value and record.auth_status.value != 'done'"
+                <a t-if="record.auth_managed.value and not record.auth_is_complete.value"
                    type="object" name="action_card_completion" role="button"
                    class="me-1" title="Kart tamamlanmadı">
                     <i class="fa fa-flag fa-lg text-danger"/>
@@ -58,10 +58,10 @@
         <field name="arch" type="xml">
             <xpath expr="//progressbar" position="before">
                 <field name="auth_managed"/>
-                <field name="auth_status"/>
+                <field name="auth_is_complete"/>
             </xpath>
             <xpath expr="//t[@t-name='card']//field[@name='is_favorite']" position="after">
-                <a t-if="record.auth_managed.value and record.auth_status.value != 'done'"
+                <a t-if="record.auth_managed.value and not record.auth_is_complete.value"
                    type="object" name="action_card_completion" role="button"
                    class="me-1" title="Kart tamamlanmadı">
                     <i class="fa fa-flag fa-lg text-danger"/>
@@ -82,13 +82,13 @@
         <field name="arch" type="xml">
             <field name="name" position="before">
                 <field name="auth_managed" column_invisible="True"/>
-                <field name="auth_status" column_invisible="True"/>
+                <field name="auth_is_complete" column_invisible="True"/>
                 <button name="action_card_completion" type="object" width="24px"
                         icon="fa-flag text-danger" title="Kart tamamlanmadı"
-                        invisible="not auth_managed or auth_status == 'done'"/>
+                        invisible="not auth_managed or auth_is_complete"/>
                 <button name="action_card_completion" type="object" width="24px"
                         icon="fa-flag text-success" title="Kart tamamlandı"
-                        invisible="not auth_managed or auth_status != 'done'"/>
+                        invisible="not auth_managed or not auth_is_complete"/>
             </field>
         </field>
     </record>
@@ -100,13 +100,13 @@
         <field name="arch" type="xml">
             <field name="is_favorite" position="after">
                 <field name="auth_managed" column_invisible="True"/>
-                <field name="auth_status" column_invisible="True"/>
+                <field name="auth_is_complete" column_invisible="True"/>
                 <button name="action_card_completion" type="object" width="24px"
                         icon="fa-flag text-danger" title="Kart tamamlanmadı"
-                        invisible="not auth_managed or auth_status == 'done'"/>
+                        invisible="not auth_managed or auth_is_complete"/>
                 <button name="action_card_completion" type="object" width="24px"
                         icon="fa-flag text-success" title="Kart tamamlandı"
-                        invisible="not auth_managed or auth_status != 'done'"/>
+                        invisible="not auth_managed or not auth_is_complete"/>
             </field>
         </field>
     </record>
