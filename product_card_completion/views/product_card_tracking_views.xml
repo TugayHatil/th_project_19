@@ -45,10 +45,9 @@
                         domain="[('auth_is_complete', '=', True)]"/>
                 <filter name="incomplete" string="Eksik Bilgili"
                         domain="[('auth_is_complete', '=', False)]"/>
-                <group expand="0" string="Grupla">
-                    <filter name="group_by_categ" string="Ürün Kategorisi"
-                            context="{'group_by': 'categ_id'}"/>
-                </group>
+                <separator/>
+                <filter name="group_by_categ" string="Ürün Kategorisi"
+                        context="{'group_by': 'categ_id'}"/>
             </search>
         </field>
     </record>

@@ -44,10 +44,9 @@
                 <field name="group_id"/>
                 <filter name="inactive" string="Pasif"
                         domain="[('active', '=', False)]"/>
-                <group expand="0" string="Grupla">
-                    <filter name="group_by_group" string="Yetkili Grup"
-                            context="{'group_by': 'group_id'}"/>
-                </group>
+                <separator/>
+                <filter name="group_by_group" string="Yetkili Grup"
+                        context="{'group_by': 'group_id'}"/>
             </search>
         </field>
     </record>
