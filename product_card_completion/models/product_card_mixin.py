@@ -108,6 +108,7 @@ class ProductCardMixin(models.AbstractModel):
             rec.auth_completion = (done / total * 100) if total else 100.0
             rec.auth_is_complete = not missing
             rec.auth_status = (
+                'done' if total == 0 else
                 'not_started' if done == 0 else
                 'in_progress' if missing else 'done')
             rec.auth_missing_fields = ', '.join(sorted(
