@@ -83,10 +83,10 @@
             <field name="name" position="before">
                 <field name="auth_managed" column_invisible="True"/>
                 <field name="auth_status" column_invisible="True"/>
-                <button name="action_card_completion" type="object"
+                <button name="action_card_completion" type="object" width="24px"
                         icon="fa-flag text-danger" title="Kart tamamlanmadı"
                         invisible="not auth_managed or auth_status == 'done'"/>
-                <button name="action_card_completion" type="object"
+                <button name="action_card_completion" type="object" width="24px"
                         icon="fa-flag text-success" title="Kart tamamlandı"
                         invisible="not auth_managed or auth_status != 'done'"/>
             </field>
@@ -101,10 +101,10 @@
             <field name="is_favorite" position="after">
                 <field name="auth_managed" column_invisible="True"/>
                 <field name="auth_status" column_invisible="True"/>
-                <button name="action_card_completion" type="object"
+                <button name="action_card_completion" type="object" width="24px"
                         icon="fa-flag text-danger" title="Kart tamamlanmadı"
                         invisible="not auth_managed or auth_status == 'done'"/>
-                <button name="action_card_completion" type="object"
+                <button name="action_card_completion" type="object" width="24px"
                         icon="fa-flag text-success" title="Kart tamamlandı"
                         invisible="not auth_managed or auth_status != 'done'"/>
             </field>
