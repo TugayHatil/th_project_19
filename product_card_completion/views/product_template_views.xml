@@ -80,7 +80,7 @@
         <field name="model">product.product</field>
         <field name="inherit_id" ref="product.product_product_tree_view"/>
         <field name="arch" type="xml">
-            <field name="is_favorite" position="after">
+            <field name="name" position="before">
                 <field name="auth_managed" column_invisible="True"/>
                 <field name="auth_status" column_invisible="True"/>
                 <button name="action_card_completion" type="object"
