@@ -32,8 +32,8 @@
                     <group>
                         <field name="field_ids" widget="many2many_tags"
                                nolabel="1" colspan="2"/>
-                        <field name="product_type_ids" widget="many2many_tags"
-                               invisible="card_target != 'product'"/>
+                        <field name="filter_model" invisible="1"/>
+                        <field name="filter_domain"/>
                     </group>
                 </sheet>
             </form>

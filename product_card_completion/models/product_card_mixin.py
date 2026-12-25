@@ -68,8 +68,7 @@ class ProductCardMixin(models.AbstractModel):
         self.ensure_one()
         items = []
         for definition in self._card_definitions():
-            if (self._name in ('product.template', 'product.product')
-                    and not definition._applies_to_type(self.type)):
+            if not definition._record_matches(self):
                 continue
             for field_rec in definition.field_ids:
                 if field_rec.model == self._name:
@@ -186,17 +185,6 @@ class ProductCardMixin(models.AbstractModel):
     # ------------------------------------------------------- permissions --
 
     @api.model
-    def _card_definitions_for_types(self, types):
-        """types: ürün tipi kodları kümesi; None = tüm tanımlar."""
-        definitions = self._card_definitions()
-        if types is None or self._name not in (
-                'product.template', 'product.product'):
-            return definitions
-        return definitions.filtered(
-            lambda d: not d.product_type_ids
-            or bool(set(d.product_type_ids.mapped('code')) & set(types)))
-
-    @api.model
     def _card_managed_field_records(self, definitions=None):
         if definitions is None:
             definitions = self._card_definitions()
@@ -219,29 +207,35 @@ class ProductCardMixin(models.AbstractModel):
 
     @api.model
     def _card_check_write_permission(self, vals):
-        if self._name in ('product.template', 'product.product'):
-            if self:
-                types = set(self.mapped('type'))
-            elif 'type' in vals:
-                types = {vals['type']}
-            else:
-                types = None
-        else:
-            types = None
-        definitions = self._card_definitions_for_types(types)
-        managed = self._card_managed_field_records(definitions)
-        touched = set(vals) & set(managed.mapped('name'))
-        if not touched:
+        if self.env.su or self.env.uid == 1 or self.env.user.has_group(
+                'base.group_system'):
             return
-        allowed = self._card_user_allowed_names(definitions)
-        if allowed is None:
+        all_defs = self._card_definitions()
+        if not all_defs:
             return
-        denied = sorted(touched - allowed)
+        user_groups = self.env.user.group_ids
+        targets = list(self) or [self.env[self._name].new(vals)]
+        denied = set()
+        labels = {}
+        for record in targets:
+            definitions = all_defs.filtered(
+                lambda d: d._record_matches(record))
+            managed = definitions.field_ids.filtered(
+                lambda f: f.model == self._name)
+            touched = set(vals) & set(managed.mapped('name'))
+            if not touched:
+                continue
+            allowed = set(definitions.filtered(
+                lambda d: d.group_id in user_groups).field_ids
+                .filtered(lambda f: f.model == self._name)
+                .mapped('name'))
+            denied |= touched - allowed
+            labels.update(
+                {f.name: f.field_description for f in managed})
         if denied:
-            labels = {f.name: f.field_description for f in managed}
             raise AccessError(_(
                 'Bu ürün kartı alanlarını değiştirme yetkiniz yok: %s',
-                ', '.join(labels[n] for n in denied)))
+                ', '.join(labels[n] for n in sorted(denied))))
 
     @api.model
     def get_views(self, views, options=None):

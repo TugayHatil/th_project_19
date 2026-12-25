@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
+from odoo.tools.safe_eval import safe_eval
 
 TARGET_MODELS = {
     'product': ('product.template', 'product.product'),
@@ -27,12 +28,19 @@ class ProductFieldAuthorization(models.Model):
             ('model', 'in', list(MANAGED_MODELS)),
             ('ttype', 'not in', ['binary']),
         ])
-    product_type_ids = fields.Many2many(
-        'pcc.product.type', string='Ürün Tipleri',
-        help='Boş bırakılırsa tanım tüm ürün tiplerinde geçerlidir. '
-             'Seçim yapılırsa yalnızca seçilen tiplerdeki ürünlere '
-             'uygulanır.')
+    filter_model = fields.Char(compute='_compute_filter_model')
+    filter_domain = fields.Domain(
+        'filter_model', string='Filtre', default='[]',
+        help='Bu tanımın uygulanacağı kayıtları belirler. '
+             'Boş bırakılırsa tüm kayıtlara uygulanır.')
     active = fields.Boolean(string='Aktif', default=True)
+
+    @api.depends('card_target')
+    def _compute_filter_model(self):
+        for rec in self:
+            rec.filter_model = (
+                'mrp.bom' if rec.card_target == 'bom'
+                else 'product.product')
 
     @api.constrains('field_ids', 'card_target')
     def _check_target_models(self):
@@ -63,9 +71,20 @@ class ProductFieldAuthorization(models.Model):
     def _active_definitions(self):
         return self.sudo().search([('active', '=', True)])
 
-    def _applies_to_type(self, product_type):
-        """Tanımın verilen ürün tipine uygulanıp uygulanmadığı.
-        Ürün tipi seçilmemişse her tip için geçerlidir."""
+    def _record_matches(self, record):
+        """Tanımın filtresinin verilen kayda uygulanıp uygulanmadığı.
+        Filtre boşsa her kayda uygulanır. product.template kayıtları
+        domain'i varyantları üzerinden değerlendirir (domain modeli
+        product.product'tur)."""
         self.ensure_one()
-        types = self.product_type_ids
-        return not types or product_type in types.mapped('code')
+        domain = safe_eval(self.filter_domain or '[]')
+        if not domain:
+            return True
+        if (record._name == 'product.template'
+                and record.product_variant_ids):
+            return bool(
+                record.product_variant_ids.filtered_domain(domain))
+        try:
+            return bool(record.filtered_domain(domain))
+        except Exception:
+            return True
