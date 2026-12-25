@@ -14,14 +14,14 @@
             <xpath expr="//div[hasclass('oe_title')]//field[@name='name']" position="before">
                 <field name="auth_status" invisible="1"/>
                 <button name="action_card_completion" type="object"
-                        class="btn btn-link p-0 me-2"
-                        style="font-size: 1.6rem; color: #dc3545;"
-                        icon="fa-flag" title="Kart tamamlanmadı"
+                        class="btn btn-link p-0 me-2 border-0"
+                        icon="fa-flag fa-2x text-danger"
+                        title="Kart tamamlanmadı"
                         invisible="not auth_managed or auth_status == 'done'"/>
                 <button name="action_card_completion" type="object"
-                        class="btn btn-link p-0 me-2"
-                        style="font-size: 1.6rem; color: #198754;"
-                        icon="fa-flag" title="Kart tamamlandı"
+                        class="btn btn-link p-0 me-2 border-0"
+                        icon="fa-flag fa-2x text-success"
+                        title="Kart tamamlandı"
                         invisible="not auth_managed or auth_status != 'done'"/>
             </xpath>
         </field>
