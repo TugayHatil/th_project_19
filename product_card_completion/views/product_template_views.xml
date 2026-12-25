@@ -37,7 +37,7 @@
                 <field name="auth_is_complete"/>
             </xpath>
             <xpath expr="//t[@t-name='card']//field[@name='is_favorite']" position="after">
-                <a t-if="record.auth_managed.value and not record.auth_is_complete.value"
+                <a t-if="record.auth_managed.value and !record.auth_is_complete.value"
                    type="object" name="action_card_completion" role="button"
                    class="me-1" title="Kart tamamlanmadı">
                     <i class="fa fa-flag fa-lg text-danger"/>
@@ -61,7 +61,7 @@
                 <field name="auth_is_complete"/>
             </xpath>
             <xpath expr="//t[@t-name='card']//field[@name='is_favorite']" position="after">
-                <a t-if="record.auth_managed.value and not record.auth_is_complete.value"
+                <a t-if="record.auth_managed.value and !record.auth_is_complete.value"
                    type="object" name="action_card_completion" role="button"
                    class="me-1" title="Kart tamamlanmadı">
                     <i class="fa fa-flag fa-lg text-danger"/>
