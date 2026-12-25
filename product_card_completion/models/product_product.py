@@ -1,15 +1,11 @@
 # -*- coding: utf-8 -*-
-from odoo import fields, models, _
+from odoo import models, _
 from odoo.exceptions import UserError
 
 
 class ProductProduct(models.Model):
     _name = 'product.product'
     _inherit = ['product.product', 'product.card.mixin']
-
-    auth_history_ids = fields.One2many(
-        'product.field.history', 'product_id',
-        string='Alan Geçmişi', readonly=True)
 
     def check_card_completion(self):
         """Zorunlu kart alanları eksik olan her ürünü listeleyen

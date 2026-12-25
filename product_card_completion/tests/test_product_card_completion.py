@@ -312,28 +312,3 @@ class TestProductCardCompletion(TransactionCase):
                 'product_id': self.variant.id,
                 'product_qty': 1,
             })
-
-    # --------------------------------------------------------- history ----
-
-    def test_40_history_created_on_change(self):
-        self.product.write({'weight': 5.0})
-        hist = self.env['product.field.history'].search([
-            ('product_tmpl_id', '=', self.product.id),
-            ('field_id', '=', self.field_weight.id)])
-        self.assertEqual(len(hist), 1)
-        self.assertEqual(hist.user_id, self.env.user)
-        self.assertIn('5', hist.new_value)
-
-    def test_41_no_history_for_unmanaged(self):
-        self.product.write({'description': 'no history'})
-        hist = self.env['product.field.history'].search([
-            ('product_tmpl_id', '=', self.product.id)])
-        self.assertFalse(hist)
-
-    def test_42_history_product_id_on_variant_write(self):
-        self.variant.write({'barcode': 'HIST-1'})
-        hist = self.env['product.field.history'].search([
-            ('product_id', '=', self.variant.id),
-            ('field_id', '=', self.field_barcode.id)])
-        self.assertTrue(hist)
-        self.assertEqual(hist.product_tmpl_id, self.product)

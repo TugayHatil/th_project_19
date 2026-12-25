@@ -15,21 +15,6 @@
                            nolabel="1" string="Tamamlanma %"/>
                 </button>
             </xpath>
-            <xpath expr="//notebook" position="inside">
-                <page name="auth_history" string="Alan Geçmişi"
-                      invisible="not auth_managed">
-                    <field name="auth_history_ids" readonly="1" nolabel="1">
-                        <list>
-                            <field name="date"/>
-                            <field name="field_id"/>
-                            <field name="old_value"/>
-                            <field name="new_value"/>
-                            <field name="user_id"/>
-                            <field name="product_id"/>
-                        </list>
-                    </field>
-                </page>
-            </xpath>
         </field>
     </record>
 
@@ -46,20 +31,6 @@
                     <field name="auth_completion" widget="statinfo"
                            nolabel="1" string="Tamamlanma %"/>
                 </button>
-            </xpath>
-            <xpath expr="//notebook" position="inside">
-                <page name="auth_history" string="Alan Geçmişi"
-                      invisible="not auth_managed">
-                    <field name="auth_history_ids" readonly="1" nolabel="1">
-                        <list>
-                            <field name="date"/>
-                            <field name="field_id"/>
-                            <field name="old_value"/>
-                            <field name="new_value"/>
-                            <field name="user_id"/>
-                        </list>
-                    </field>
-                </page>
             </xpath>
         </field>
     </record>

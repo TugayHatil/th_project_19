@@ -228,35 +228,6 @@ class ProductCardMixin(models.AbstractModel):
                 form['arch'] = etree.tostring(doc, encoding='unicode')
         return result
 
-    # ---------------------------------------------------------- history --
-
-    def _card_display_value(self, field_name):
-        f = self._fields.get(field_name)
-        if not f:
-            return ''
-        v = self[field_name]
-        if f.type == 'many2one':
-            return v.display_name or ''
-        if f.type in ('many2many', 'one2many'):
-            return ', '.join(v.mapped('display_name'))
-        if f.type == 'selection':
-            return dict(f._description_selection(self.env)).get(v, v) or ''
-        return str(v) if v not in (False, None) else ''
-
-    def _card_history_values(self, record, field_rec, old, new):
-        vals = {
-            'field_id': field_rec.id,
-            'old_value': old or '',
-            'new_value': new or '',
-            'user_id': self.env.uid,
-        }
-        if self._name == 'product.product':
-            vals['product_id'] = record.id
-            vals['product_tmpl_id'] = record.product_tmpl_id.id
-        else:
-            vals['product_tmpl_id'] = record.id
-        return vals
-
     # ------------------------------------------------------- orm hooks ---
 
     @api.model_create_multi
@@ -267,20 +238,4 @@ class ProductCardMixin(models.AbstractModel):
 
     def write(self, vals):
         self._card_check_write_permission(vals)
-        managed = {f.name: f for f in self._card_managed_field_records()}
-        tracked = set(vals) & set(managed)
-        before = {}
-        if tracked:
-            before = {r.id: {n: r._card_display_value(n) for n in tracked}
-                      for r in self}
-        result = super().write(vals)
-        if tracked:
-            History = self.env['product.field.history'].sudo()
-            for rec in self:
-                for name in tracked:
-                    new = rec._card_display_value(name)
-                    if before[rec.id][name] != new:
-                        History.create(rec._card_history_values(
-                            rec, managed[name],
-                            before[rec.id][name], new))
-        return result
+        return super().write(vals)

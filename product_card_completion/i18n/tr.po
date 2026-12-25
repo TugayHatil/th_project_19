@@ -32,11 +32,6 @@ msgid "Ürün Kartı Alan Yetkilendirmesi"
 msgstr "Ürün Kartı Alan Yetkilendirmesi"
 
 #. module: product_card_completion
-#: model:ir.model,name:product_card_completion.model_product_field_history
-msgid "Ürün Kartı Alan Geçmişi"
-msgstr "Ürün Kartı Alan Geçmişi"
-
-#. module: product_card_completion
 #: model:ir.model,name:product_card_completion.model_product_card_mixin
 msgid "Ürün Kartı Tamamlanma Mixin"
 msgstr "Ürün Kartı Tamamlanma Mixin"
@@ -129,47 +124,6 @@ msgid "Tamamlandı"
 msgstr "Tamamlandı"
 
 #. module: product_card_completion
-#: model:ir.model.fields,field_description:product_card_completion.field_product_template__auth_history_ids
-#: model:ir.model.fields,field_description:product_card_completion.field_product_product__auth_history_ids
-msgid "Alan Geçmişi"
-msgstr "Alan Geçmişi"
-
-#. module: product_card_completion
-#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__product_tmpl_id
-msgid "Ürün"
-msgstr "Ürün"
-
-#. module: product_card_completion
-#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__product_id
-msgid "Varyant"
-msgstr "Varyant"
-
-#. module: product_card_completion
-#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__field_id
-msgid "Alan"
-msgstr "Alan"
-
-#. module: product_card_completion
-#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__old_value
-msgid "Önceki Değer"
-msgstr "Önceki Değer"
-
-#. module: product_card_completion
-#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__new_value
-msgid "Yeni Değer"
-msgstr "Yeni Değer"
-
-#. module: product_card_completion
-#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__user_id
-msgid "Değiştiren"
-msgstr "Değiştiren"
-
-#. module: product_card_completion
-#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__date
-msgid "Tarih"
-msgstr "Tarih"
-
-#. module: product_card_completion
 #: model:ir.ui.menu,name:product_card_completion.menu_product_card_tracking_root
 #: model:ir.actions.act_window,name:product_card_completion.product_card_tracking_action
 msgid "Ürün Kartı Takip"
@@ -180,12 +134,6 @@ msgstr "Ürün Kartı Takip"
 #: model:ir.actions.act_window,name:product_card_completion.product_field_authorization_action
 msgid "Ürün Kartı Alan Yetkilendirmeleri"
 msgstr "Ürün Kartı Alan Yetkilendirmeleri"
-
-#. module: product_card_completion
-#: model:ir.ui.menu,name:product_card_completion.menu_product_field_history
-#: model:ir.actions.act_window,name:product_card_completion.product_field_history_action
-msgid "Ürün Alan Geçmişi"
-msgstr "Ürün Alan Geçmişi"
 
 #. module: product_card_completion
 #. odoo-python

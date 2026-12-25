@@ -13,10 +13,4 @@
               action="product_field_authorization_action"
               sequence="30"/>
 
-    <menuitem id="menu_product_field_history"
-              name="Ürün Alan Geçmişi"
-              parent="stock.menu_stock_config_settings"
-              action="product_field_history_action"
-              sequence="31"/>
-
 </odoo>

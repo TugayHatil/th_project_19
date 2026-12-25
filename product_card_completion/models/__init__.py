@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 from . import product_field_authorization
 from . import product_card_mixin
-from . import product_field_history
 from . import product_template
 from . import product_product
 from . import sale_order

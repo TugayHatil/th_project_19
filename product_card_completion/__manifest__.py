@@ -42,7 +42,6 @@ Dinamik ürün kartı alan yönetimi.
         'views/product_field_authorization_views.xml',
         'views/product_card_tracking_views.xml',
         'views/product_template_views.xml',
-        'views/product_field_history_views.xml',
         'views/menus.xml',
     ],
 
