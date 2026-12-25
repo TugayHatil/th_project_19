@@ -42,7 +42,6 @@
         <field name="arch" type="xml">
             <search string="Ürün Kartı Alan Yetkilendirmeleri">
                 <field name="group_id"/>
-                <field name="field_ids"/>
                 <filter name="inactive" string="Pasif"
                         domain="[('active', '=', False)]"/>
                 <group expand="0" string="Grupla">
