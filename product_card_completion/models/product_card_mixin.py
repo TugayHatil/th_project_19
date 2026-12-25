@@ -188,7 +188,7 @@ class ProductCardMixin(models.AbstractModel):
         if self.env.su or self.env.uid == 1 or self.env.user.has_group(
                 'base.group_system'):
             return None
-        user_groups = self.env.user.groups_id
+        user_groups = self.env.user.group_ids
         return set(self._card_definitions().filtered(
             lambda d: d.group_id in user_groups).field_ids
             .filtered(lambda f: f.model == self._name).mapped('name'))
