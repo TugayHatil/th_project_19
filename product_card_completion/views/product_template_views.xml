@@ -27,6 +27,90 @@
         </field>
     </record>
 
+    <record id="product_product_kanban_flag" model="ir.ui.view">
+        <field name="name">product.product.kanban.flag</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//progressbar" position="before">
+                <field name="auth_managed"/>
+                <field name="auth_status"/>
+            </xpath>
+            <xpath expr="//t[@t-name='card']//field[@name='is_favorite']" position="after">
+                <a t-if="record.auth_managed.value and record.auth_status.value != 'done'"
+                   type="object" name="action_card_completion" role="button"
+                   class="me-1" title="Kart tamamlanmadı">
+                    <i class="fa fa-flag fa-lg text-danger"/>
+                </a>
+                <a t-elif="record.auth_managed.value"
+                   type="object" name="action_card_completion" role="button"
+                   class="me-1" title="Kart tamamlandı">
+                    <i class="fa fa-flag fa-lg text-success"/>
+                </a>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_kanban_flag" model="ir.ui.view">
+        <field name="name">product.template.kanban.flag</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//progressbar" position="before">
+                <field name="auth_managed"/>
+                <field name="auth_status"/>
+            </xpath>
+            <xpath expr="//t[@t-name='card']//field[@name='is_favorite']" position="after">
+                <a t-if="record.auth_managed.value and record.auth_status.value != 'done'"
+                   type="object" name="action_card_completion" role="button"
+                   class="me-1" title="Kart tamamlanmadı">
+                    <i class="fa fa-flag fa-lg text-danger"/>
+                </a>
+                <a t-elif="record.auth_managed.value"
+                   type="object" name="action_card_completion" role="button"
+                   class="me-1" title="Kart tamamlandı">
+                    <i class="fa fa-flag fa-lg text-success"/>
+                </a>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_product_list_flag" model="ir.ui.view">
+        <field name="name">product.product.list.flag</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="is_favorite" position="after">
+                <field name="auth_managed" column_invisible="True"/>
+                <field name="auth_status" column_invisible="True"/>
+                <button name="action_card_completion" type="object"
+                        icon="fa-flag text-danger" title="Kart tamamlanmadı"
+                        invisible="not auth_managed or auth_status == 'done'"/>
+                <button name="action_card_completion" type="object"
+                        icon="fa-flag text-success" title="Kart tamamlandı"
+                        invisible="not auth_managed or auth_status != 'done'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_list_flag" model="ir.ui.view">
+        <field name="name">product.template.list.flag</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="is_favorite" position="after">
+                <field name="auth_managed" column_invisible="True"/>
+                <field name="auth_status" column_invisible="True"/>
+                <button name="action_card_completion" type="object"
+                        icon="fa-flag text-danger" title="Kart tamamlanmadı"
+                        invisible="not auth_managed or auth_status == 'done'"/>
+                <button name="action_card_completion" type="object"
+                        icon="fa-flag text-success" title="Kart tamamlandı"
+                        invisible="not auth_managed or auth_status != 'done'"/>
+            </field>
+        </field>
+    </record>
+
     <record id="product_template_card_completion_dialog" model="ir.ui.view">
         <field name="name">product.template.card.completion.dialog</field>
         <field name="model">product.template</field>
