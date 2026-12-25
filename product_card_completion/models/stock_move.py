@@ -17,3 +17,15 @@ class StockMove(models.Model):
                         'Eksik bilgiler: %s.',
                         self.product_id.display_name, ', '.join(missing)),
                 }}
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        moves = super().create(vals_list)
+        moves.mapped('product_id').check_card_completion()
+        return moves
+
+    def write(self, vals):
+        result = super().write(vals)
+        if 'product_id' in vals:
+            self.mapped('product_id').check_card_completion()
+        return result

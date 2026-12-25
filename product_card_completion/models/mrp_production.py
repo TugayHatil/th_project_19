@@ -22,3 +22,15 @@ class MrpProduction(models.Model):
                         'Eksik bilgiler: %s.',
                         self.product_id.display_name, ', '.join(missing)),
                 }}
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        productions = super().create(vals_list)
+        productions.mapped('product_id').check_card_completion()
+        return productions
+
+    def write(self, vals):
+        result = super().write(vals)
+        if 'product_id' in vals:
+            self.mapped('product_id').check_card_completion()
+        return result

@@ -181,7 +181,18 @@ class TestProductCardCompletion(TransactionCase):
         self.product.write({'weight': 1.0, 'volume': 2.0})
         self.variant.write({'barcode': 'PCC-OK'})
 
-    def test_30_sale_order_blocked_then_confirmed(self):
+    def test_30_sale_line_blocked_then_confirmed(self):
+        with self.assertRaises(UserError) as ctx:
+            self.env['sale.order'].create({
+                'partner_id': self.partner.id,
+                'order_line': [(0, 0, {
+                    'product_id': self.variant.id,
+                    'product_uom_qty': 1,
+                })],
+            })
+        self.assertIn('PCC Test Product', str(ctx.exception))
+        # completing the card unblocks line creation and confirm
+        self._fill_card()
         so = self.env['sale.order'].create({
             'partner_id': self.partner.id,
             'order_line': [(0, 0, {
@@ -189,26 +200,73 @@ class TestProductCardCompletion(TransactionCase):
                 'product_uom_qty': 1,
             })],
         })
-        with self.assertRaises(UserError) as ctx:
-            so.action_confirm()
-        self.assertIn('PCC Test Product', str(ctx.exception))
-        self._fill_card()
         so.action_confirm()
         self.assertIn(so.state, ('sale', 'sent'))
 
-    def test_31_purchase_order_blocked(self):
-        po = self.env['purchase.order'].create({
+    def test_30b_existing_line_reblocked_on_product_change(self):
+        # if a line's product is switched to an incomplete one -> blocked
+        other = self.env['product.template'].create(
+            {'name': 'PCC Complete', 'type': 'consu', 'weight': 1.0,
+             'volume': 1.0})
+        other.product_variant_id.write({'barcode': 'C1'})
+        so = self.env['sale.order'].create({
             'partner_id': self.partner.id,
             'order_line': [(0, 0, {
-                'product_id': self.variant.id,
-                'product_qty': 1,
-                'price_unit': 1,
+                'product_id': other.product_variant_id.id,
+                'product_uom_qty': 1,
             })],
         })
         with self.assertRaises(UserError):
-            po.button_confirm()
+            so.order_line.write({'product_id': self.variant.id})
 
-    def test_32_picking_blocked(self):
+    def test_30c_existing_line_blocked_at_confirm_after_reopen(self):
+        # card re-opened after line was added -> confirm still blocks
+        self._fill_card()
+        so = self.env['sale.order'].create({
+            'partner_id': self.partner.id,
+            'order_line': [(0, 0, {
+                'product_id': self.variant.id,
+                'product_uom_qty': 1,
+            })],
+        })
+        self.product.write({'volume': 0.0})
+        with self.assertRaises(UserError):
+            so.action_confirm()
+
+    def test_31_purchase_line_blocked(self):
+        with self.assertRaises(UserError):
+            self.env['purchase.order'].create({
+                'partner_id': self.partner.id,
+                'order_line': [(0, 0, {
+                    'product_id': self.variant.id,
+                    'product_qty': 1,
+                    'price_unit': 1,
+                })],
+            })
+
+    def test_32_move_blocked(self):
+        picking_type = self.env['stock.picking.type'].search(
+            [('code', '=', 'incoming')], limit=1)
+        loc_supplier = self.env.ref('stock.stock_location_suppliers')
+        with self.assertRaises(UserError):
+            self.env['stock.picking'].create({
+                'picking_type_id': picking_type.id,
+                'location_id': loc_supplier.id,
+                'location_dest_id': picking_type.default_location_dest_id.id,
+                'move_ids': [(0, 0, {
+                    'name': 'PCC Move',
+                    'product_id': self.variant.id,
+                    'product_uom_qty': 1,
+                    'product_uom': self.variant.uom_id.id,
+                    'location_id': loc_supplier.id,
+                    'location_dest_id':
+                        picking_type.default_location_dest_id.id,
+                })],
+            })
+
+    def test_32b_existing_picking_blocked_at_validate(self):
+        # move created while complete, card re-opened -> validate blocks
+        self._fill_card()
         picking_type = self.env['stock.picking.type'].search(
             [('code', '=', 'incoming')], limit=1)
         loc_supplier = self.env.ref('stock.stock_location_suppliers')
@@ -227,26 +285,33 @@ class TestProductCardCompletion(TransactionCase):
             })],
         })
         picking.action_confirm()
+        self.product.write({'volume': 0.0})
         with self.assertRaises(UserError):
             picking.button_validate()
 
     def test_33_multiple_products_listed(self):
         other = self.env['product.template'].create(
             {'name': 'PCC Other', 'type': 'consu'})
-        so = self.env['sale.order'].create({
-            'partner_id': self.partner.id,
-            'order_line': [
-                (0, 0, {'product_id': self.variant.id,
-                        'product_uom_qty': 1}),
-                (0, 0, {'product_id': other.product_variant_id.id,
-                        'product_uom_qty': 1}),
-            ],
-        })
         with self.assertRaises(UserError) as ctx:
-            so.action_confirm()
+            self.env['sale.order'].create({
+                'partner_id': self.partner.id,
+                'order_line': [
+                    (0, 0, {'product_id': self.variant.id,
+                            'product_uom_qty': 1}),
+                    (0, 0, {'product_id': other.product_variant_id.id,
+                            'product_uom_qty': 1}),
+                ],
+            })
         msg = str(ctx.exception)
         self.assertIn('PCC Test Product', msg)
         self.assertIn('PCC Other', msg)
+
+    def test_34_production_blocked(self):
+        with self.assertRaises(UserError):
+            self.env['mrp.production'].create({
+                'product_id': self.variant.id,
+                'product_qty': 1,
+            })
 
     # --------------------------------------------------------- history ----
 
