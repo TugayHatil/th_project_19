@@ -31,6 +31,7 @@
                        readonly="1" optional="hide"/>
                 <field name="cogi_source_names" string="COGI Kaydı" readonly="1"/>
                 <field name="source_cogi_ids" column_invisible="True"/>
+                <field name="cogi_sort_key" column_invisible="True"/>
             </xpath>
             <xpath expr="//page[@name='components']/field[@name='move_raw_ids']/list/field[@name='lot_ids']"
                    position="after">
