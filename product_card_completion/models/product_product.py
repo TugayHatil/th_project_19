@@ -26,3 +26,17 @@ class ProductProduct(models.Model):
         if problems:
             raise UserError(_(
                 'Eksik ürün kartları:\n%s', '\n'.join(problems)))
+
+    def action_card_completion(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Ürün Kartı Tamamlanma',
+            'res_model': self._name,
+            'res_id': self.id,
+            'view_mode': 'form',
+            'views': [(self.env.ref(
+                'product_card_completion'
+                '.product_product_card_completion_dialog').id, 'form')],
+            'target': 'new',
+        }
