@@ -8,12 +8,21 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <field name="auth_managed" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]/h1" position="after">
+                <field name="auth_status" invisible="1"/>
                 <button name="action_card_completion" type="object"
-                        class="oe_stat_button" icon="fa-tasks"
-                        invisible="not auth_managed">
-                    <field name="auth_completion" widget="statinfo"
-                           nolabel="1" string="Tamamlanma %"/>
-                </button>
+                        class="btn btn-danger btn-sm" icon="fa-flag"
+                        string="Başlanmadı"
+                        invisible="not auth_managed or auth_status != 'not_started'"/>
+                <button name="action_card_completion" type="object"
+                        class="btn btn-warning btn-sm" icon="fa-flag"
+                        string="Devam Ediyor"
+                        invisible="not auth_managed or auth_status != 'in_progress'"/>
+                <button name="action_card_completion" type="object"
+                        class="btn btn-success btn-sm" icon="fa-flag"
+                        string="Tamamlandı"
+                        invisible="not auth_managed or auth_status != 'done'"/>
             </xpath>
         </field>
     </record>
@@ -25,12 +34,21 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <field name="auth_managed" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]/h1" position="after">
+                <field name="auth_status" invisible="1"/>
                 <button name="action_card_completion" type="object"
-                        class="oe_stat_button" icon="fa-tasks"
-                        invisible="not auth_managed">
-                    <field name="auth_completion" widget="statinfo"
-                           nolabel="1" string="Tamamlanma %"/>
-                </button>
+                        class="btn btn-danger btn-sm" icon="fa-flag"
+                        string="Başlanmadı"
+                        invisible="not auth_managed or auth_status != 'not_started'"/>
+                <button name="action_card_completion" type="object"
+                        class="btn btn-warning btn-sm" icon="fa-flag"
+                        string="Devam Ediyor"
+                        invisible="not auth_managed or auth_status != 'in_progress'"/>
+                <button name="action_card_completion" type="object"
+                        class="btn btn-success btn-sm" icon="fa-flag"
+                        string="Tamamlandı"
+                        invisible="not auth_managed or auth_status != 'done'"/>
             </xpath>
         </field>
     </record>
