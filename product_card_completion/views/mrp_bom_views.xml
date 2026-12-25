@@ -12,17 +12,17 @@
             </field>
             <xpath expr="//field[@name='product_tmpl_id']" position="replace">
                 <label for="product_tmpl_id"/>
-                <div class="o_row">
+                <div class="o_row align-items-center">
                     <button name="action_card_completion" type="object"
                             icon="fa-flag fa-lg text-danger"
                             title="Kart tamamlanmadı"
                             invisible="not auth_managed or auth_is_complete"
-                            class="btn btn-link p-0 border-0"/>
+                            class="btn btn-link p-0 border-0 lh-1"/>
                     <button name="action_card_completion" type="object"
                             icon="fa-flag fa-lg text-success"
                             title="Kart tamamlandı"
                             invisible="not auth_managed or not auth_is_complete"
-                            class="btn btn-link p-0 border-0"/>
+                            class="btn btn-link p-0 border-0 lh-1"/>
                     <field name="product_tmpl_id" class="oe_inline"
                            context="{'default_is_storable': True}"/>
                 </div>
