@@ -1,0 +1,286 @@
+# -*- coding: utf-8 -*-
+from lxml import etree
+
+from odoo import api, fields, models, _
+from odoo.exceptions import AccessError
+
+_STATUS_SELECTION = [
+    ('not_started', 'Başlanmadı'),
+    ('in_progress', 'Devam Ediyor'),
+    ('done', 'Tamamlandı'),
+]
+
+
+class ProductCardMixin(models.AbstractModel):
+    """product.template ve product.product için ortak tamamlanma /
+    yetkilendirme mantığı. Yönetilen alan değerlendirmesi:
+    - kaydın kendi modelinde tanımlı alanlar -> kaydın kendisi
+    - template üzerindeki product.product alanları -> tüm varyantlar
+      dolu olmalı
+    - varyant üzerindeki product.template alanları -> template'i
+    """
+    _name = 'product.card.mixin'
+    _description = 'Ürün Kartı Tamamlanma Mixin'
+
+    auth_managed = fields.Boolean(
+        compute='_compute_auth_completion')
+    auth_total_count = fields.Integer(
+        string='Toplam Zorunlu Alan', compute='_compute_auth_completion')
+    auth_done_count = fields.Integer(
+        string='Tamamlanan Alan', compute='_compute_auth_completion')
+    auth_completion = fields.Float(
+        string='Tamamlanma %', compute='_compute_auth_completion')
+    auth_is_complete = fields.Boolean(
+        string='Operasyona Uygun', compute='_compute_auth_completion',
+        search='_search_auth_is_complete')
+    auth_status = fields.Selection(
+        _STATUS_SELECTION, string='Kart Durumu',
+        compute='_compute_auth_completion',
+        search='_search_auth_status')
+    auth_missing_fields = fields.Char(
+        string='Eksik Alanlar', compute='_compute_auth_completion')
+    auth_missing_group_ids = fields.Many2many(
+        'res.groups', string='Eksik Alan Grupları',
+        compute='_compute_auth_completion',
+        search='_search_auth_missing_group_ids')
+    auth_missing_group_names = fields.Char(
+        string='Sorumlu Gruplar', compute='_compute_auth_completion')
+    auth_group_status_html = fields.Html(
+        string='Grup Durumu', compute='_compute_auth_group_status_html',
+        sanitize=False)
+
+    # ---------------------------------------------------------- helpers --
+
+    @api.model
+    def _card_definitions(self):
+        return self.env['product.field.authorization']._active_definitions()
+
+    @api.model
+    def _card_is_empty(self, field, record):
+        """Alan tipine uygun boşluk kontrolü. Boolean False gerçek bir
+        cevaptır, asla eksik sayılmaz."""
+        if field.ttype == 'boolean':
+            return False
+        return not record.sudo()[field.name]
+
+    def _card_items(self):
+        """(definition, field, target_record) demetleri."""
+        self.ensure_one()
+        items = []
+        for definition in self._card_definitions():
+            for field_rec in definition.field_ids:
+                if field_rec.model == self._name:
+                    items.append((definition, field_rec, self))
+                elif (self._name == 'product.template'
+                        and field_rec.model == 'product.product'):
+                    for variant in self.product_variant_ids:
+                        items.append((definition, field_rec, variant))
+                elif (self._name == 'product.product'
+                        and field_rec.model == 'product.template'):
+                    items.append(
+                        (definition, field_rec, self.product_tmpl_id))
+        return items
+
+    def _card_missing_items(self):
+        self.ensure_one()
+        return [item for item in self._card_items()
+                if self._card_is_empty(item[1], item[2])]
+
+    def _card_missing_descriptions(self):
+        self.ensure_one()
+        return sorted({f.field_description
+                       for _d, f, _t in self._card_missing_items()})
+
+    # ----------------------------------------------------------- compute --
+
+    def _compute_auth_completion(self):
+        definitions = self._card_definitions()
+        for rec in self:
+            missing = rec._card_missing_items()
+            total = len(rec._card_items())
+            done = total - len(missing)
+            rec.auth_managed = bool(definitions)
+            rec.auth_total_count = total
+            rec.auth_done_count = done
+            rec.auth_completion = (done / total * 100) if total else 100.0
+            rec.auth_is_complete = not missing
+            rec.auth_status = (
+                'not_started' if done == 0 else
+                'in_progress' if missing else 'done')
+            rec.auth_missing_fields = ', '.join(sorted(
+                {f.field_description for _d, f, _t in missing}))
+            groups = self.env['res.groups'].browse(sorted(
+                {d.group_id.id for d, _f, _t in missing}))
+            rec.auth_missing_group_ids = groups
+            rec.auth_missing_group_names = ', '.join(
+                sorted(set(groups.mapped('name'))))
+
+    def _compute_auth_group_status_html(self):
+        definitions = self._card_definitions()
+        for rec in self:
+            rows = []
+            for definition in definitions:
+                items = [(f, t) for d, f, t in rec._card_items()
+                         if d == definition]
+                if not items:
+                    continue
+                missing = sorted({f.field_description for f, t in items
+                                  if rec._card_is_empty(f, t)})
+                if not missing:
+                    label, cls = _('Tamamlandı'), 'bg-success'
+                elif len(missing) == len({f.field_description
+                                          for f, _t in items}):
+                    label, cls = _('Başlanmadı'), 'bg-danger'
+                else:
+                    label, cls = _('Devam Ediyor'), 'bg-warning'
+                rows.append(
+                    '<tr><td>%s</td>'
+                    '<td><span class="badge %s">%s</span></td>'
+                    '<td>%s</td></tr>'
+                    % (definition.group_id.display_name, cls, label,
+                       ', '.join(missing) if missing else '-'))
+            rec.auth_group_status_html = (
+                '<table class="table table-sm mb-0">'
+                '<thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead>'
+                '<tbody>%s</tbody></table>'
+                % (_('Grup'), _('Durum'), _('Eksik Alanlar'),
+                   ''.join(rows))) if rows else False
+
+    # ------------------------------------------------------------ search --
+
+    def _search_auth_is_complete(self, operator, value):
+        wanted = bool(value) if not isinstance(
+            value, (list, tuple)) else set(map(bool, value))
+        matched = [
+            p.id for p in self.env[self._name].search([])
+            if (p.auth_is_complete == wanted
+                if isinstance(wanted, bool)
+                else p.auth_is_complete in wanted)]
+        return [('id', 'in' if operator in ('=', 'in') else 'not in',
+                 matched)]
+
+    def _search_auth_status(self, operator, value):
+        wanted = value if isinstance(value, (list, tuple)) else [value]
+        matched = [p.id for p in self.env[self._name].search([])
+                   if p.auth_status in wanted]
+        return [('id', 'in' if operator in ('=', 'in') else 'not in',
+                 matched)]
+
+    def _search_auth_missing_group_ids(self, operator, value):
+        ids = value if isinstance(value, (list, tuple)) else [value]
+        matched = [
+            p.id for p in self.env[self._name].search([])
+            if self.env['res.groups'].browse(ids) & p.auth_missing_group_ids]
+        return [('id', 'in' if operator in ('=', 'in') else 'not in',
+                 matched)]
+
+    # ------------------------------------------------------- permissions --
+
+    @api.model
+    def _card_managed_field_records(self):
+        return self._card_definitions().field_ids.filtered(
+            lambda f: f.model == self._name)
+
+    @api.model
+    def _card_user_allowed_names(self):
+        """None = kısıtlama yok (admin/superuser), değilse kullanıcının
+        düzenleyebileceği alan adları kümesi."""
+        if self.env.su or self.env.uid == 1 or self.env.user.has_group(
+                'base.group_system'):
+            return None
+        user_groups = self.env.user.groups_id
+        return set(self._card_definitions().filtered(
+            lambda d: d.group_id in user_groups).field_ids
+            .filtered(lambda f: f.model == self._name).mapped('name'))
+
+    @api.model
+    def _card_check_write_permission(self, vals):
+        touched = set(vals) & set(
+            self._card_managed_field_records().mapped('name'))
+        if not touched:
+            return
+        allowed = self._card_user_allowed_names()
+        if allowed is None:
+            return
+        denied = sorted(touched - allowed)
+        if denied:
+            labels = {f.name: f.field_description
+                      for f in self._card_managed_field_records()}
+            raise AccessError(_(
+                'Bu ürün kartı alanlarını değiştirme yetkiniz yok: %s',
+                ', '.join(labels[n] for n in denied)))
+
+    @api.model
+    def get_views(self, views, options=None):
+        result = super().get_views(views, options)
+        allowed = self._card_user_allowed_names()
+        if allowed is not None:
+            managed = set(self._card_managed_field_records().mapped('name'))
+            restricted = managed - allowed
+            form = result.get('views', {}).get('form') or {}
+            arch = form.get('arch')
+            if restricted and arch:
+                doc = etree.fromstring(
+                    arch if isinstance(arch, bytes) else arch.encode())
+                for node in doc.iter('field'):
+                    if node.get('name') in restricted:
+                        node.set('readonly', '1')
+                form['arch'] = etree.tostring(doc, encoding='unicode')
+        return result
+
+    # ---------------------------------------------------------- history --
+
+    def _card_display_value(self, field_name):
+        f = self._fields.get(field_name)
+        if not f:
+            return ''
+        v = self[field_name]
+        if f.type == 'many2one':
+            return v.display_name or ''
+        if f.type in ('many2many', 'one2many'):
+            return ', '.join(v.mapped('display_name'))
+        if f.type == 'selection':
+            return dict(f._description_selection(self.env)).get(v, v) or ''
+        return str(v) if v not in (False, None) else ''
+
+    def _card_history_values(self, record, field_rec, old, new):
+        vals = {
+            'field_id': field_rec.id,
+            'old_value': old or '',
+            'new_value': new or '',
+            'user_id': self.env.uid,
+        }
+        if self._name == 'product.product':
+            vals['product_id'] = record.id
+            vals['product_tmpl_id'] = record.product_tmpl_id.id
+        else:
+            vals['product_tmpl_id'] = record.id
+        return vals
+
+    # ------------------------------------------------------- orm hooks ---
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            self._card_check_write_permission(vals)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._card_check_write_permission(vals)
+        managed = {f.name: f for f in self._card_managed_field_records()}
+        tracked = set(vals) & set(managed)
+        before = {}
+        if tracked:
+            before = {r.id: {n: r._card_display_value(n) for n in tracked}
+                      for r in self}
+        result = super().write(vals)
+        if tracked:
+            History = self.env['product.field.history'].sudo()
+            for rec in self:
+                for name in tracked:
+                    new = rec._card_display_value(name)
+                    if before[rec.id][name] != new:
+                        History.create(rec._card_history_values(
+                            rec, managed[name],
+                            before[rec.id][name], new))
+        return result

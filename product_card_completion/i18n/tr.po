@@ -1,0 +1,224 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* product_card_completion
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0300\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: product_card_completion
+#: model:ir.module.module,name:product_card_completion.module_product_card_completion
+msgid "Ürün Kartı Tamamlanma ve Yetkilendirme"
+msgstr "Ürün Kartı Tamamlanma ve Yetkilendirme"
+
+#. module: product_card_completion
+#: model:ir.module.module,summary:product_card_completion.module_product_card_completion
+msgid "Ürün kartı alan yetkilendirme, tamamlanma takibi ve operasyonel kullanım engelleme"
+msgstr "Ürün kartı alan yetkilendirme, tamamlanma takibi ve operasyonel kullanım engelleme"
+
+#. module: product_card_completion
+#: model:ir.model,name:product_card_completion.model_product_field_authorization
+msgid "Ürün Kartı Alan Yetkilendirmesi"
+msgstr "Ürün Kartı Alan Yetkilendirmesi"
+
+#. module: product_card_completion
+#: model:ir.model,name:product_card_completion.model_product_field_history
+msgid "Ürün Kartı Alan Geçmişi"
+msgstr "Ürün Kartı Alan Geçmişi"
+
+#. module: product_card_completion
+#: model:ir.model,name:product_card_completion.model_product_card_mixin
+msgid "Ürün Kartı Tamamlanma Mixin"
+msgstr "Ürün Kartı Tamamlanma Mixin"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_field_authorization__group_id
+msgid "Yetkili Grup"
+msgstr "Yetkili Grup"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_field_authorization__field_ids
+msgid "Zorunlu Alanlar"
+msgstr "Zorunlu Alanlar"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_field_authorization__active
+msgid "Aktif"
+msgstr "Aktif"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_template__auth_total_count
+#: model:ir.model.fields,field_description:product_card_completion.field_product_product__auth_total_count
+msgid "Toplam Zorunlu Alan"
+msgstr "Toplam Zorunlu Alan"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_template__auth_done_count
+#: model:ir.model.fields,field_description:product_card_completion.field_product_product__auth_done_count
+msgid "Tamamlanan Alan"
+msgstr "Tamamlanan Alan"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_template__auth_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_product__auth_completion
+msgid "Tamamlanma %"
+msgstr "Tamamlanma %"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_template__auth_is_complete
+#: model:ir.model.fields,field_description:product_card_completion.field_product_product__auth_is_complete
+msgid "Operasyona Uygun"
+msgstr "Operasyona Uygun"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_template__auth_status
+#: model:ir.model.fields,field_description:product_card_completion.field_product_product__auth_status
+msgid "Kart Durumu"
+msgstr "Kart Durumu"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_template__auth_missing_fields
+#: model:ir.model.fields,field_description:product_card_completion.field_product_product__auth_missing_fields
+msgid "Eksik Alanlar"
+msgstr "Eksik Alanlar"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_template__auth_missing_group_ids
+#: model:ir.model.fields,field_description:product_card_completion.field_product_product__auth_missing_group_ids
+msgid "Eksik Alan Grupları"
+msgstr "Eksik Alan Grupları"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_template__auth_missing_group_names
+#: model:ir.model.fields,field_description:product_card_completion.field_product_product__auth_missing_group_names
+msgid "Sorumlu Gruplar"
+msgstr "Sorumlu Gruplar"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_template__auth_group_status_html
+#: model:ir.model.fields,field_description:product_card_completion.field_product_product__auth_group_status_html
+msgid "Grup Durumu"
+msgstr "Grup Durumu"
+
+#. module: product_card_completion
+#: model:ir.model.fields.selection,name:product_card_completion.selection__product_template__auth_status__not_started
+#: model:ir.model.fields.selection,name:product_card_completion.selection__product_product__auth_status__not_started
+msgid "Başlanmadı"
+msgstr "Başlanmadı"
+
+#. module: product_card_completion
+#: model:ir.model.fields.selection,name:product_card_completion.selection__product_template__auth_status__in_progress
+#: model:ir.model.fields.selection,name:product_card_completion.selection__product_product__auth_status__in_progress
+msgid "Devam Ediyor"
+msgstr "Devam Ediyor"
+
+#. module: product_card_completion
+#: model:ir.model.fields.selection,name:product_card_completion.selection__product_template__auth_status__done
+#: model:ir.model.fields.selection,name:product_card_completion.selection__product_product__auth_status__done
+msgid "Tamamlandı"
+msgstr "Tamamlandı"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_template__auth_history_ids
+#: model:ir.model.fields,field_description:product_card_completion.field_product_product__auth_history_ids
+msgid "Alan Geçmişi"
+msgstr "Alan Geçmişi"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__product_tmpl_id
+msgid "Ürün"
+msgstr "Ürün"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__product_id
+msgid "Varyant"
+msgstr "Varyant"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__field_id
+msgid "Alan"
+msgstr "Alan"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__old_value
+msgid "Önceki Değer"
+msgstr "Önceki Değer"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__new_value
+msgid "Yeni Değer"
+msgstr "Yeni Değer"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__user_id
+msgid "Değiştiren"
+msgstr "Değiştiren"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_product_field_history__date
+msgid "Tarih"
+msgstr "Tarih"
+
+#. module: product_card_completion
+#: model:ir.ui.menu,name:product_card_completion.menu_product_card_tracking_root
+#: model:ir.actions.act_window,name:product_card_completion.product_card_tracking_action
+msgid "Ürün Kartı Takip"
+msgstr "Ürün Kartı Takip"
+
+#. module: product_card_completion
+#: model:ir.ui.menu,name:product_card_completion.menu_product_field_authorization
+#: model:ir.actions.act_window,name:product_card_completion.product_field_authorization_action
+msgid "Ürün Kartı Alan Yetkilendirmeleri"
+msgstr "Ürün Kartı Alan Yetkilendirmeleri"
+
+#. module: product_card_completion
+#: model:ir.ui.menu,name:product_card_completion.menu_product_field_history
+#: model:ir.actions.act_window,name:product_card_completion.product_field_history_action
+msgid "Ürün Alan Geçmişi"
+msgstr "Ürün Alan Geçmişi"
+
+#. module: product_card_completion
+#. odoo-python
+#: code:addons/product_card_completion/models/product_field_authorization.py:0
+msgid "Aynı alan birden fazla gruba atanamaz. Çakışan alanlar: %s"
+msgstr "Aynı alan birden fazla gruba atanamaz. Çakışan alanlar: %s"
+
+#. module: product_card_completion
+#. odoo-python
+#: code:addons/product_card_completion/models/product_card_mixin.py:0
+msgid "Bu ürün kartı alanlarını değiştirme yetkiniz yok: %s"
+msgstr "Bu ürün kartı alanlarını değiştirme yetkiniz yok: %s"
+
+#. module: product_card_completion
+#. odoo-python
+#: code:addons/product_card_completion/models/product_product.py:0
+msgid "- %s ürünü operasyonel kullanıma uygun değildir. Eksik bilgiler: %s."
+msgstr "- %s ürünü operasyonel kullanıma uygun değildir. Eksik bilgiler: %s."
+
+#. module: product_card_completion
+#. odoo-python
+#: code:addons/product_card_completion/models/product_product.py:0
+msgid "Eksik ürün kartları:\n%s"
+msgstr "Eksik ürün kartları:\n%s"
+
+#. module: product_card_completion
+#. odoo-python
+#: code:addons/product_card_completion/models/product_card_mixin.py:0
+msgid "Grup"
+msgstr "Grup"
+
+#. module: product_card_completion
+#. odoo-python
+#: code:addons/product_card_completion/models/product_card_mixin.py:0
+msgid "Durum"
+msgstr "Durum"

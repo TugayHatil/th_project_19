@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_product_card_tracking_root"
+              name="Ürün Kartı Takip"
+              parent="stock.menu_stock_inventory_control"
+              action="product_card_tracking_action"
+              sequence="10"/>
+
+    <menuitem id="menu_product_field_authorization"
+              name="Ürün Kartı Alan Yetkilendirmeleri"
+              parent="stock.menu_stock_config_settings"
+              action="product_field_authorization_action"
+              sequence="30"/>
+
+    <menuitem id="menu_product_field_history"
+              name="Ürün Alan Geçmişi"
+              parent="stock.menu_stock_config_settings"
+              action="product_field_history_action"
+              sequence="31"/>
+
+</odoo>
