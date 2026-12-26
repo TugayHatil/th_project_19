@@ -97,8 +97,21 @@
                     <field name="auth_missing_fields" readonly="1"/>
                     <field name="auth_missing_group_names" readonly="1"/>
                 </group>
-                <field name="auth_group_status_html" readonly="1"
-                       nolabel="1" colspan="2"/>
+                <field name="auth_group_line_ids" nolabel="1"
+                       colspan="2">
+                    <list create="false" edit="false" delete="false">
+                        <field name="group_id"/>
+                        <field name="status" widget="badge"
+                               decoration-success="status == 'done'"
+                               decoration-warning="status == 'in_progress'"
+                               decoration-danger="status == 'not_started'"/>
+                        <field name="missing_names"/>
+                        <button name="action_fill_fields" type="object"
+                                string="Doldur" icon="fa-pencil"
+                                title="Eksik alanları doldur"
+                                invisible="status == 'done'"/>
+                    </list>
+                </field>
             </form>
         </field>
     </record>

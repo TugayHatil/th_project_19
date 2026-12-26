@@ -5,19 +5,18 @@
     'summary': "Barkod uygulamasında ürün kodu/ada göre ürün arama ve "
                "satıra ekleme",
 
-    'description': """Barkod operasyon ekranının alt buton barına "Ürün Ara"
-butonu ekler. Barkodu olmayan ürünler için standart ürün arama
-diyaloğunu (ad, iç referans kodu, barkod) açar; seçilen ürün barkod
-okutulmuş gibi satıra işlenir — mevcut satır varsa miktarı artırılır,
-yoksa yeni satır açılır (ek ürün onay akışı dahil). Seri/lot takip
-edilen ürünlerde miktar atamadan satırı seçer, lot girişi operatöre
-bırakılır.""",
+    'description': """Barkod operasyon ekranındaki satır listesinin üstüne
+kalıcı bir arama çubuğu ekler. Yazılan metin ekrandaki ürün satırlarını
+canlı filtreler — ürün adı, iç referans (kod), ürün/satır barkodu ve
+lot adı üzerinde eşleşir; barkodu olmayan ürünleri bulmak için listeyi
+daraltır. Filtre satır gruplarını da kapsar (picking, batch ve quant
+ekranları); miktar girişi standart satır akışıyla yapılır.""",
 
     'author': "Projet Solutions",
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Barcode',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
 
     'depends': ['stock_barcode'],
 

@@ -254,3 +254,41 @@ msgstr "Geçersiz işlem."
 #. module: product_card_completion
 msgid "- %s operasyonel kullanıma uygun değildir. Eksik bilgiler: %s."
 msgstr "- %s operasyonel kullanıma uygun değildir. Eksik bilgiler: %s."
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_pcc_group_status_line__group_id
+msgid "Grup"
+msgstr "Grup"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_pcc_group_status_line__status
+msgid "Durum"
+msgstr "Durum"
+
+#. module: product_card_completion
+#: model:ir.model.fields,field_description:product_card_completion.field_pcc_group_status_line__missing_names
+msgid "Eksik Alanlar"
+msgstr "Eksik Alanlar"
+
+#. module: product_card_completion
+#: model_terms:ir.ui.view,arch_db:product_card_completion.product_template_card_completion_dialog
+#: model_terms:ir.ui.view,arch_db:product_card_completion.product_product_card_completion_dialog
+#: model_terms:ir.ui.view,arch_db:product_card_completion.mrp_bom_card_completion_dialog
+msgid "Doldur"
+msgstr "Doldur"
+
+#. module: product_card_completion
+#: model_terms:ir.ui.view,arch_db:product_card_completion.product_template_card_completion_dialog
+msgid "Eksik alanları doldur"
+msgstr "Eksik alanları doldur"
+
+#. module: product_card_completion
+#: model:ir.model,name:product_card_completion.model_pcc_group_status_line
+msgid "Kart Grup Durum Satırı"
+msgstr "Kart Grup Durum Satırı"
+
+#. module: product_card_completion
+#. odoo-python
+#: code:addons/product_card_completion/models/pcc_group_status_line.py:0
+msgid "%s — Eksik Alanlar"
+msgstr "%s — Eksik Alanlar"

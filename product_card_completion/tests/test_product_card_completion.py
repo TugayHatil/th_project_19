@@ -169,11 +169,12 @@ class TestProductCardCompletion(TransactionCase):
             [('auth_is_complete', '=', True)])
         self.assertNotIn(self.product, complete)
 
-    def test_26_group_status_html(self):
-        html = self.product.auth_group_status_html
-        self.assertIn('PCC Group A', html)
-        self.assertIn('PCC Group B', html)
-        self.assertIn('Başlanmadı', html)
+    def test_26_group_status_lines(self):
+        lines = self.product.auth_group_line_ids
+        names = set(lines.group_id.mapped('name'))
+        self.assertIn('PCC Group A', names)
+        self.assertIn('PCC Group B', names)
+        self.assertIn('not_started', set(lines.mapped('status')))
 
     # -------------------------------------------------------- operations --
 

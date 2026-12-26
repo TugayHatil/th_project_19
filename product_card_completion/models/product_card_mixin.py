@@ -46,9 +46,9 @@ class ProductCardMixin(models.AbstractModel):
         search='_search_auth_missing_group_ids')
     auth_missing_group_names = fields.Char(
         string='Sorumlu Gruplar', compute='_compute_auth_completion')
-    auth_group_status_html = fields.Html(
-        string='Grup Durumu', compute='_compute_auth_group_status_html',
-        sanitize=False)
+    auth_group_line_ids = fields.Many2many(
+        'pcc.group.status.line', string='Grup Durumu',
+        compute='_compute_auth_group_lines')
 
     # ---------------------------------------------------------- helpers --
 
@@ -99,6 +99,27 @@ class ProductCardMixin(models.AbstractModel):
         return sorted({f.field_description
                        for _d, f, _t in self._card_missing_items()})
 
+    def _card_fill_field_names(self, group):
+        """Bir gruba ait eksik alanların, kayıt üzerinde doldurulabilir
+        alan adları. Satır-içi alanlar (örn. mrp.routing.workcenter)
+        yerine üst o2m alanı döner."""
+        self.ensure_one()
+        o2m_map = {
+            ('product.template', 'product.product'): 'product_variant_ids',
+            ('mrp.bom', 'mrp.routing.workcenter'): 'operation_ids',
+        }
+        names = set()
+        for definition, field_rec, _t in self._card_missing_items():
+            if definition.group_id != group:
+                continue
+            if field_rec.model == self._name:
+                names.add(field_rec.name)
+            else:
+                o2m = o2m_map.get((self._name, field_rec.model))
+                if o2m:
+                    names.add(o2m)
+        return sorted(names)
+
     @api.model
     def _card_enforcement(self):
         """'warn' (varsayılan) veya 'block'. Stok ayarlarından
@@ -131,36 +152,33 @@ class ProductCardMixin(models.AbstractModel):
             rec.auth_missing_group_names = ', '.join(
                 sorted(set(groups.mapped('name'))))
 
-    def _compute_auth_group_status_html(self):
-        definitions = self._card_definitions()
+    def _compute_auth_group_lines(self):
+        Line = self.env['pcc.group.status.line']
         for rec in self:
-            rows = []
-            for definition in definitions:
-                items = [(f, t) for d, f, t in rec._card_items()
-                         if d == definition]
-                if not items:
-                    continue
-                missing = sorted({f.field_description for f, t in items
-                                  if rec._card_is_empty(f, t)})
-                if not missing:
-                    label, cls = _('Tamamlandı'), 'bg-success'
-                elif len(missing) == len({f.field_description
-                                          for f, _t in items}):
-                    label, cls = _('Başlanmadı'), 'bg-danger'
-                else:
-                    label, cls = _('Devam Ediyor'), 'bg-warning'
-                rows.append(
-                    '<tr><td>%s</td>'
-                    '<td><span class="badge %s">%s</span></td>'
-                    '<td>%s</td></tr>'
-                    % (definition.group_id.display_name, cls, label,
-                       ', '.join(missing) if missing else '-'))
-            rec.auth_group_status_html = (
-                '<table class="table table-sm mb-0">'
-                '<thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead>'
-                '<tbody>%s</tbody></table>'
-                % (_('Grup'), _('Durum'), _('Eksik Alanlar'),
-                   ''.join(rows))) if rows else False
+            lines = Line
+            if rec.id and not isinstance(rec.id, models.NewId):
+                for definition in rec._card_definitions():
+                    items = [(f, t) for d, f, t in rec._card_items()
+                             if d == definition]
+                    if not items:
+                        continue
+                    missing = sorted(
+                        {f.field_description for f, t in items
+                         if rec._card_is_empty(f, t)})
+                    total = len({f.field_description for f, _t in items})
+                    status = (
+                        'done' if not missing else
+                        'not_started' if len(missing) == total else
+                        'in_progress')
+                    lines |= Line.create({
+                        'res_model': rec._name,
+                        'res_id': rec.id,
+                        'group_id': definition.group_id.id,
+                        'status': status,
+                        'missing_names':
+                            ', '.join(missing) if missing else '-',
+                    })
+            rec.auth_group_line_ids = lines
 
     # ------------------------------------------------------------ search --
 
@@ -281,6 +299,27 @@ class ProductCardMixin(models.AbstractModel):
             raise AccessError(_(
                 'Bu ürün kartı alanlarını değiştirme yetkiniz yok: %s',
                 ', '.join(labels[n] for n in sorted(denied))))
+
+    @api.model
+    def get_view(self, view_id=None, view_type='form', **options):
+        """pcc_fill_fields context'i varken kartın yalnızca o alanları
+        içeren mini formunu üretir (grup 'Doldur' butonu)."""
+        fill = self.env.context.get('pcc_fill_fields')
+        if view_type == 'form' and fill:
+            result = super().get_view(False, 'form', **options)
+            arch = ['<form><sheet><group>']
+            arch += ['<field name="%s"/>' % name
+                     for name in fill if name in self._fields]
+            arch.append(
+                '</group></sheet><footer>'
+                '<button special="save" string="Kaydet"'
+                ' class="btn-primary"/>'
+                '<button special="cancel" string="Vazgeç"/>'
+                '</footer></form>')
+            result['arch'] = ''.join(arch)
+            result['view_id'] = False
+            return result
+        return super().get_view(view_id, view_type, **options)
 
     @api.model
     def get_views(self, views, options=None):
