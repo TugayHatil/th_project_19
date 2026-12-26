@@ -177,6 +177,8 @@
         <field name="inherit_id" ref="product.product_search_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//search" position="inside">
+                <field name="auth_missing_group_ids"
+                       string="Eksik Alan Grubu"/>
                 <separator/>
                 <filter name="pcc_incomplete" string="Eksik Kart"
                         domain="[('auth_is_complete', '=', False)]"/>
@@ -193,6 +195,8 @@
                ref="product.product_template_search_view"/>
         <field name="arch" type="xml">
             <xpath expr="//search" position="inside">
+                <field name="auth_missing_group_ids"
+                       string="Eksik Alan Grubu"/>
                 <separator/>
                 <filter name="pcc_incomplete" string="Eksik Kart"
                         domain="[('auth_is_complete', '=', False)]"/>

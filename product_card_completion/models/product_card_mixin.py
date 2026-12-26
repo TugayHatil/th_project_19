@@ -182,12 +182,17 @@ class ProductCardMixin(models.AbstractModel):
                  matched)]
 
     def _search_auth_missing_group_ids(self, operator, value):
-        ids = value if isinstance(value, (list, tuple)) else [value]
+        if isinstance(value, str):
+            groups = self.env['res.groups'].search(
+                [('name', 'ilike', value)])
+        else:
+            ids = value if isinstance(value, (list, tuple)) else [value]
+            groups = self.env['res.groups'].browse(ids)
         matched = [
             p.id for p in self.env[self._name].search([])
-            if self.env['res.groups'].browse(ids) & p.auth_missing_group_ids]
-        return [('id', 'in' if operator in ('=', 'in') else 'not in',
-                 matched)]
+            if groups & p.auth_missing_group_ids]
+        return [('id', 'in' if operator in ('=', 'in', 'ilike')
+                 else 'not in', matched)]
 
     # ------------------------------------------------------- permissions --
 
