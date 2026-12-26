@@ -17,6 +17,7 @@ class PccGroupStatusLine(models.TransientModel):
 
     res_model = fields.Char()
     res_id = fields.Integer()
+    definition_id = fields.Many2one('product.field.authorization')
     group_id = fields.Many2one('res.groups', string='Grup')
     status = fields.Selection(_STATUS_SELECTION, string='Durum')
     missing_names = fields.Char(string='Eksik Alanlar')
@@ -24,15 +25,12 @@ class PccGroupStatusLine(models.TransientModel):
     def action_fill_fields(self):
         self.ensure_one()
         record = self.env[self.res_model].browse(self.res_id)
+        view = self.definition_id.sudo()._fill_view_for(self.res_model)
         return {
             'type': 'ir.actions.act_window',
             'name': _('%s — Eksik Alanlar', self.group_id.display_name),
             'res_model': record._name,
             'res_id': record.id,
-            'views': [[False, 'form']],
+            'views': [[view.id, 'form']],
             'target': 'new',
-            'context': {
-                'pcc_fill_fields':
-                    record._card_fill_field_names(self.group_id),
-            },
         }

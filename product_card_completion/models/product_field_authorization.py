@@ -114,6 +114,59 @@ class ProductFieldAuthorization(models.Model):
         return self.env['ir.config_parameter'].sudo().get_param(
             'product_card_completion.enforcement', 'warn')
 
+    def _fill_view_for(self, card_model):
+        """'Doldur' diyaloğu için bu tanımın alanlarını içeren form
+        view'ı üretir/günceller. Satır-içi alanlar (varyant/operasyon)
+        o2m liste olarak gömülür."""
+        self.ensure_one()
+        View = self.env['ir.ui.view'].sudo()
+        name = 'pcc.fill.form.%s.%s' % (card_model, self.id)
+        arch = self._fill_view_arch(card_model)
+        view = View.search(
+            [('name', '=', name), ('model', '=', card_model)], limit=1)
+        if view:
+            view.arch = arch
+        else:
+            view = View.create({
+                'name': name, 'type': 'form', 'model': card_model,
+                'arch': arch, 'priority': 1000,
+            })
+        return view
+
+    def _fill_view_arch(self, card_model):
+        self.ensure_one()
+        o2m_map = {
+            ('product.template', 'product.product'): 'product_variant_ids',
+            ('mrp.bom', 'mrp.routing.workcenter'): 'operation_ids',
+        }
+        direct, children = [], {}
+        for field_rec in self.field_ids:
+            if field_rec.model == card_model:
+                direct.append(field_rec.name)
+            else:
+                o2m = o2m_map.get((card_model, field_rec.model))
+                if o2m:
+                    children.setdefault(o2m, []).append(field_rec.name)
+        parts = ['<form string="Eksik Alanlar"><sheet>']
+        if direct:
+            parts.append('<group>')
+            parts += ['<field name="%s"/>' % n
+                      for n in sorted(set(direct))]
+            parts.append('</group>')
+        for o2m, fnames in children.items():
+            cols = ''.join('<field name="%s"/>' % n
+                           for n in sorted(set(fnames)))
+            parts.append(
+                '<field name="%s" nolabel="1">'
+                '<list editable="bottom"><field name="name"/>%s</list>'
+                '</field>' % (o2m, cols))
+        parts.append(
+            '</sheet><footer>'
+            '<button special="save" string="Kaydet" class="btn-primary"/>'
+            '<button special="cancel" string="Vazgeç"/>'
+            '</footer></form>')
+        return ''.join(parts)
+
     def _record_matches(self, record):
         """Tanımın filtresinin verilen kayda uygulanıp uygulanmadığı.
         Filtre boşsa her kayda uygulanır. product.template kayıtları

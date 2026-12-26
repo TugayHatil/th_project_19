@@ -99,27 +99,6 @@ class ProductCardMixin(models.AbstractModel):
         return sorted({f.field_description
                        for _d, f, _t in self._card_missing_items()})
 
-    def _card_fill_field_names(self, group):
-        """Bir gruba ait eksik alanların, kayıt üzerinde doldurulabilir
-        alan adları. Satır-içi alanlar (örn. mrp.routing.workcenter)
-        yerine üst o2m alanı döner."""
-        self.ensure_one()
-        o2m_map = {
-            ('product.template', 'product.product'): 'product_variant_ids',
-            ('mrp.bom', 'mrp.routing.workcenter'): 'operation_ids',
-        }
-        names = set()
-        for definition, field_rec, _t in self._card_missing_items():
-            if definition.group_id != group:
-                continue
-            if field_rec.model == self._name:
-                names.add(field_rec.name)
-            else:
-                o2m = o2m_map.get((self._name, field_rec.model))
-                if o2m:
-                    names.add(o2m)
-        return sorted(names)
-
     @api.model
     def _card_enforcement(self):
         """'warn' (varsayılan) veya 'block'. Stok ayarlarından
@@ -173,6 +152,7 @@ class ProductCardMixin(models.AbstractModel):
                     lines |= Line.create({
                         'res_model': rec._name,
                         'res_id': rec.id,
+                        'definition_id': definition.id,
                         'group_id': definition.group_id.id,
                         'status': status,
                         'missing_names':
@@ -299,27 +279,6 @@ class ProductCardMixin(models.AbstractModel):
             raise AccessError(_(
                 'Bu ürün kartı alanlarını değiştirme yetkiniz yok: %s',
                 ', '.join(labels[n] for n in sorted(denied))))
-
-    @api.model
-    def get_view(self, view_id=None, view_type='form', **options):
-        """pcc_fill_fields context'i varken kartın yalnızca o alanları
-        içeren mini formunu üretir (grup 'Doldur' butonu)."""
-        fill = self.env.context.get('pcc_fill_fields')
-        if view_type == 'form' and fill:
-            result = super().get_view(False, 'form', **options)
-            arch = ['<form><sheet><group>']
-            arch += ['<field name="%s"/>' % name
-                     for name in fill if name in self._fields]
-            arch.append(
-                '</group></sheet><footer>'
-                '<button special="save" string="Kaydet"'
-                ' class="btn-primary"/>'
-                '<button special="cancel" string="Vazgeç"/>'
-                '</footer></form>')
-            result['arch'] = ''.join(arch)
-            result['view_id'] = False
-            return result
-        return super().get_view(view_id, view_type, **options)
 
     @api.model
     def get_views(self, views, options=None):
