@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <menuitem id="menu_product_card_tracking_root"
-              name="Ürün Kartı Takip"
-              parent="stock.menu_stock_inventory_control"
-              action="product_card_tracking_action"
-              sequence="10"/>
-
     <menuitem id="menu_bom_card_tracking_root"
               name="Reçete Kartı Takip"
               parent="mrp.menu_mrp_bom"
