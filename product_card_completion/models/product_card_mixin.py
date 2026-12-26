@@ -175,7 +175,13 @@ class ProductCardMixin(models.AbstractModel):
                  matched)]
 
     def _search_auth_status(self, operator, value):
-        wanted = value if isinstance(value, (list, tuple)) else [value]
+        if isinstance(value, str):
+            wanted = [value]
+        else:
+            try:
+                wanted = list(value)
+            except TypeError:
+                wanted = [value]
         matched = [p.id for p in self.env[self._name].search([])
                    if p.auth_status in wanted]
         return [('id', 'in' if operator in ('=', 'in') else 'not in',
@@ -185,12 +191,18 @@ class ProductCardMixin(models.AbstractModel):
         if isinstance(value, str):
             groups = self.env['res.groups'].search(
                 [('name', 'ilike', value)])
+        elif isinstance(value, models.BaseModel):
+            groups = value
         else:
-            ids = value if isinstance(value, (list, tuple)) else [value]
+            try:
+                ids = list(value)
+            except TypeError:
+                ids = [value]
             groups = self.env['res.groups'].browse(ids)
+        group_ids = set(groups.ids)
         matched = [
             p.id for p in self.env[self._name].search([])
-            if groups & p.auth_missing_group_ids]
+            if group_ids & set(p.auth_missing_group_ids.ids)]
         return [('id', 'in' if operator in ('=', 'in', 'ilike')
                  else 'not in', matched)]
 
