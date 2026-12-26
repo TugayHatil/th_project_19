@@ -178,9 +178,9 @@
         <field name="arch" type="xml">
             <xpath expr="//search" position="inside">
                 <separator/>
-                <filter name="pcc_incomplete" string="Eksik Kart"
+                <filter name="pcc_incomplete" string="🚩 Eksik Kart"
                         domain="[('auth_is_complete', '=', False)]"/>
-                <filter name="pcc_complete" string="Tamamlanan Kart"
+                <filter name="pcc_complete" string="🟢 Tamamlanan Kart"
                         domain="[('auth_is_complete', '=', True)]"/>
             </xpath>
         </field>
@@ -194,9 +194,9 @@
         <field name="arch" type="xml">
             <xpath expr="//search" position="inside">
                 <separator/>
-                <filter name="pcc_incomplete" string="Eksik Kart"
+                <filter name="pcc_incomplete" string="🚩 Eksik Kart"
                         domain="[('auth_is_complete', '=', False)]"/>
-                <filter name="pcc_complete" string="Tamamlanan Kart"
+                <filter name="pcc_complete" string="🟢 Tamamlanan Kart"
                         domain="[('auth_is_complete', '=', True)]"/>
             </xpath>
         </field>
