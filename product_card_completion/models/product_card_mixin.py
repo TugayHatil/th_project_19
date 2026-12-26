@@ -3,6 +3,7 @@ from lxml import etree
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError
+from odoo.fields import Domain
 
 _STATUS_SELECTION = [
     ('not_started', 'Başlanmadı'),
@@ -188,23 +189,43 @@ class ProductCardMixin(models.AbstractModel):
                  matched)]
 
     def _search_auth_missing_group_ids(self, operator, value):
-        if isinstance(value, str):
-            groups = self.env['res.groups'].search(
-                [('name', 'ilike', value)])
-        elif isinstance(value, models.BaseModel):
-            groups = value
-        else:
-            try:
-                ids = list(value)
-            except TypeError:
-                ids = [value]
-            groups = self.env['res.groups'].browse(ids)
-        group_ids = set(groups.ids)
+        groups = self._search_groups_value(value, operator)
+        wanted = set(groups.ids)
         matched = [
             p.id for p in self.env[self._name].search([])
-            if group_ids & set(p.auth_missing_group_ids.ids)]
-        return [('id', 'in' if operator in ('=', 'in', 'ilike')
-                 else 'not in', matched)]
+            if wanted & set(p.auth_missing_group_ids.ids)]
+        positive = operator in (
+            '=', 'in', 'ilike', 'any', 'any!', 'child_of')
+        return [('id', 'in' if positive else 'not in', matched)]
+
+    @api.model
+    def _search_groups_value(self, value, operator):
+        """Domain operatöründen gelen her value formunu res.groups
+        recordset'ine çevirir (ilike/any/child_of/pair/OrderedSet)."""
+        groups = self.env['res.groups']
+        if isinstance(value, str):
+            groups = groups.search([('name', 'ilike', value)])
+        elif isinstance(value, models.BaseModel):
+            groups = value
+        elif isinstance(value, Domain):
+            groups = groups.search(value)
+        else:
+            try:
+                seq = list(value)
+            except TypeError:
+                seq = [value]
+            ids = []
+            for item in seq:
+                if isinstance(item, models.BaseModel):
+                    ids += item.ids
+                elif isinstance(item, (list, tuple)):
+                    ids.append(item[0])
+                elif isinstance(item, int):
+                    ids.append(item)
+            groups = groups.browse(ids)
+        if operator == 'child_of' and groups:
+            groups = groups.search([('id', 'child_of', groups.ids)])
+        return groups
 
     # ------------------------------------------------------- permissions --
 
