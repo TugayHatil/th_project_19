@@ -10,7 +10,11 @@ class ProductProduct(models.Model):
     def check_card_completion(self):
         """Zorunlu kart alanları eksik olan her ürünü listeleyen
         UserError fırlatır. Operasyonel doğrulama noktalarından
-        (satış/satınalma/talep/üretim/transfer) çağrılır."""
+        (satış/satınalma/talep/üretim/transfer) çağrılır.
+        'warn' modunda sessizce geçer; onay aksiyonlarındaki uyarı
+        _pcc_guard_action üzerinden yürür."""
+        if self._card_enforcement() != 'block':
+            return
         problems = []
         for product in self:
             missing = product._card_missing_descriptions()

@@ -6,8 +6,11 @@ class MrpUnbuild(models.Model):
     _inherit = 'mrp.unbuild'
 
     def action_validate(self):
-        (self.mapped('bom_id')
-         | self.mapped('mo_id.bom_id')).check_card_completion()
+        wiz = self.env['product.field.authorization']._pcc_guard_action(self, 
+            'action_validate',
+            self.mapped('bom_id') | self.mapped('mo_id.bom_id'))
+        if wiz:
+            return wiz
         return super().action_validate()
 
     @api.onchange('bom_id')

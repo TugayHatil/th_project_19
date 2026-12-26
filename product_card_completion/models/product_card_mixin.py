@@ -2,7 +2,7 @@
 from lxml import etree
 
 from odoo import api, fields, models, _
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 
 _STATUS_SELECTION = [
     ('not_started', 'Başlanmadı'),
@@ -97,6 +97,13 @@ class ProductCardMixin(models.AbstractModel):
         self.ensure_one()
         return sorted({f.field_description
                        for _d, f, _t in self._card_missing_items()})
+
+    @api.model
+    def _card_enforcement(self):
+        """'warn' (varsayılan) veya 'block'. Stok ayarlarından
+        product_card_completion.enforcement parametresi ile yönetilir."""
+        return self.env['ir.config_parameter'].sudo().get_param(
+            'product_card_completion.enforcement', 'warn')
 
     # ----------------------------------------------------------- compute --
 

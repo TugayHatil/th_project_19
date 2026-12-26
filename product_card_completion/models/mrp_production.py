@@ -6,9 +6,13 @@ class MrpProduction(models.Model):
     _inherit = 'mrp.production'
 
     def action_confirm(self):
-        (self.mapped('product_id')
-         | self.mapped('move_raw_ids.product_id')).check_card_completion()
-        self.mapped('bom_id').check_card_completion()
+        wiz = self.env['product.field.authorization']._pcc_guard_action(self, 
+            'action_confirm',
+            self.mapped('product_id')
+            | self.mapped('move_raw_ids.product_id'),
+            self.mapped('bom_id'))
+        if wiz:
+            return wiz
         return super().action_confirm()
 
     @api.onchange('product_id')

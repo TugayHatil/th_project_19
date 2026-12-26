@@ -238,3 +238,19 @@ msgstr "Kombo"
 #. module: product_card_completion
 msgid "Filtre"
 msgstr "Filtre"
+
+#. module: product_card_completion
+msgid "Eksik kartlar:\n%s"
+msgstr "Eksik kartlar:\n%s"
+
+#. module: product_card_completion
+msgid "Kart Tamamlanma Uyarısı"
+msgstr "Kart Tamamlanma Uyarısı"
+
+#. module: product_card_completion
+msgid "Geçersiz işlem."
+msgstr "Geçersiz işlem."
+
+#. module: product_card_completion
+msgid "- %s operasyonel kullanıma uygun değildir. Eksik bilgiler: %s."
+msgstr "- %s operasyonel kullanıma uygun değildir. Eksik bilgiler: %s."

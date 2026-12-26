@@ -14,3 +14,5 @@ from . import stock_move
 from . import mrp_production
 from . import mrp_bom
 from . import mrp_unbuild
+from . import pcc_incomplete_wizard
+from . import res_config_settings

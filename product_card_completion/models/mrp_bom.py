@@ -10,7 +10,11 @@ class MrpBom(models.Model):
     def check_card_completion(self):
         """Zorunlu kart alanları eksik olan her reçeteyi listeleyen
         UserError fırlatır. Üretim emri ve parçalama emri doğrulama
-        noktalarından çağrılır."""
+        noktalarından çağrılır.
+        'warn' modunda sessizce geçer; onay aksiyonlarındaki uyarı
+        _pcc_guard_action üzerinden yürür."""
+        if self._card_enforcement() != 'block':
+            return
         problems = []
         for bom in self:
             missing = bom._card_missing_descriptions()

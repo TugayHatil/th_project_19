@@ -6,5 +6,8 @@ class StockPicking(models.Model):
     _inherit = 'stock.picking'
 
     def button_validate(self):
-        self.mapped('move_ids.product_id').check_card_completion()
+        wiz = self.env['product.field.authorization']._pcc_guard_action(self, 
+            'button_validate', self.mapped('move_ids.product_id'))
+        if wiz:
+            return wiz
         return super().button_validate()

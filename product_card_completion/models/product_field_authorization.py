@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tools.safe_eval import safe_eval
 
 TARGET_MODELS = {
@@ -70,6 +70,49 @@ class ProductFieldAuthorization(models.Model):
     @api.model
     def _active_definitions(self):
         return self.sudo().search([('active', '=', True)])
+
+    @api.model
+    def _pcc_guard_action(self, record, method, *recordsets):
+        """Onay aksiyonlarından çağrılır (sale.order.action_confirm vb.).
+        Dönüş:
+        - eksik yok ya da pcc_skip_warn context'i → None (devam et)
+        - 'block' modu → UserError
+        - 'warn' modu → pcc.incomplete.wizard act_window (Devam/Vazgeç)
+        """
+        problems = []
+        for records in recordsets:
+            for rec in records:
+                missing = rec._card_missing_descriptions()
+                if missing:
+                    problems.append(_(
+                        '- %s operasyonel kullanıma uygun değildir. '
+                        'Eksik bilgiler: %s.',
+                        rec.display_name, ', '.join(missing)))
+        if not problems:
+            return None
+        if self._card_enforcement() == 'block':
+            raise UserError(_('Eksik kartlar:\n%s', '\n'.join(problems)))
+        if self.env.context.get('pcc_skip_warn'):
+            return None
+        wizard = self.env['pcc.incomplete.wizard'].sudo().create({
+            'message': '<br/>'.join(problems),
+            'res_model': record._name,
+            'res_ids': ','.join(str(i) for i in record.ids),
+            'method': method,
+        })
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Kart Tamamlanma Uyarısı'),
+            'res_model': 'pcc.incomplete.wizard',
+            'res_id': wizard.id,
+            'view_mode': 'form',
+            'target': 'new',
+        }
+
+    @api.model
+    def _card_enforcement(self):
+        return self.env['ir.config_parameter'].sudo().get_param(
+            'product_card_completion.enforcement', 'warn')
 
     def _record_matches(self, record):
         """Tanımın filtresinin verilen kayda uygulanıp uygulanmadığı.

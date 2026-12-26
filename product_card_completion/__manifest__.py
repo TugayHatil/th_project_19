@@ -26,7 +26,7 @@ Dinamik ürün kartı alan yönetimi.
     'website': "https://projet.solutions",
 
     'category': 'Inventory/Inventory',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.4.0',
 
     'depends': [
         'product',
@@ -43,6 +43,8 @@ Dinamik ürün kartı alan yönetimi.
         'views/product_card_tracking_views.xml',
         'views/product_template_views.xml',
         'views/mrp_bom_views.xml',
+        'views/pcc_incomplete_wizard_views.xml',
+        'views/res_config_settings_views.xml',
         'views/menus.xml',
     ],
 
