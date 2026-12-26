@@ -156,7 +156,7 @@ class ProductCardMixin(models.AbstractModel):
         Line = self.env['pcc.group.status.line']
         for rec in self:
             lines = Line
-            if rec.id and not isinstance(rec.id, models.NewId):
+            if rec.id and isinstance(rec.id, int):
                 for definition in rec._card_definitions():
                     items = [(f, t) for d, f, t in rec._card_items()
                              if d == definition]
