@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Üretim Geri Alım Yetkilisi: tamamlanmış üretim emrini ters stok
+         kayıtlarıyla geri alabilir. Üretim yöneticilerine otomatik verilir;
+         Luna'da "Üretim Emri Yönetimi" grubuna implied olarak bağlanır. -->
+    <record id="group_production_revert" model="res.groups">
+        <field name="name">Üretim Geri Alım Yetkilisi</field>
+        <field name="implied_ids" eval="[(4, ref('mrp.group_mrp_user'))]"/>
+    </record>
+
+    <record id="mrp.group_mrp_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('mrp_production_revert.group_production_revert'))]"/>
+    </record>
+</odoo>

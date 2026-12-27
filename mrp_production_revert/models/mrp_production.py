@@ -195,7 +195,23 @@ class MrpProduction(models.Model):
         self.reverted_by_id = new_mo
         new_mo.reverted_from_id = self
         self.write({'state': 'cancel'})
+        self._close_cogi_records_on_revert()
 
         self.message_post(body=body_orig)
         new_mo.message_post(body=body_new)
         return new_mo
+
+    def _close_cogi_records_on_revert(self):
+        """Geri alınan emrin açık COGI kayıtlarını 'üretim iptali' nedeniyle kapatır.
+
+        Bileşenler fiziksel olarak tüketilmediyse geri alma onları COGI'den
+        düşürmez; kayıtlar silinemez olduğu için düzeltmeden kapatılır.
+        """
+        self.ensure_one()
+        for cogi in self.cogi_ids.filtered(
+                lambda c: c.state in ('open', 'reprocessing')
+                and c.product_id and c.location_id):
+            cogi._close_without_correction(
+                'mo_cancel',
+                _('%(name)s emri geri alındı; kayıt otomatik kapatıldı.',
+                  name=self.name))

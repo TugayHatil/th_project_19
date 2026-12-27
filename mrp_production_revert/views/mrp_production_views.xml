@@ -8,6 +8,7 @@
             <xpath expr="//header" position="inside">
                 <button name="action_revert_production" string="Üretimi Geri Al" type="object"
                         class="btn-secondary"
+                        groups="mrp_production_revert.group_production_revert"
                         invisible="state != 'done' or reverted_by_id"
                         confirm="Üretim geri alınacak: stok hareketleri ters kayıtlarla dengelenecek ve aynı üretim grubunda yeni bir emir açılacak. Devam edilsin mi?"/>
             </xpath>
@@ -34,6 +35,7 @@
         <field name="name">Üretimi Geri Al</field>
         <field name="model_id" ref="mrp.model_mrp_production"/>
         <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="group_ids" eval="[(4, ref('mrp_production_revert.group_production_revert'))]"/>
         <field name="state">code</field>
         <field name="code">action = records.action_revert_production()</field>
     </record>
