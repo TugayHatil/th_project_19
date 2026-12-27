@@ -79,13 +79,13 @@ class PurchaseOrderLineSplitWizard(models.TransientModel):
         first = parts[0]
         line.write({
             'product_qty': first.product_qty,
-            'date_planned': first.date_planned,
+            'date_planned': first.date_planned or line.date_planned,
         })
         for part in parts[1:]:
             line.copy(default={
                 'order_id': order.id,
                 'product_qty': part.product_qty,
-                'date_planned': part.date_planned,
+                'date_planned': part.date_planned or line.date_planned,
                 'sequence': line.sequence + 1,
                 'purchase_request_lines': [
                     (6, 0, line.purchase_request_lines.ids)],
