@@ -5,6 +5,7 @@
         <field name="model">purchase.order.line.split.wizard</field>
         <field name="arch" type="xml">
             <form>
+                <field name="line_id" invisible="1"/>
                 <group>
                     <group>
                         <field name="order_id" readonly="1"/>
@@ -13,7 +14,7 @@
                     <group>
                         <field name="total_qty" readonly="1"/>
                         <field name="product_uom_id" readonly="1"/>
-                        <field name="remaining_qty"/>
+                        <field name="remaining_qty" readonly="1"/>
                     </group>
                 </group>
                 <field name="split_line_ids">
