@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Siparis formundaki gomulu satir listesine satir basina parcalama butonu -->
+    <record id="view_purchase_order_form_line_split" model="ir.ui.view">
+        <field name="name">purchase.order.form.line.split</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list" position="inside">
+                <field name="can_split" column_invisible="1"/>
+                <button name="action_open_split_wizard" type="object"
+                        icon="fa-scissors" title="Satırı Parçala"
+                        invisible="not can_split"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
