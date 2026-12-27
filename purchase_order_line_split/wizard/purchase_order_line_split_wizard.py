@@ -87,6 +87,8 @@ class PurchaseOrderLineSplitWizard(models.TransientModel):
                 'product_qty': part.product_qty,
                 'date_planned': part.date_planned,
                 'sequence': line.sequence + 1,
+                'purchase_request_lines': [
+                    (6, 0, line.purchase_request_lines.ids)],
             })
 
         qty_text = ' + '.join(
