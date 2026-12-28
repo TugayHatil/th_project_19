@@ -1,6 +1,6 @@
 {
     'name': 'MRP Production Revert',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'Manufacturing',
     'summary': 'Tamamlanan üretim emrini ters stok kayıtlarıyla geri alır ve aynı üretim grubunda yeni emir açar',
     'description': """

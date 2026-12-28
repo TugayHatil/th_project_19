@@ -13,7 +13,7 @@
                         confirm="Üretim geri alınacak: stok hareketleri ters kayıtlarla dengelenecek ve aynı üretim grubunda yeni bir emir açılacak. Devam edilsin mi?"/>
             </xpath>
             <xpath expr="//button[@name='action_view_mo_delivery']" position="attributes">
-                <attribute name="invisible">1</attribute>
+                <attribute name="groups">luna_security.group_luna_stok_goruntuleme,stock.group_stock_user,stock.group_stock_manager,mrp.group_mrp_user,mrp.group_mrp_manager</attribute>
             </xpath>
             <xpath expr="//button[@icon='fa-exchange' and @type='action']" position="attributes">
                 <attribute name="invisible">1</attribute>
