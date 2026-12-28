@@ -177,6 +177,66 @@ class TestPushRuleOperationType(TransactionCase):
         pushed._action_done()
         self.assertFalse(pushed.move_dest_ids)
 
+    # ---------- pull (çekme) kuralı testleri ----------
+
+    def _make_pull_rule(self, trigger_type=None):
+        route = self.env['stock.route'].create({'name': 'Pull Filter Route'})
+        rule = self.env['stock.rule'].create({
+            'name': 'Src to Dst pull',
+            'route_id': route.id,
+            'action': 'pull',
+            'procure_method': 'make_to_order',
+            'location_src_id': self.loc_src.id,
+            'location_dest_id': self.loc_dst.id,
+            'picking_type_id': self.internal_type.id,
+            'trigger_picking_type_id': trigger_type and trigger_type.id or False,
+        })
+        return rule, route
+
+    def _do_pull_move(self, picking_type, route):
+        move = self.env['stock.move'].create({
+            'name': 'pull filter test',
+            'product_id': self.product.id,
+            'product_uom': self.product.uom_id.id,
+            'product_uom_qty': 1.0,
+            'location_id': self.loc_dst.id,
+            'location_dest_id': self.loc_dst2.id,
+            'picking_type_id': picking_type.id,
+            'route_ids': [Command.link(route.id)],
+        })
+        move._action_confirm()
+        return move
+
+    def test_pull_matching_picking_type_creates_move(self):
+        """Trigger=receipts olan pull kuralı, receipts hareketi için çekme yapar."""
+        rule, route = self._make_pull_rule(self.receipts_type)
+        move = self._do_pull_move(self.receipts_type, route)
+        self.assertTrue(move.move_orig_ids)
+        self.assertEqual(move.move_orig_ids.location_id, self.loc_src)
+
+    def test_pull_mismatched_picking_type_skips_rule(self):
+        """Trigger=receipts olan pull kuralı, internal harekette atlanır."""
+        rule, route = self._make_pull_rule(self.receipts_type)
+        # tek kural filtrelendiğinde procurement kural bulamaz
+        with self.assertRaises(Exception):
+            self._do_pull_move(self.internal_type, route)
+
+    def test_pull_fallback_to_untriggered_rule(self):
+        """Trigger'lı kural atlanınca trigger'sız kural devreye girer."""
+        rule, route = self._make_pull_rule(self.receipts_type)
+        self.env['stock.rule'].create({
+            'name': 'Src to Dst fallback pull',
+            'route_id': route.id,
+            'action': 'pull',
+            'procure_method': 'make_to_order',
+            'location_src_id': self.loc_src.id,
+            'location_dest_id': self.loc_dst.id,
+            'picking_type_id': self.internal_type.id,
+            'sequence': 50,
+        })
+        move = self._do_pull_move(self.internal_type, route)
+        self.assertTrue(move.move_orig_ids)
+
     def test_standard_two_step_receipt_unaffected(self):
         """Trigger'sız standart 2 adımlı mal kabul zinciri çalışmaya devam eder."""
         self.rule.unlink()

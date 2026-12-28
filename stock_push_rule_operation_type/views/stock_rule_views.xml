@@ -8,7 +8,7 @@
             <xpath expr="//field[@name='location_dest_id']" position="after">
                 <field name="trigger_picking_type_id"
                        options="{'no_create': True}"
-                       invisible="action not in ['push', 'pull_push']"/>
+                       invisible="action not in ['push', 'pull', 'pull_push']"/>
             </xpath>
         </field>
     </record>
