@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List -->
+    <record id="stock_virman_list" model="ir.ui.view">
+        <field name="name">stock.virman.list</field>
+        <field name="model">stock.virman</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="source_product_id"/>
+                <field name="source_qty"/>
+                <field name="target_product_id"/>
+                <field name="target_qty"/>
+                <field name="location_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-warning="state == 'draft'"
+                       decoration-danger="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="stock_virman_form" model="ir.ui.view">
+        <field name="name">stock.virman.form</field>
+        <field name="model">stock.virman</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Onayla"
+                            class="btn-primary" invisible="state != 'draft'"
+                            groups="stock.luna_group_417"
+                            confirm="Sayım farkı hareketleri oluşturulacak. Emin misiniz?"/>
+                    <button name="action_cancel" type="object" string="İptal"
+                            invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done,cancel"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_moves" type="object" class="oe_stat_button"
+                                icon="fa-exchange" invisible="move_count == 0">
+                            <field name="move_count" widget="statinfo" string="Stok Hareketleri"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Kaynak" name="source">
+                            <field name="source_product_id"/>
+                            <field name="source_qty"/>
+                        </group>
+                        <group string="Hedef" name="target">
+                            <field name="target_product_id"/>
+                            <field name="target_qty"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="location_id"/>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action &amp; Menu — Operasyonlar menüsünün sonu -->
+    <record id="stock_virman_action" model="ir.actions.act_window">
+        <field name="name">Stok Virmanı</field>
+        <field name="res_model">stock.virman</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_stock_virman"
+              name="Stok Virmanı"
+              parent="stock.menu_stock_warehouse_mgmt"
+              action="stock_virman_action"
+              sequence="99"/>
+</odoo>
