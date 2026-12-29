@@ -7,11 +7,11 @@
         <field name="arch" type="xml">
             <list>
                 <field name="name"/>
-                <field name="source_product_id"/>
-                <field name="source_qty"/>
-                <field name="target_product_id"/>
-                <field name="target_qty"/>
-                <field name="location_id"/>
+                <field name="source_product_id" readonly="state != 'draft'"/>
+                <field name="source_qty" readonly="state != 'draft'"/>
+                <field name="target_product_id" readonly="state != 'draft'"/>
+                <field name="target_qty" readonly="state != 'draft'"/>
+                <field name="location_id" readonly="state != 'draft'"/>
                 <field name="state" widget="badge"
                        decoration-success="state == 'done'"
                        decoration-warning="state == 'draft'"
@@ -47,16 +47,16 @@
                     </div>
                     <group>
                         <group string="Kaynak" name="source">
-                            <field name="source_product_id"/>
-                            <field name="source_qty"/>
+                            <field name="source_product_id" readonly="state != 'draft'"/>
+                            <field name="source_qty" readonly="state != 'draft'"/>
                         </group>
                         <group string="Hedef" name="target">
-                            <field name="target_product_id"/>
-                            <field name="target_qty"/>
+                            <field name="target_product_id" readonly="state != 'draft'"/>
+                            <field name="target_qty" readonly="state != 'draft'"/>
                         </group>
                     </group>
                     <group>
-                        <field name="location_id"/>
+                        <field name="location_id" readonly="state != 'draft'"/>
                         <field name="company_id" invisible="1"/>
                     </group>
                 </sheet>
