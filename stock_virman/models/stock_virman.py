@@ -15,23 +15,22 @@ class StockVirman(models.Model):
     source_product_id = fields.Many2one(
         'product.product', string='Kaynak Ürün', required=True,
         domain=[('type', '=', 'consu'), ('is_storable', '=', True)],
-        readonly="state != 'draft'", tracking=True)
+        tracking=True)
     target_product_id = fields.Many2one(
         'product.product', string='Hedef Ürün', required=True,
         domain=[('type', '=', 'consu'), ('is_storable', '=', True)],
-        readonly="state != 'draft'", tracking=True)
+        tracking=True)
     source_qty = fields.Float(
         string='Kaynak Miktar', required=True, digits='Product Unit',
-        readonly="state != 'draft'", tracking=True)
+        tracking=True)
     target_qty = fields.Float(
         string='Hedef Miktar', required=True, digits='Product Unit',
-        readonly="state != 'draft'", tracking=True)
+        tracking=True)
     location_id = fields.Many2one(
         'stock.location', string='Konum', required=True,
         domain=[('usage', '=', 'internal')],
         default=lambda self: self.env['stock.warehouse'].search(
-            [('company_id', '=', self.env.company.id)], limit=1).lot_stock_id,
-        readonly="state != 'draft'")
+            [('company_id', '=', self.env.company.id)], limit=1).lot_stock_id)
     company_id = fields.Many2one(
         'res.company', string='Şirket', required=True,
         default=lambda self: self.env.company, readonly=True)
