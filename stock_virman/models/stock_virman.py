@@ -72,6 +72,23 @@ class StockVirman(models.Model):
             raise UserError(_('Yalnızca taslak virman onaylanabilir.'))
         if self.source_qty <= 0 or self.target_qty <= 0:
             raise UserError(_('Miktarlar sıfırdan büyük olmalıdır.'))
+        available = sum(
+            q.quantity - q.reserved_quantity
+            for q in self.env['stock.quant'].sudo().search([
+                ('product_id', '=', self.source_product_id.id),
+                ('location_id', '=', self.location_id.id),
+            ])
+        )
+        if self.source_qty > available:
+            raise UserError(_(
+                '%(prod)s için %(loc)s konumunda %(avail).2f adet kullanılabilir '
+                'stok var; rezervli miktar virmanlanamaz. Girilen: %(qty).2f'
+            ) % {
+                'prod': self.source_product_id.display_name,
+                'loc': self.location_id.complete_name,
+                'avail': available,
+                'qty': self.source_qty,
+            })
         inv_loc = self._get_inventory_location()
         if not inv_loc:
             raise UserError(_('Envanter (sayım farkı) konumu bulunamadı.'))
