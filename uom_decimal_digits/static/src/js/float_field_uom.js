@@ -4,6 +4,7 @@ import { FloatField } from "@web/views/fields/float/float_field";
 import { useService } from "@web/core/utils/hooks";
 import { patch } from "@web/core/utils/patch";
 import { formatFloat } from "@web/views/fields/formatters";
+import { useState, useEffect } from "@odoo/owl";
 
 const UOM_FIELD_PRIORITY = ["product_uom", "product_uom_id", "uom_id", "uom_uom_id", "uom"];
 const UOM_DP_NAMES = new Set(["Product Unit", "Product Unit of Measure"]);
@@ -12,6 +13,28 @@ patch(FloatField.prototype, {
     setup() {
         super.setup();
         this.uomPrecision = useService("uom_precision");
+        this.uomState = useState({ digits: undefined });
+        useEffect(
+            () => {
+                const uomId = this._uomRecordFieldId;
+                if (!uomId) {
+                    this.uomState.digits = undefined;
+                    return;
+                }
+                const cached = this.uomPrecision.getSync(uomId);
+                if (cached !== undefined) {
+                    this.uomState.digits = cached;
+                } else {
+                    this.uomState.digits = undefined;
+                    this.uomPrecision.fetch(uomId).then((d) => {
+                        if (this._uomRecordFieldId === uomId) {
+                            this.uomState.digits = d;
+                        }
+                    });
+                }
+            },
+            () => [this._uomRecordFieldId]
+        );
     },
 
     get _uomFieldName() {
@@ -25,11 +48,7 @@ patch(FloatField.prototype, {
         return candidates.length === 1 ? candidates[0] : null;
     },
 
-    /**
-     * @returns {number|null} null: özel hassasiyet yok (standart digits),
-     *   number: ölçü biriminin tanımlı digit değeri (0 geçerli)
-     */
-    get _uomDigits() {
+    get _uomRecordFieldId() {
         const field = this.props.record.fields[this.props.name];
         if (!field || !UOM_DP_NAMES.has(field.uom_dp)) {
             return null;
@@ -39,11 +58,18 @@ patch(FloatField.prototype, {
             return null;
         }
         const v = this.props.record.data[uomField];
-        const uomId = Array.isArray(v) ? v[0] : v && typeof v === "object" ? v.id : v;
-        if (!uomId) {
+        return (Array.isArray(v) ? v[0] : v && typeof v === "object" ? v.id : v) || null;
+    },
+
+    /**
+     * @returns {number|null} null: standart digits kullan,
+     *   number: ölçü biriminin tanımlı digit değeri (0 geçerli)
+     */
+    get _uomDigits() {
+        if (this._uomRecordFieldId === null) {
             return null;
         }
-        const d = this.uomPrecision.getDigits(uomId);
+        const d = this.uomState.digits;
         return d === undefined || d === null ? null : d;
     },
 
