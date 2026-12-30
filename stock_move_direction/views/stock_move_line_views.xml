@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_line_tree_direction" model="ir.ui.view">
+        <field name="name">stock.move.line.list.direction</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <field name="product_uom_id" position="after">
+                <field name="direction" optional="show"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_move_line_search_direction" model="ir.ui.view">
+        <field name="name">stock.move.line.search.direction</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.stock_move_line_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="internal" position="after">
+                <filter string="Giriş" name="direction_in" domain="[('direction', '=', 'in')]"/>
+                <filter string="Çıkış" name="direction_out" domain="[('direction', '=', 'out')]"/>
+                <filter string="İç Transfer" name="direction_internal" domain="[('direction', '=', 'internal')]"/>
+            </filter>
+            <filter name="by_location" position="after">
+                <filter string="Yön" name="by_direction" domain="[]" context="{'group_by': 'direction'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>
