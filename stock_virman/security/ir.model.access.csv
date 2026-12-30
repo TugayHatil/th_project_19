@@ -1,4 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_stock_virman_user,access.stock.virman.user,model_stock_virman,stock.group_stock_user,1,1,1,0
-access_stock_virman_sayim,access.stock.virman.sayim,model_stock_virman,stock.luna_group_417,1,1,0,0
+access_stock_virman_sayim,access.stock.virman.sayim,model_stock_virman,stock_virman.group_virman_onay,1,1,0,0
 access_stock_virman_manager,access.stock.virman.manager,model_stock_virman,stock.group_stock_manager,1,1,1,1

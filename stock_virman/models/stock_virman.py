@@ -66,7 +66,9 @@ class StockVirman(models.Model):
 
     def action_approve(self):
         self.ensure_one()
-        if not self.env.user.has_group('stock.luna_group_417'):
+        if not self.env.user.has_group('stock_virman.group_virman_onay') \
+                and not self.env.user.group_ids.filtered(
+                    lambda g: g.name == 'Luna | Stok | Sayım Onayı'):
             raise UserError(_('Virmanı yalnızca "Luna | Stok | Sayım Onayı" grubu onaylayabilir.'))
         if self.state != 'draft':
             raise UserError(_('Yalnızca taslak virman onaylanabilir.'))

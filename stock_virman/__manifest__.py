@@ -20,6 +20,7 @@ Operasyonlar menüsü altında "Stok Virmanı" ekranı açar:
     'website': 'https://projet.solutions',
     'depends': ['stock'],
     'data': [
+        'security/stock_virman_security.xml',
         'security/ir.model.access.csv',
         'data/ir_sequence.xml',
         'views/stock_virman_views.xml',

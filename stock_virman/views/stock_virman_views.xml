@@ -29,7 +29,7 @@
                 <header>
                     <button name="action_approve" type="object" string="Onayla"
                             class="btn-primary" invisible="state != 'draft'"
-                            groups="stock.luna_group_417"
+                            groups="stock_virman.group_virman_onay"
                             confirm="Sayım farkı hareketleri oluşturulacak. Emin misiniz?"/>
                     <button name="action_cancel" type="object" string="İptal"
                             invisible="state != 'draft'"/>
